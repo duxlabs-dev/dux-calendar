@@ -6,6 +6,7 @@ import qs.Services
 import qs.Widgets
 import qs.DCommon.Widgets
 import "../Common/EventUtils.js" as EventUtils
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: window
@@ -432,9 +433,9 @@ FloatingWindow {
     onClosed: window.requestClose()
 
     title: I18n.tr("Calendar", "main window title")
-    minimumSize: Qt.size(560, 400)
-    implicitWidth: 1100
-    implicitHeight: screen ? Math.min(820, screen.height - 100) : 820
+    minimumSize: WindowFit.minimumSize(window, 560, 400)
+    implicitWidth: WindowFit.width(window, 1100)
+    implicitHeight: WindowFit.height(window, 820)
     color: Theme.windowSurface
     surfaceFormat.opaque: false
     visible: true

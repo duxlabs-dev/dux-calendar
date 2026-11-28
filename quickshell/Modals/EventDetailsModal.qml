@@ -6,6 +6,7 @@ import qs.Services
 import qs.Widgets
 import qs.DCommon.Widgets
 import "../Common/EventUtils.js" as EventUtils
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: eventModal
@@ -521,7 +522,7 @@ FloatingWindow {
     readonly property real chromeHeight: header.height + Theme.spacingL * 2 + (editMode ? footer.height : 0)
 
     title: createMode ? I18n.tr("New event", "event modal window title when creating") : (editMode ? I18n.tr("Edit event", "event modal window title when editing") : I18n.tr("Event", "event modal window title when viewing"))
-    minimumSize: Qt.size(460, 560)
+    minimumSize: WindowFit.minimumSize(eventModal, 460, 560)
     implicitWidth: Math.max(minimumSize.width, Theme.modalWidth(parentWindow, screen, 560))
     implicitHeight: Math.max(minimumSize.height, Theme.modalHeight(parentWindow, screen, Math.max(720, chromeHeight + contentNaturalHeight)))
     color: Theme.windowSurface

@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.DCommon.Widgets
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: importModal
@@ -198,7 +199,7 @@ FloatingWindow {
     readonly property real contentNaturalHeight: contentColumn.implicitHeight
 
     title: I18n.tr("Import events", "import modal window title")
-    minimumSize: Qt.size(460, 360)
+    minimumSize: WindowFit.minimumSize(importModal, 460, 360)
     implicitWidth: Math.max(minimumSize.width, Theme.modalWidth(parentWindow, screen, 560))
     implicitHeight: Math.max(minimumSize.height, Theme.modalHeight(parentWindow, screen, Math.max(420, chromeHeight + contentNaturalHeight)))
     color: Theme.windowSurface
