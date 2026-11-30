@@ -157,6 +157,51 @@ func TestSyncConditionalNotModified(t *testing.T) {
 	}
 }
 
+const noTTLFeed = `BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//test//test//EN
+BEGIN:VEVENT
+UID:evt-1@test
+DTSTART:20260507T140000Z
+DTEND:20260507T150000Z
+SUMMARY:Hello
+END:VEVENT
+END:VCALENDAR
+`
+
+func TestSyncWithoutPublishedTTLDefersToEngineInterval(t *testing.T) {
+	const etag = `"v1"`
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("If-None-Match") == etag {
+			w.WriteHeader(http.StatusNotModified)
+			return
+		}
+		w.Header().Set("ETag", etag)
+		_, _ = w.Write([]byte(noTTLFeed))
+	}))
+	defer server.Close()
+
+	p := testProvider(server.URL)
+	cal := calendar.Calendar{ID: "cal", RemoteID: remoteID}
+
+	fresh, err := p.Sync(context.Background(), cal, calendar.SyncCursor{})
+	if err != nil {
+		t.Fatalf("fresh Sync: %v", err)
+	}
+	if fresh.RetryAfter != 0 {
+		t.Errorf("fresh RetryAfter = %v, want 0", fresh.RetryAfter)
+	}
+
+	legacy := calendar.SyncCursor{CalendarID: cal.ID, Token: `{"etag":"\"v1\"","ttlSeconds":3600}`}
+	notModified, err := p.Sync(context.Background(), cal, legacy)
+	if err != nil {
+		t.Fatalf("legacy cursor Sync: %v", err)
+	}
+	if notModified.RetryAfter != 0 {
+		t.Errorf("legacy cursor RetryAfter = %v, want 0", notModified.RetryAfter)
+	}
+}
+
 const rawNewlineFeed = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\n\r\nBEGIN:VEVENT\r\nUID:evt-raw@test\r\nSUMMARY:Holiday\r\nDESCRIPTION:first line\n\nsecond: line\nthird line\r\nDTSTART;VALUE=DATE:20260927\r\nDTEND;VALUE=DATE:20260927\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
 
 func TestSyncFoldsRawNewlinesInTextValues(t *testing.T) {
