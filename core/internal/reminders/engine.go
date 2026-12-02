@@ -732,11 +732,12 @@ func taskUrgency(priority int) byte {
 }
 
 func taskBody(task *ent.Task, timed taskTrigger, now time.Time, s settings.UISettings, loc *time.Location) string {
-	when := dayPhrase(timed.base.In(loc), now.In(loc))
-	if !task.AllDay {
-		when += " at " + s.Clock(timed.base.In(loc))
+	var body string
+	if task.AllDay {
+		body = timed.kind + " " + dayPhrase(timed.base.In(loc), now.In(loc))
+	} else {
+		body = formatTimedBody(timed.kind, timed.base, now, s, loc)
 	}
-	body := timed.kind + " " + when
 	if task.Location != "" {
 		body += "\n" + task.Location
 	}
@@ -842,18 +843,55 @@ func eventBody(ev *ent.Event, now time.Time, s settings.UISettings, loc *time.Lo
 	case ev.AllDay:
 		when = "All day " + dayPhrase(localMidnight(ev.Start, loc), now.In(loc))
 	default:
-		start := ev.Start.In(loc)
-		verb := "Starts"
-		if start.Before(now) {
-			verb = "Started"
-		}
-		when = fmt.Sprintf("%s %s at %s", verb, dayPhrase(start, now.In(loc)), s.Clock(start))
+		when = formatTimedBody("Starts", ev.Start, now, s, loc)
 	}
 
 	if ev.Location != "" {
 		return when + "\n" + ev.Location
 	}
 	return when
+}
+
+func formatTimedBody(verb string, target, now time.Time, s settings.UISettings, loc *time.Location) string {
+	t := target.In(loc)
+	clock := fmt.Sprintf("%s at %s", dayPhrase(t, now.In(loc)), s.Clock(t))
+	diff := target.Sub(now)
+	if diff < 0 {
+		if verb == "Starts" {
+			verb = "Started"
+		}
+		if span := formatSpan(-diff); span != "" {
+			return fmt.Sprintf("%s %s ago (%s)", verb, span, clock)
+		}
+		return fmt.Sprintf("%s now (%s)", verb, clock)
+	}
+	if span := formatSpan(diff); span != "" {
+		return fmt.Sprintf("%s in %s (%s)", verb, span, clock)
+	}
+	return fmt.Sprintf("%s now (%s)", verb, clock)
+}
+
+func formatSpan(d time.Duration) string {
+	mins := int(math.Round(d.Minutes()))
+	if mins <= 0 {
+		return ""
+	}
+	if mins < 60 {
+		return fmt.Sprintf("%d min", mins)
+	}
+	if mins < 24*60 {
+		h, m := mins/60, mins%60
+		if m == 0 {
+			return fmt.Sprintf("%d hr", h)
+		}
+		return fmt.Sprintf("%d hr %d min", h, m)
+	}
+	days := mins / (24 * 60)
+	remH := (mins % (24 * 60)) / 60
+	if remH == 0 {
+		return fmt.Sprintf("%d d", days)
+	}
+	return fmt.Sprintf("%d d %d hr", days, remH)
 }
 
 func dayPhrase(t, now time.Time) string {
