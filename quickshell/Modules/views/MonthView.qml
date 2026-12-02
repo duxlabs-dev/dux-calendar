@@ -542,22 +542,10 @@ Item {
                                 }
                             }
 
-                            StyledText {
+                            MoreEventsLabel {
                                 id: moreLabel
-                                visible: dayCell.displayEvents.length > dayCell.maxChips
-                                text: I18n.tr("+%1 more", "overflow label in month grid day cell, %1 is the number of hidden events").arg(dayCell.displayEvents.length - dayCell.maxChips)
-                                font.pixelSize: 10
-                                color: Theme.surfaceVariantText
-                                width: parent.width
-
-                                MouseArea {
-                                    anchors.fill: parent
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: mouse => {
-                                        mouse.accepted = true;
-                                        dayPopover.show(dayCell.cellDate, dayCell.displayEvents, moreLabel);
-                                    }
-                                }
+                                hiddenCount: dayCell.displayEvents.length - dayCell.maxChips
+                                onActivated: dayPopover.show(dayCell.cellDate, dayCell.displayEvents, moreLabel)
                             }
                         }
 
