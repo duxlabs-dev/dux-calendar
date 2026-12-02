@@ -10,7 +10,7 @@ StyledText {
     signal activated
 
     visible: hiddenCount > 0
-    text: I18n.tr("+%1 more", "overflow label in month grid day cell, %1 is the number of hidden events").arg(hiddenCount)
+    text: I18n.tr("+%1 more", "overflow label in month grid day cell and week view all-day strip, %1 is the number of hidden events").arg(hiddenCount)
     font.pixelSize: 10
     color: Theme.surfaceVariantText
     width: parent?.width ?? 0

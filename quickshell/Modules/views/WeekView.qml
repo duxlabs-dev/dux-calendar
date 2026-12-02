@@ -650,7 +650,7 @@ Item {
                                     hiddenCount: allDayCell.dayEvents.length - allDayCell.visibleCount
                                     height: visible ? root.allDayChipHeight : 0
                                     verticalAlignment: Text.AlignVCenter
-                                    leftPadding: 4
+                                    leftPadding: Theme.spacingXS
                                     onActivated: allDayPopover.show(allDayCell.day, allDayCell.dayEvents, allDayMore)
                                 }
                             }
