@@ -304,7 +304,45 @@ func startHTTP(ctx context.Context, cfg *config.Config, r *repo.Repo, registry *
 		return nil, "", errCh, nil
 	}
 
+	router := newHTTPRouter(cfg, r, registry, secrets, broker)
+
+	addr := cfg.APIAddr
+	if addr == "" {
+		addr = "127.0.0.1:0"
+	}
+
+	httpServer := &http.Server{
+		Addr:              addr,
+		Handler:           router,
+		ReadHeaderTimeout: 10 * time.Second,
+	}
+
+	listener, err := boundListener(httpServer.Addr)
+	if err != nil {
+		return nil, "", nil, err
+	}
+
+	errCh := make(chan error, 1)
+	go func() {
+		err := httpServer.Serve(listener)
+		if errors.Is(err, http.ErrServerClosed) {
+			errCh <- nil
+			return
+		}
+		errCh <- err
+	}()
+
+	go func() {
+		<-ctx.Done()
+		shutdownHTTP(httpServer)
+	}()
+
+	return httpServer, listener.Addr().String(), errCh, nil
+}
+
+func newHTTPRouter(cfg *config.Config, r *repo.Repo, registry *calendar.Registry, secrets calendar.SecretStore, broker *auth_handler.CallbackBroker) chi.Router {
 	router := chi.NewRouter()
+	router.Use(requireLiteralHost)
 
 	router.Get("/health", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
@@ -354,38 +392,7 @@ func startHTTP(ctx context.Context, cfg *config.Config, r *repo.Repo, registry *
 		calendar_handler.RegisterHandlers(srvImpl, group)
 	})
 
-	addr := cfg.APIAddr
-	if addr == "" {
-		addr = "127.0.0.1:0"
-	}
-
-	httpServer := &http.Server{
-		Addr:              addr,
-		Handler:           router,
-		ReadHeaderTimeout: 10 * time.Second,
-	}
-
-	listener, err := boundListener(httpServer.Addr)
-	if err != nil {
-		return nil, "", nil, err
-	}
-
-	errCh := make(chan error, 1)
-	go func() {
-		err := httpServer.Serve(listener)
-		if errors.Is(err, http.ErrServerClosed) {
-			errCh <- nil
-			return
-		}
-		errCh <- err
-	}()
-
-	go func() {
-		<-ctx.Done()
-		shutdownHTTP(httpServer)
-	}()
-
-	return httpServer, listener.Addr().String(), errCh, nil
+	return router
 }
 
 func shutdownHTTP(srv *http.Server) {
