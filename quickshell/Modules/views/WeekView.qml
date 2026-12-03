@@ -218,6 +218,13 @@ Item {
         id: chipTooltip
     }
 
+    MonthDayPopover {
+        id: allDayPopover
+        selectedEventKeys: root.selectedEventKeys
+        onEventClicked: (ev, modifiers) => root.eventClicked(ev, modifiers)
+        onEventContextRequested: (ev, anchorItem, x, y) => root.eventContextRequested(ev, anchorItem, x, y)
+    }
+
     function eventTooltip(ev) {
         const suffix = (ev.location ? " · " + ev.location : "") + (ev.calendar ? " · " + DankCalService.calendarNames(ev) : "");
         if (ev.allDay)
@@ -254,12 +261,14 @@ Item {
         return DankCalService.eventsForDay(day).filter(ev => ev.allDay);
     }
 
+    readonly property int allDayRowCap: 3
+
     readonly property int allDayMax: {
         eventsVersion;
         let max = 0;
         for (let i = -1; i <= 7; i++)
             max = Math.max(max, allDayEventsFor(dayAt(i)).length);
-        return Math.min(max, 2);
+        return Math.min(max, allDayRowCap);
     }
 
     function hiddenInfoFor(day) {
@@ -537,6 +546,8 @@ Item {
                                 root.eventsVersion;
                                 return root.allDayEventsFor(root.dayAt(index - 1));
                             }
+                            readonly property bool hasOverflow: dayEvents.length > root.allDayRowCap
+                            readonly property int visibleCount: hasOverflow ? root.allDayRowCap - 1 : dayEvents.length
 
                             width: root.dayWidth
                             height: parent.height
@@ -566,7 +577,7 @@ Item {
 
                                 Repeater {
                                     model: ScriptModel {
-                                        values: allDayCell.dayEvents.slice(0, 2)
+                                        values: allDayCell.dayEvents.slice(0, allDayCell.visibleCount)
                                     }
 
                                     Rectangle {
@@ -632,6 +643,15 @@ Item {
                                             }
                                         }
                                     }
+                                }
+
+                                MoreEventsLabel {
+                                    id: allDayMore
+                                    hiddenCount: allDayCell.dayEvents.length - allDayCell.visibleCount
+                                    height: visible ? root.allDayChipHeight : 0
+                                    verticalAlignment: Text.AlignVCenter
+                                    leftPadding: Theme.spacingXS
+                                    onActivated: allDayPopover.show(allDayCell.day, allDayCell.dayEvents, allDayMore)
                                 }
                             }
                         }
