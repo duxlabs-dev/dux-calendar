@@ -71,6 +71,9 @@ func (p *Provider) ListCalendars(ctx context.Context) ([]cal.Calendar, error) {
 	p.notices = nil
 
 	cals, calErr := p.listEventCalendars(ctx)
+	if isMissingScope(calErr) {
+		calErr = fmt.Errorf("%w: %v", cal.ErrReauthRequired, calErr)
+	}
 	taskLists, taskErr := p.listTaskLists(ctx)
 
 	switch {
@@ -138,9 +141,10 @@ func isServiceDisabled(err error) bool {
 // Tasks without blocking Calendar. Older account tokens lack the Tasks scope
 // because it was added after Calendar support shipped.
 func isOptionalServiceUnavailable(err error) bool {
-	if isServiceDisabled(err) {
-		return true
-	}
+	return isServiceDisabled(err) || isMissingScope(err)
+}
+
+func isMissingScope(err error) bool {
 	var apiErr *googleapi.Error
 	if !errors.As(err, &apiErr) || apiErr.Code != http.StatusForbidden {
 		return false

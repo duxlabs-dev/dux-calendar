@@ -241,6 +241,10 @@ func AddEvolution(ctx context.Context, r *repo.Repo, in EvolutionInput) (Result,
 // FinishGoogle stores a completed OAuth flow as an account keyed by the
 // authorized email address.
 func FinishGoogle(ctx context.Context, r *repo.Repo, secrets calendar.SecretStore, flow *oauth.GoogleFlow, tok *oauth2.Token) (Result, error) {
+	if err := oauth.CheckGoogleCalendarAccess(tok); err != nil {
+		return Result{}, err
+	}
+
 	email, err := FetchGoogleEmail(ctx, flow.Config(), tok)
 	if err != nil {
 		return Result{}, fmt.Errorf("fetch google profile: %w", err)

@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
+	"strings"
 	"time"
 
 	"golang.org/x/oauth2"
@@ -26,6 +28,24 @@ func GoogleScopes() []string {
 		"https://www.googleapis.com/auth/userinfo.email",
 		"openid",
 	}
+}
+
+var ErrGoogleCalendarAccessMissing = errors.New("google calendar access was not granted; sign in again and allow every calendar permission")
+
+func CheckGoogleCalendarAccess(tok *oauth2.Token) error {
+	granted, _ := tok.Extra("scope").(string)
+	if granted == "" {
+		return nil
+	}
+
+	scopes := strings.Fields(granted)
+	if slices.Contains(scopes, gcalendar.CalendarScope) {
+		return nil
+	}
+	if !slices.Contains(scopes, gcalendar.CalendarEventsScope) || !slices.Contains(scopes, gcalendar.CalendarCalendarlistReadonlyScope) {
+		return ErrGoogleCalendarAccessMissing
+	}
+	return nil
 }
 
 func GoogleConfig(creds GoogleAppCredentials, redirectURL string) *oauth2.Config {
