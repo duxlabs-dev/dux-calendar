@@ -89,7 +89,7 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	}
 	calendarID := entEv.Edges.Calendar.ID
 
-	ev, err := eventFromParams(domainEventFromEnt(entEv), req.Params)
+	ev, err := eventFromParams(eventconv.FromEnt(entEv), req.Params)
 	if err != nil {
 		w.RespondError(req.ID, err.Error())
 		return
@@ -162,7 +162,7 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	}
 	defer provider.Close()
 
-	if err := provider.DeleteEvent(ctx, domCal, domainEventFromEnt(entEv)); err != nil {
+	if err := provider.DeleteEvent(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
 		w.RespondError(req.ID, fmt.Sprintf("delete event: %v", err))
 		return
 	}
@@ -178,7 +178,7 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 // deleteEventOccurrence removes one instance of a recurring series by adding
 // an EXDATE to the master and updating it in place.
 func deleteEventOccurrence(ctx context.Context, w *ConnWriter, req Request, deps Deps, entEv *ent.Event, calendarID string, occStart time.Time) {
-	ev := domainEventFromEnt(entEv)
+	ev := eventconv.FromEnt(entEv)
 	if ev.Recurrence == nil || len(ev.Recurrence.RRule)+len(ev.Recurrence.RDate) == 0 {
 		w.RespondError(req.ID, "event is not recurring")
 		return
@@ -608,33 +608,6 @@ func reminderMinutes(raw any) (int, bool) {
 	default:
 		return 0, false
 	}
-}
-
-func domainEventFromEnt(e *ent.Event) calendar.Event {
-	ev := calendar.Event{
-		ID:            e.ID,
-		UID:           e.UID,
-		RemoteID:      e.RemoteID,
-		Etag:          e.Etag,
-		Summary:       e.Summary,
-		Description:   e.Description,
-		Location:      e.Location,
-		URL:           e.URL,
-		MeetingURL:    e.MeetingURL,
-		Status:        calendar.EventStatus(e.Status),
-		Start:         e.Start,
-		End:           e.End,
-		AllDay:        e.AllDay,
-		StartTimeZone: e.StartTz,
-		EndTimeZone:   e.EndTz,
-		Recurrence:    calendar.RecurrenceFromMap(e.Recurrence),
-		RecurringID:   e.RecurringID,
-		Reminders:     calendar.RemindersFromMaps(e.Reminders),
-	}
-	if e.OriginalStart != nil {
-		ev.OriginalStart = *e.OriginalStart
-	}
-	return ev
 }
 
 func persistEvent(ctx context.Context, deps Deps, calendarID string, ev *calendar.Event) (*ent.Event, error) {

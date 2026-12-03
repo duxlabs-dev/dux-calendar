@@ -193,5 +193,11 @@ func mapEvent(e *ent.Event) map[string]any {
 	if len(e.Reminders) > 0 {
 		entry["reminders"] = e.Reminders
 	}
+	if e.Transparency != "" {
+		entry["transparency"] = e.Transparency
+	}
+	if len(e.Categories) > 0 {
+		entry["categories"] = e.Categories
+	}
 	return entry
 }
