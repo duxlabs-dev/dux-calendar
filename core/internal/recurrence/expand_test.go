@@ -177,6 +177,39 @@ func TestExpandYearlyFromDistantPast(t *testing.T) {
 	assert.Equal(t, time.Date(2026, 3, 15, 0, 0, 0, 0, time.UTC), got[0])
 }
 
+func TestExpandYearlyByMonthDayDefaultsToStartMonth(t *testing.T) {
+	series := recurrence.Series{
+		Start:  time.Date(2025, 1, 2, 0, 0, 0, 0, time.UTC),
+		AllDay: true,
+		RRule:  []string{"FREQ=YEARLY;WKST=MO;INTERVAL=1;BYMONTHDAY=2"},
+	}
+
+	got, err := recurrence.Expand(series,
+		time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC),
+		time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC))
+	require.NoError(t, err)
+	require.Len(t, got, 2)
+	assert.Equal(t, time.Date(2025, 1, 2, 0, 0, 0, 0, time.UTC), got[0])
+	assert.Equal(t, time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC), got[1])
+}
+
+func TestExpandYearlyByMonthDayWithByDayNotRestrictedToStartMonth(t *testing.T) {
+	series := recurrence.Series{
+		Start:  time.Date(2026, 2, 13, 0, 0, 0, 0, time.UTC),
+		AllDay: true,
+		RRule:  []string{"FREQ=YEARLY;BYMONTHDAY=13;BYDAY=FR"},
+	}
+
+	got, err := recurrence.Expand(series,
+		time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC),
+		time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC))
+	require.NoError(t, err)
+	require.Len(t, got, 3)
+	assert.Equal(t, time.Date(2026, 2, 13, 0, 0, 0, 0, time.UTC), got[0])
+	assert.Equal(t, time.Date(2026, 3, 13, 0, 0, 0, 0, time.UTC), got[1])
+	assert.Equal(t, time.Date(2026, 11, 13, 0, 0, 0, 0, time.UTC), got[2])
+}
+
 func TestExpandErrors(t *testing.T) {
 	start := time.Date(2026, 1, 5, 9, 0, 0, 0, time.UTC)
 	tests := []struct {
