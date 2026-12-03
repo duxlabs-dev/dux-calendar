@@ -1836,8 +1836,8 @@ Singleton {
         }
     }
 
-    // accountSummary renders a calendar's owning account as "Provider · label"
-    // (e.g. "Google · me@gmail.com"), or just the provider when there's no label.
+    // accountSummary renders a calendar's owning account as "label · Provider"
+    // (e.g. "me@gmail.com · Google"), or just the provider when there's no label.
     function accountSummary(calendarId) {
         const cal = calendarById(calendarId);
         if (!cal)
@@ -1849,6 +1849,6 @@ Singleton {
         const label = accountLabel(acc);
         if (!label || label === provider)
             return provider;
-        return provider + " · " + label;
+        return label + " · " + provider;
     }
 }

@@ -1320,9 +1320,10 @@ Item {
                         readonly property bool keyringLocked: modelData.keyringLocked === true
                         readonly property bool healthy: !needsReauth && !keyringLocked && authorized
                         readonly property string noticeText: root.accountNotice(modelData)
+                        readonly property string accountTitle: DankCalService.accountLabel(modelData)
 
-                        title: meta.label
-                        subtitle: DankCalService.accountLabel(modelData)
+                        title: accountTitle || meta.label
+                        subtitle: accountTitle && accountTitle !== meta.label ? meta.label : ""
 
                         leading: Rectangle {
                             width: Theme.iconButtonSize
