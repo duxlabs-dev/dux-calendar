@@ -97,6 +97,14 @@ update-qtbase:
 	git submodule update --remote --merge dux-qt-base
 	nix --extra-experimental-features 'nix-command flakes' flake update dux-qt-base
 
+DUX_GO_MODULES ?= dux-go
+
+# GOWORK=off so a local go.work never leaks checkout paths into go.mod/go.sum.
+.PHONY: update-go
+update-go:
+	cd core && GOWORK=off GOPROXY=direct go get $(addprefix github.com/duxlabs-dev/,$(addsuffix @master,$(DUX_GO_MODULES)))
+	cd core && GOWORK=off go mod tidy
+
 i18n-extract:
 	@python3 $(SHELL_DIR)/translations/extract_translations.py
 
@@ -171,6 +179,7 @@ help:
 	@echo "  clean / test / fmt / vet"
 	@echo "  update-common      - Bump the dux-qml-common submodule + flake input"
 	@echo "  update-qtbase      - Bump the dux-qt-base submodule + flake input"
+	@echo "  update-go          - Bump dux-go to master (DUX_GO_MODULES=... to pick)"
 	@echo "  i18n-extract       - Regenerate translations/en.json from I18n.tr() calls"
 	@echo "  i18n-local         - Re-extract and show added/removed terms (no POEditor)"
 	@echo "  i18n-test          - Extract and validate, no POEditor calls"
