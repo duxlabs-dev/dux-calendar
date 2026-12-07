@@ -14,9 +14,7 @@ Singleton {
     readonly property url cache: `${xdgCache}/dankcal`
     readonly property url imagecache: `${cache}/imagecache`
 
-    // False on a dux-qt-base without iconThemeRevision, whose icon provider fails on "?rev=".
-    readonly property bool iconThemeLive: "iconThemeRevision" in Quickshell
-    readonly property int iconThemeRevision: iconThemeLive ? Quickshell.iconThemeRevision : 0
+    readonly property int iconThemeRevision: Quickshell.iconThemeRevision
 
     function stringify(path: url): string {
         return path.toString().replace(/%20/g, " ");
@@ -55,7 +53,7 @@ Singleton {
         if (typeof DC.Paths.themeIconUrl === "function")
             return DC.Paths.themeIconUrl(iconName);
         const url = Quickshell.iconPath(iconName, true) || "";
-        return url && iconThemeLive ? url + "?rev=" + iconThemeRevision : url;
+        return url ? url + "?rev=" + iconThemeRevision : url;
     }
 
     function copyPathToClipboard(path: string): void {
