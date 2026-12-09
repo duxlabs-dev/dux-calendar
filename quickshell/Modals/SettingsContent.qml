@@ -313,6 +313,23 @@ Item {
         onDoubleClicked: root.windowDragControls.tryToggleMaximize()
     }
 
+    // The page scrolls away behind its header
+    Loader {
+        x: -SettingsMetrics.focusGutter
+        width: parent.width + SettingsMetrics.focusGutter * 2
+        height: pageHeader.height - SettingsMetrics.focusGutter
+        active: pageLoader.item?.isSettingsPage ?? false
+        sourceComponent: DEdgeFade {
+            target: pageLoader.item
+
+            Binding {
+                target: pageLoader.item
+                property: "fadeEdges"
+                value: false
+            }
+        }
+    }
+
     Item {
         id: pageHeader
         anchors.left: parent.left
@@ -334,6 +351,7 @@ Item {
     }
 
     Loader {
+        id: pageLoader
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: pageHeader.bottom
