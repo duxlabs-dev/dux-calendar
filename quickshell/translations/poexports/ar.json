@@ -18,13 +18,13 @@
     "%1 events selected": "تم تحديد %1 من الأحداث"
   },
   "%1 not detected — using the %2 preset.": {
-    "%1 not detected — using the %2 preset.": "لم يكتشف 1% — سيتم اعداد 2% السابق."
+    "%1 not detected — using the %2 preset.": "لم يكتشف %1 — سيتم اعداد %2 السابق."
   },
   "%1 not detected, using %2.": {
-    "%1 not detected, using %2.": "لم يكتشف 1%،سيتم اعداد 2%."
+    "%1 not detected, using %2.": "لم يكتشف %1،سيتم اعداد %2."
   },
   "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": {
-    "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": "غالبًا ما يُرجع 1% القيمة 2% خلال الدقائق الأولى بعد إنشاء تسجيل التطبيق أو تغييره. انتظر دقيقة أو دقيقتين ثم حاول مرة أخرى."
+    "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": "غالبًا ما يُرجع %1 القيمة %2 خلال الدقائق الأولى بعد إنشاء تسجيل التطبيق أو تغييره. انتظر دقيقة أو دقيقتين ثم حاول مرة أخرى."
   },
   "%1 overlapping events": {
     "%1 overlapping events": "%1 من الأحداث المتداخلة"
@@ -33,22 +33,22 @@
     "%1 selected": "تم تحديد %1"
   },
   "%1 theme missing or invalid — using the %2 preset.": {
-    "%1 theme missing or invalid — using the %2 preset.": "سمة 1% غير موجودة أو تالفه — سيتم ضبط 2% السابق ."
+    "%1 theme missing or invalid — using the %2 preset.": "سمة %1 غير موجودة أو تالفه — سيتم ضبط %2 السابق ."
   },
   "%1 time": {
     "%1 time": ""
   },
   "%1 times": {
-    "%1 times": "من المرات"
+    "%1 times": "%1 مرات"
   },
   "%1 will close and reopen with the new zoom.": {
-    "%1 will close and reopen with the new zoom.": "سيتم إعادة فتح 1% مع التكبير الجديد."
+    "%1 will close and reopen with the new zoom.": "سيتم إعادة فتح %1 مع التكبير الجديد."
   },
   "%1 · All day": {
     "%1 · All day": "%1 · طوال اليوم"
   },
   "%1, %2 and %3 calendars.": {
-    "%1, %2 and %3 calendars.": "تقويمات 1% و2% و3%."
+    "%1, %2 and %3 calendars.": "تقويمات %1 و%2 و%3."
   },
   "%1d before": {
     "%1d before": "قبل %1ي"
@@ -72,7 +72,7 @@
     "%1w before": "قبل %1 اسابيع"
   },
   "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": {
-    "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": "‏%2 هو تطبيق تقويم لسطح مكتب لينكس الحديث، يتميز بتصميم <a href=\"%3\" style=\"text-decoration:none; color:%1;\">Material 3</a>، وواجهة سطر أوامر قابلة للتخصيص وواجهة Socket API لدعم التكامل مع التطبيقات الأخرى.<br /><br/>تم تطويره باستخدام 4%، وهو إطار عمل QT6 لبناء بيئات سطح المكتب، و5%، وهي لغة برمجة مترجمة وذات أنواع ثابتة."
+    "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": "‏%2 هو تطبيق تقويم لسطح مكتب لينكس الحديث، يتميز بتصميم <a href=\"%3\" style=\"text-decoration:none; color:%1;\">Material 3</a>، وواجهة سطر أوامر قابلة للتخصيص وواجهة Socket API لدعم التكامل مع التطبيقات الأخرى.<br /><br/>تم تطويره باستخدام %4، وهو إطار عمل QT6 لبناء بيئات سطح المكتب، و%5، وهي لغة برمجة مترجمة وذات أنواع ثابتة."
   },
   "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": {
     "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": "%3 غيرمتاح. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">فعل API</a> أو أعد توصيل هذا الحساب، ثم أعد التحديث لمزامنة المهام."
