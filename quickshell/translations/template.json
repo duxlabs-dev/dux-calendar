@@ -191,7 +191,7 @@
   {
     "term": "+%1 more",
     "translation": "",
-    "context": "overflow label in month grid day cell, %1 is the number of hidden events",
+    "context": "overflow label in month grid day cell and week view all-day strip, %1 is the number of hidden events",
     "reference": "",
     "comment": ""
   },
@@ -1316,13 +1316,6 @@
     "comment": ""
   },
   {
-    "term": "Decrease",
-    "translation": "",
-    "context": "slider row step down button",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Default",
     "translation": "",
     "context": "font family dropdown option for the bundled font",
@@ -1921,13 +1914,6 @@
     "term": "Importing...",
     "translation": "",
     "context": "import dialog button while the import runs",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Increase",
-    "translation": "",
-    "context": "slider row step up button",
     "reference": "",
     "comment": ""
   },

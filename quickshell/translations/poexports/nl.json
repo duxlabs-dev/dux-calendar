@@ -36,7 +36,7 @@
     "%1 theme missing or invalid — using the %2 preset.": "%1-thema ontbreekt of is ongeldig — de voorinstelling %2 wordt gebruikt."
   },
   "%1 time": {
-    "%1 time": ""
+    "%1 time": "%1 keer"
   },
   "%1 times": {
     "%1 times": "%1 keer"
@@ -563,9 +563,6 @@
   "Decline": {
     "Decline": "Weigeren"
   },
-  "Decrease": {
-    "Decrease": "Verlagen"
-  },
   "Default": {
     "Default": "Standaard"
   },
@@ -823,9 +820,6 @@
   },
   "Importing...": {
     "Importing...": "Importeren..."
-  },
-  "Increase": {
-    "Increase": "Verhogen"
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "Initiële herinnering ingesteld bij nieuwe afspraken."

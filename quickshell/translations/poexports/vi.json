@@ -563,9 +563,6 @@
   "Decline": {
     "Decline": "Từ chối"
   },
-  "Decrease": {
-    "Decrease": "Giảm"
-  },
   "Default": {
     "Default": ""
   },
@@ -823,9 +820,6 @@
   },
   "Importing...": {
     "Importing...": "Đang nhập..."
-  },
-  "Increase": {
-    "Increase": "Tăng"
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "Lời nhắc mặc định được đặt khi tạo sự kiện mới."

@@ -6,49 +6,49 @@
     "%1 PM": "%1 PM"
   },
   "%1 access wasn't granted. Reconnect this account to sync tasks.": {
-    "%1 access wasn't granted. Reconnect this account to sync tasks.": ""
+    "%1 access wasn't granted. Reconnect this account to sync tasks.": "No se concedió acceso a %1. Vuelve a conectar esta cuenta para sincronizar tareas."
   },
   "%1 appointments fall outside core hours": {
-    "%1 appointments fall outside core hours": ""
+    "%1 appointments fall outside core hours": "%1 citas caen fuera del horario laboral principal"
   },
   "%1 calendars via app-specific password.": {
-    "%1 calendars via app-specific password.": ""
+    "%1 calendars via app-specific password.": "%1 calendarios mediante contraseña específica de la aplicación."
   },
   "%1 events selected": {
-    "%1 events selected": ""
+    "%1 events selected": "%1 eventos seleccionados"
   },
   "%1 not detected — using the %2 preset.": {
-    "%1 not detected — using the %2 preset.": ""
+    "%1 not detected — using the %2 preset.": "%1 no detectado; se usa el ajuste predeterminado %2."
   },
   "%1 not detected, using %2.": {
-    "%1 not detected, using %2.": ""
+    "%1 not detected, using %2.": "%1 no detectado, usando %2."
   },
   "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": {
-    "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": ""
+    "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": "%1 suele devolver %2 durante los primeros minutos tras crear o cambiar el registro de una aplicación. Espera un par de minutos e inténtalo de nuevo."
   },
   "%1 overlapping events": {
-    "%1 overlapping events": ""
+    "%1 overlapping events": "%1 eventos superpuestos"
   },
   "%1 selected": {
-    "%1 selected": ""
+    "%1 selected": "%1 seleccionado(s)"
   },
   "%1 theme missing or invalid — using the %2 preset.": {
-    "%1 theme missing or invalid — using the %2 preset.": ""
+    "%1 theme missing or invalid — using the %2 preset.": "El tema %1 no se encuentra o no es válido; se usa el ajuste predeterminado %2."
   },
   "%1 time": {
-    "%1 time": ""
+    "%1 time": "%1 vez"
   },
   "%1 times": {
-    "%1 times": ""
+    "%1 times": "%1 veces"
   },
   "%1 will close and reopen with the new zoom.": {
-    "%1 will close and reopen with the new zoom.": ""
+    "%1 will close and reopen with the new zoom.": "%1 se cerrará y reabrirá con el nuevo zoom."
   },
   "%1 · All day": {
     "%1 · All day": "%1 · Todo el dia"
   },
   "%1, %2 and %3 calendars.": {
-    "%1, %2 and %3 calendars.": ""
+    "%1, %2 and %3 calendars.": "Calendarios %1, %2 y %3."
   },
   "%1d before": {
     "%1d before": "%1d antes"
@@ -72,10 +72,10 @@
     "%1w before": "%1w antes"
   },
   "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": {
-    "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": ""
+    "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": "%2 es un calendario para el escritorio Linux moderno con un diseño <a href=\"%3\" style=\"text-decoration:none; color:%1;\">inspirado en Material 3</a>, además de una CLI modificable y una API de socket para integraciones.<br /><br/>Está construido con %4, un marco de trabajo QT6 para crear entornos de escritorio, y %5, un lenguaje de programación compilado y de tipado estático."
   },
   "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": {
-    "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": ""
+    "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": "%3 no está disponible. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Habilita su API</a> o vuelve a conectar esta cuenta, y luego actualiza para sincronizar tareas."
   },
   "(untitled)": {
     "(untitled)": "(sin título)"
@@ -84,13 +84,13 @@
     "+%1 more": "+% más"
   },
   "+1 day": {
-    "+1 day": ""
+    "+1 day": "+1 día"
   },
   "+1 week": {
-    "+1 week": ""
+    "+1 week": "+1 semana"
   },
   "1 appointment falls outside core hours": {
-    "1 appointment falls outside core hours": ""
+    "1 appointment falls outside core hours": "1 cita cae fuera del horario laboral principal"
   },
   "1 day before": {
     "1 day before": "1 día antes"
@@ -108,7 +108,7 @@
     "1 minute": "1 minuto"
   },
   "1 overlapping event": {
-    "1 overlapping event": ""
+    "1 overlapping event": "1 evento superpuesto"
   },
   "1 week before": {
     "1 week before": "1 semana antes"
@@ -171,13 +171,13 @@
     "5 minutes before": "5 minutos antes"
   },
   "50 uses %1 shapes. Lower values reduce rounding; higher values increase it.": {
-    "50 uses %1 shapes. Lower values reduce rounding; higher values increase it.": ""
+    "50 uses %1 shapes. Lower values reduce rounding; higher values increase it.": "50 usa formas %1. Los valores más bajos reducen el redondeo; los valores más altos lo aumentan."
   },
   "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">MIT License</a>": {
     "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">MIT License</a>": "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">Licencia MIT</a>"
   },
   "A folder of %1 files on this machine.": {
-    "A folder of %1 files on this machine.": ""
+    "A folder of %1 files on this machine.": "Una carpeta de archivos %1 en este equipo."
   },
   "API": {
     "API": "API"
@@ -192,22 +192,22 @@
     "Account connected": "Cuenta conectada"
   },
   "Account options": {
-    "Account options": ""
+    "Account options": "Opciones de la cuenta"
   },
   "Account problem — click for options": {
-    "Account problem — click for options": ""
+    "Account problem — click for options": "Problema con la cuenta — haz clic para ver opciones"
   },
   "Accounts": {
     "Accounts": "Cuentas"
   },
   "Actions apply to the whole selection": {
-    "Actions apply to the whole selection": ""
+    "Actions apply to the whole selection": "Las acciones se aplican a toda la selección"
   },
   "Add": {
     "Add": "Añadir"
   },
   "Add a %1, local, %2, or %3 account with a task list to create tasks.": {
-    "Add a %1, local, %2, or %3 account with a task list to create tasks.": ""
+    "Add a %1, local, %2, or %3 account with a task list to create tasks.": "Añade una cuenta %1, local, %2 o %3 con una lista de tareas para crear tareas."
   },
   "Add a calendar": {
     "Add a calendar": "Añadir al calendario"
@@ -219,19 +219,19 @@
     "Add description": "Añadir descripción"
   },
   "Add or remove an event from the selection": {
-    "Add or remove an event from the selection": ""
+    "Add or remove an event from the selection": "Añadir o eliminar un evento de la selección"
   },
   "Add reminder": {
-    "Add reminder": ""
+    "Add reminder": "Agregar recordatorio"
   },
   "Add task": {
-    "Add task": ""
+    "Add task": "Agregar tarea"
   },
   "Add title": {
     "Add title": "Añadir título"
   },
   "Add to calendar": {
-    "Add to calendar": ""
+    "Add to calendar": "Añadir al calendario"
   },
   "Adding…": {
     "Adding…": "Añadiendo..."
@@ -240,7 +240,7 @@
     "Adds a calendar to \"%1\".": "Añade un calendario a \"%1\"."
   },
   "After": {
-    "After": ""
+    "After": "Después de"
   },
   "Agenda": {
     "Agenda": "Agenda"
@@ -255,13 +255,13 @@
     "All day": "Todo el día"
   },
   "All done": {
-    "All done": ""
+    "All done": "Todo hecho"
   },
   "All events": {
-    "All events": ""
+    "All events": "Todos los eventos"
   },
   "All-day events": {
-    "All-day events": ""
+    "All-day events": "Eventos de todo el día"
   },
   "All-day reminder time": {
     "All-day reminder time": "Hora de recordatorio (todo el día)."
@@ -270,10 +270,10 @@
     "All-day reminder timing": "Hora de los recordatorios de todo el día"
   },
   "Already in %1": {
-    "Already in %1": ""
+    "Already in %1": "Ya está en %1"
   },
   "Also in these calendars": {
-    "Also in these calendars": ""
+    "Also in these calendars": "También en estos calendarios"
   },
   "Always use the dark theme.": {
     "Always use the dark theme.": "Usar siempre el modo oscuro."
@@ -282,7 +282,7 @@
     "Always use the light theme.": "Usar siempre el modo claro."
   },
   "App": {
-    "App": ""
+    "App": "Aplicación"
   },
   "App-specific password": {
     "App-specific password": "Contraseña específica de la aplicación"
@@ -294,7 +294,7 @@
     "Apple ID": "Apple ID"
   },
   "Apply and restart": {
-    "Apply and restart": ""
+    "Apply and restart": "Aplicar y reiniciar"
   },
   "Approve access in your browser. The window will return here automatically when %1 sends us back the authorization code.": {
     "Approve access in your browser. The window will return here automatically when %1 sends us back the authorization code.": "Autoriza el acceso en tu navegador. Volverás a esta ventana automáticamente cuando %1 devuelva el código de autorización."
@@ -321,7 +321,7 @@
     "Back": "Atrás"
   },
   "Back to the calendar": {
-    "Back to the calendar": ""
+    "Back to the calendar": "Volver al calendario"
   },
   "Backend": {
     "Backend": "Backend"
@@ -330,16 +330,16 @@
     "Backend not connected.": "Backend desconectado."
   },
   "Background blur": {
-    "Background blur": ""
+    "Background blur": "Desenfoque de fondo"
   },
   "Balanced": {
-    "Balanced": ""
+    "Balanced": "Equilibrado"
   },
   "Blurs what shows through the window. Needs an opacity below 100%.": {
-    "Blurs what shows through the window. Needs an opacity below 100%.": ""
+    "Blurs what shows through the window. Needs an opacity below 100%.": "Desenfoca lo que se ve a través de la ventana. Requiere una opacidad inferior al 100%."
   },
   "Busy": {
-    "Busy": ""
+    "Busy": "Ocupado"
   },
   "Calendar": {
     "Calendar": "Calendario"
@@ -348,22 +348,22 @@
     "Calendar Settings": "Ajustes del calendario"
   },
   "Calendar file": {
-    "Calendar file": ""
+    "Calendar file": "Archivo de calendario"
   },
   "Calendar name": {
     "Calendar name": "Nombre del calendario"
   },
   "Calendar options": {
-    "Calendar options": ""
+    "Calendar options": "Opciones del calendario"
   },
   "Calendar preselected when creating events.": {
-    "Calendar preselected when creating events.": ""
+    "Calendar preselected when creating events.": "Calendario preseleccionado al crear eventos."
   },
   "Calendars": {
     "Calendars": "Calendarios"
   },
   "Calendars couldn't be loaded; tasks are still syncing.": {
-    "Calendars couldn't be loaded; tasks are still syncing.": ""
+    "Calendars couldn't be loaded; tasks are still syncing.": "No se pudieron cargar los calendarios; las tareas se siguen sincronizando."
   },
   "Cancel": {
     "Cancel": "Cancelar"
@@ -372,10 +372,10 @@
     "Capabilities": "Funciones"
   },
   "Changes apply to the whole series": {
-    "Changes apply to the whole series": ""
+    "Changes apply to the whole series": "Los cambios se aplican a toda la serie"
   },
   "Choose a JSON color theme file.": {
-    "Choose a JSON color theme file.": ""
+    "Choose a JSON color theme file.": "Elija un archivo de tema de color JSON."
   },
   "Choose a provider": {
     "Choose a provider": "Selecciona el proveedor"
@@ -384,10 +384,10 @@
     "Choose calendar directory": "Elige la carpeta del calendario"
   },
   "Clear": {
-    "Clear": ""
+    "Clear": "Limpiar"
   },
   "Clear event selection": {
-    "Clear event selection": ""
+    "Clear event selection": "Borrar selección de eventos"
   },
   "Click to zoom · Esc to close": {
     "Click to zoom · Esc to close": "Click para hacer zoom · Esc para cancelar"
@@ -399,31 +399,31 @@
     "Client Secret": "Client Secret"
   },
   "Close": {
-    "Close": ""
+    "Close": "Cerrar"
   },
   "Close behavior": {
     "Close behavior": "Comportamiento al cerrar"
   },
   "Closing hides the window; reopen it from your app launcher.": {
-    "Closing hides the window; reopen it from your app launcher.": ""
+    "Closing hides the window; reopen it from your app launcher.": "Al cerrar se oculta la ventana; vuelva a abrirla desde el iniciador de aplicaciones."
   },
   "Collapse or expand a section": {
-    "Collapse or expand a section": ""
+    "Collapse or expand a section": "Contraer o expandir una sección"
   },
   "Color": {
-    "Color": ""
+    "Color": "Color"
   },
   "Color source": {
-    "Color source": "Fuente de color"
+    "Color source": "Origen del color"
   },
   "Coming soon": {
     "Coming soon": "Próximamente"
   },
   "Community": {
-    "Community": ""
+    "Community": "Comunidad"
   },
   "Completed": {
-    "Completed": ""
+    "Completed": "Completado"
   },
   "Confirm": {
     "Confirm": "Confirmar"
@@ -432,7 +432,7 @@
     "Confirm delete": "Confirmar borrado"
   },
   "Conflicts use events currently synced to %1. You can still import an overlapping event.": {
-    "Conflicts use events currently synced to %1. You can still import an overlapping event.": ""
+    "Conflicts use events currently synced to %1. You can still import an overlapping event.": "Los conflictos usan eventos actualmente sincronizados con %1. Todavía puedes importar un evento superpuesto."
   },
   "Connect": {
     "Connect": "Conectar"
@@ -441,10 +441,10 @@
     "Connect %1": "Conectar %1"
   },
   "Connect %1 Account": {
-    "Connect %1 Account": ""
+    "Connect %1 Account": "Conectar cuenta de %1"
   },
   "Connect any %1-compatible server.": {
-    "Connect any %1-compatible server.": ""
+    "Connect any %1-compatible server.": "Conecta cualquier servidor compatible con %1."
   },
   "Connected": {
     "Connected": "Conectado"
@@ -453,7 +453,7 @@
     "Connected calendar providers.": "Conectado a proveedor de calendario."
   },
   "Connected providers": {
-    "Connected providers": ""
+    "Connected providers": "Proveedores conectados"
   },
   "Connecting…": {
     "Connecting…": "Conectando..."
@@ -462,43 +462,43 @@
     "Continue": "Continuar"
   },
   "Copied %1 events": {
-    "Copied %1 events": ""
+    "Copied %1 events": "Se copiaron %1 eventos"
   },
   "Copied 1 event": {
-    "Copied 1 event": ""
+    "Copied 1 event": "Se copió 1 evento"
   },
   "Copied to clipboard": {
-    "Copied to clipboard": ""
+    "Copied to clipboard": "Copiado al portapapeles"
   },
   "Copy": {
     "Copy": "Copiar"
   },
   "Copy %1 events": {
-    "Copy %1 events": ""
+    "Copy %1 events": "Copiar %1 eventos"
   },
   "Copy event": {
-    "Copy event": ""
+    "Copy event": "Copiar evento"
   },
   "Copy link": {
-    "Copy link": ""
+    "Copy link": "Copiar enlace"
   },
   "Copy selected events": {
-    "Copy selected events": ""
+    "Copy selected events": "Copiar eventos seleccionados"
   },
   "Core hours": {
-    "Core hours": ""
+    "Core hours": "Horario principal"
   },
   "Could not read that file — expected a JSON color theme.": {
-    "Could not read that file — expected a JSON color theme.": ""
+    "Could not read that file — expected a JSON color theme.": "No se pudo leer ese archivo: se esperaba un tema de color JSON."
   },
   "Could not read that file.": {
     "Could not read that file.": "Imposible leer el archivo."
   },
   "Couldn't reconnect. Add the account again to sign in.": {
-    "Couldn't reconnect. Add the account again to sign in.": ""
+    "Couldn't reconnect. Add the account again to sign in.": "No se pudo volver a conectar. Añade la cuenta de nuevo para iniciar sesión."
   },
   "Couldn't update task": {
-    "Couldn't update task": ""
+    "Couldn't update task": "No se pudo actualizar la tarea"
   },
   "Create": {
     "Create": "Crear"
@@ -507,13 +507,13 @@
     "Create event": "Crear evento"
   },
   "Created %1 events": {
-    "Created %1 events": ""
+    "Created %1 events": "Se crearon %1 eventos"
   },
   "Created %1 of %2 events": {
-    "Created %1 of %2 events": ""
+    "Created %1 of %2 events": "Se crearon %1 de %2 eventos"
   },
   "Created 1 event": {
-    "Created 1 event": ""
+    "Created 1 event": "Se creó 1 evento"
   },
   "Credentials stay on this machine": {
     "Credentials stay on this machine": "Las credenciales permanecen en este equipo"
@@ -522,10 +522,10 @@
     "Custom": "Personalizado"
   },
   "Cut": {
-    "Cut": ""
+    "Cut": "Cortar"
   },
   "Cut %1 events": {
-    "Cut %1 events": ""
+    "Cut %1 events": "Cortar %1 eventos"
   },
   "Cut 1 event": {
     "Cut 1 event": "Cortar 1 evento"
@@ -534,7 +534,7 @@
     "Cut event": "Cortar evento"
   },
   "Cut selected events": {
-    "Cut selected events": ""
+    "Cut selected events": "Cortar eventos seleccionados"
   },
   "Daemon offline": {
     "Daemon offline": "Demonio offline"
@@ -546,16 +546,16 @@
     "Dark": "Oscuro"
   },
   "Date": {
-    "Date": ""
+    "Date": "Fecha"
   },
   "Date and time locale": {
-    "Date and time locale": ""
+    "Date and time locale": "Configuración regional de fecha y hora"
   },
   "Day": {
     "Day": "Día"
   },
   "Day actions": {
-    "Day actions": ""
+    "Day actions": "Acciones del día"
   },
   "Day view": {
     "Day view": "Vista de día"
@@ -563,14 +563,11 @@
   "Decline": {
     "Decline": "No asistiré"
   },
-  "Decrease": {
-    "Decrease": ""
-  },
   "Default": {
-    "Default": ""
+    "Default": "Predeterminado"
   },
   "Default calendar": {
-    "Default calendar": ""
+    "Default calendar": "Calendario predeterminado"
   },
   "Default event duration": {
     "Default event duration": "Duración predeterminada"
@@ -588,40 +585,40 @@
     "Delete \"%1\"?": "Eliminar \"%1\"?"
   },
   "Delete %1 events": {
-    "Delete %1 events": ""
+    "Delete %1 events": "Eliminar %1 eventos"
   },
   "Delete %1 events?": {
-    "Delete %1 events?": ""
+    "Delete %1 events?": "¿Eliminar %1 eventos?"
   },
   "Delete %1 events…": {
-    "Delete %1 events…": ""
+    "Delete %1 events…": "Eliminando %1 eventos…"
   },
   "Delete event": {
     "Delete event": "Borrar evento"
   },
   "Delete event?": {
-    "Delete event?": ""
+    "Delete event?": "¿Eliminar evento?"
   },
   "Delete event…": {
     "Delete event…": "Borrar evento…"
   },
   "Delete occurrence": {
-    "Delete occurrence": ""
+    "Delete occurrence": "Eliminar ocurrencia"
   },
   "Delete selected events": {
-    "Delete selected events": ""
+    "Delete selected events": "Eliminar eventos seleccionados"
   },
   "Delete series": {
-    "Delete series": ""
+    "Delete series": "Eliminar serie"
   },
   "Deleted %1 events": {
-    "Deleted %1 events": ""
+    "Deleted %1 events": "Se eliminaron %1 eventos"
   },
   "Deleted %1 of %2 events": {
-    "Deleted %1 of %2 events": ""
+    "Deleted %1 of %2 events": "Se eliminaron %1 de %2 eventos"
   },
   "Deleted 1 event": {
-    "Deleted 1 event": ""
+    "Deleted 1 event": "Se eliminó 1 evento"
   },
   "Delete…": {
     "Delete…": "Eliminar..."
@@ -633,25 +630,25 @@
     "Desktop notifications for upcoming events.": "Notificaciones de escritorio para próximos eventos."
   },
   "Diagnostics": {
-    "Diagnostics": ""
+    "Diagnostics": "Diagnósticos"
   },
   "Directory": {
     "Directory": "Carpeta"
   },
   "Disable core hours": {
-    "Disable core hours": ""
+    "Disable core hours": "Desactivar horario principal"
   },
   "Disable sync": {
-    "Disable sync": ""
+    "Disable sync": "Desactivar sincronización"
   },
   "Dismiss": {
-    "Dismiss": ""
+    "Dismiss": "Descartar"
   },
   "Display ISO week numbers in month view.": {
     "Display ISO week numbers in month view.": "Mostrar número de semana ISO en la vista mensual."
   },
   "Display family": {
-    "Display family": ""
+    "Display family": "Familia para interfaz"
   },
   "Display name (optional)": {
     "Display name (optional)": "Nombre visible (opcional)"
@@ -669,46 +666,46 @@
     "Drag to pan · click to fit": "Arrastra para desplazar · clic para ajustar"
   },
   "Due date": {
-    "Due date": ""
+    "Due date": "Fecha de vencimiento"
   },
   "Duplicate": {
     "Duplicate": "Duplicar"
   },
   "Duplicate %1 events": {
-    "Duplicate %1 events": ""
+    "Duplicate %1 events": "Duplicar %1 eventos"
   },
   "Duplicate selected events": {
-    "Duplicate selected events": ""
+    "Duplicate selected events": "Duplicar eventos seleccionados"
   },
   "Duplicate selected events to the next day": {
-    "Duplicate selected events to the next day": ""
+    "Duplicate selected events to the next day": "Duplicar eventos seleccionados al día siguiente"
   },
   "Duration": {
-    "Duration": ""
+    "Duration": "Duración"
   },
   "Edit": {
-    "Edit": ""
+    "Edit": "Editar"
   },
   "Edit event": {
     "Edit event": "Editar evento"
   },
   "Edit task": {
-    "Edit task": ""
+    "Edit task": "Editar tarea"
   },
   "Enable core hours": {
-    "Enable core hours": ""
+    "Enable core hours": "Activar horario principal"
   },
   "Enable reminders": {
     "Enable reminders": "Habilitar recordatorios"
   },
   "Enable sync": {
-    "Enable sync": ""
+    "Enable sync": "Activar sincronización"
   },
   "End": {
-    "End": ""
+    "End": "Fin"
   },
   "Ends": {
-    "Ends": ""
+    "Ends": "Termina"
   },
   "Enlarge": {
     "Enlarge": "Ampliar"
@@ -720,7 +717,7 @@
     "Enter client ID": "Introduce el ID de cliente"
   },
   "Enter your %1 server details. The connection is verified before the account is saved.": {
-    "Enter your %1 server details. The connection is verified before the account is saved.": ""
+    "Enter your %1 server details. The connection is verified before the account is saved.": "Introduce los detalles de tu servidor %1. La conexión se verifica antes de guardar la cuenta."
   },
   "Enter your client ID": {
     "Enter your client ID": "Introduce tu ID de cliente"
@@ -729,55 +726,55 @@
     "Event": "Evento"
   },
   "Event actions": {
-    "Event actions": ""
+    "Event actions": "Acciones de eventos"
   },
   "Event details": {
     "Event details": "Detalles del evento"
   },
   "Every": {
-    "Every": ""
+    "Every": "Cada"
   },
   "Everything in this file is already on your calendar.": {
-    "Everything in this file is already on your calendar.": ""
+    "Everything in this file is already on your calendar.": "Todo lo contenido en este archivo ya está en tu calendario."
   },
   "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": {
-    "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": ""
+    "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": "Expanda las celdas de los días para que quepan todos los eventos en lugar de contraer los adicionales en \"+N más\"."
   },
   "Family": {
-    "Family": ""
+    "Family": "Familia"
   },
   "Feed URL": {
-    "Feed URL": ""
+    "Feed URL": "URL del feed"
   },
   "First calendar": {
-    "First calendar": ""
+    "First calendar": "Primer calendario"
   },
   "First day shown in week and month views.": {
     "First day shown in week and month views.": "Inicio de semana en vista semanal y mensual."
   },
   "Focus or leave the sidebar": {
-    "Focus or leave the sidebar": ""
+    "Focus or leave the sidebar": "Enfocar o salir de la barra lateral"
   },
   "Focus ring": {
-    "Focus ring": ""
+    "Focus ring": "Anillo de enfoque"
   },
   "Follow %1 colors, falling back to a preset.": {
-    "Follow %1 colors, falling back to a preset.": ""
+    "Follow %1 colors, falling back to a preset.": "Seguir los colores de %1, recurriendo a un ajuste predeterminado."
   },
   "Follow colors generated by %1.": {
-    "Follow colors generated by %1.": ""
+    "Follow colors generated by %1.": "Seguir los colores generados por %1."
   },
   "Follow language": {
-    "Follow language": ""
+    "Follow language": "Usar el idioma del sistema"
   },
   "Following the system color scheme (currently %1).": {
     "Following the system color scheme (currently %1).": "Siguiendo tema del sistema (actualmente %1)"
   },
   "Font source": {
-    "Font source": ""
+    "Font source": "Origen de la tipografía"
   },
   "Foreground layers": {
-    "Foreground layers": ""
+    "Foreground layers": "Capas en primer plano"
   },
   "General": {
     "General": "General"
@@ -795,43 +792,40 @@
     "Hide": "Esconder"
   },
   "High": {
-    "High": ""
+    "High": "Alta"
   },
   "Hour range shown in day and week views.": {
-    "Hour range shown in day and week views.": ""
+    "Hour range shown in day and week views.": "Rango de horas mostrado en las vistas de día y semana."
   },
   "How long the snooze button postpones a reminder.": {
     "How long the snooze button postpones a reminder.": "Cuánto tiempo retrasa un recordatorio el botón de posponer."
   },
   "How often accounts are polled for changes.": {
-    "How often accounts are polled for changes.": ""
+    "How often accounts are polled for changes.": "Con qué frecuencia se buscan cambios en las cuentas."
   },
   "Import": {
-    "Import": ""
+    "Import": "Importar"
   },
   "Import %1": {
-    "Import %1": ""
+    "Import %1": "Importar %1"
   },
   "Import %1 events": {
-    "Import %1 events": ""
+    "Import %1 events": "Importar %1 eventos"
   },
   "Import events": {
-    "Import events": ""
+    "Import events": "Importar eventos"
   },
   "Import the %1 you downloaded when creating the client, or paste the Client ID and Secret manually.": {
-    "Import the %1 you downloaded when creating the client, or paste the Client ID and Secret manually.": ""
+    "Import the %1 you downloaded when creating the client, or paste the Client ID and Secret manually.": "Importa el %1 que descargaste al crear el cliente o pega el ID de cliente y el secreto manualmente."
   },
   "Importing...": {
-    "Importing...": ""
-  },
-  "Increase": {
-    "Increase": ""
+    "Importing...": "Importando..."
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "Recordatorio inicial para nuevos eventos."
   },
   "Join video call": {
-    "Join video call": ""
+    "Join video call": "Unirse a la videollamada"
   },
   "Keep typing": {
     "Keep typing": "Sigue escribiendo"
@@ -840,49 +834,49 @@
     "Keep until dismissed": "Mantener hasta que se descarte"
   },
   "Keeps cards and panes solid when the window is see-through.": {
-    "Keeps cards and panes solid when the window is see-through.": ""
+    "Keeps cards and panes solid when the window is see-through.": "Mantiene las tarjetas y paneles sólidos cuando la ventana es transparente."
   },
   "Keyboard shortcuts": {
     "Keyboard shortcuts": "Atajos de teclado"
   },
   "Keyring locked — unlock it to sync": {
-    "Keyring locked — unlock it to sync": ""
+    "Keyring locked — unlock it to sync": "Depósito de llaves bloqueado — desbloquéalo para sincronizar"
   },
   "Language": {
-    "Language": ""
+    "Language": "Idioma"
   },
   "Language and time": {
-    "Language and time": ""
+    "Language and time": "Idioma y hora"
   },
   "Language of the interface.": {
-    "Language of the interface.": ""
+    "Language of the interface.": "Idioma de la interfaz."
   },
   "Launch %1 in the background when you log in.": {
-    "Launch %1 in the background when you log in.": ""
+    "Launch %1 in the background when you log in.": "Iniciar %1 en segundo plano al iniciar sesión."
   },
   "Layer opacity": {
-    "Layer opacity": ""
+    "Layer opacity": "Opacidad de la capa"
   },
   "Length used when creating events.": {
     "Length used when creating events.": "Duración al crear eventos."
   },
   "Lets the desktop show through the window. Text and controls stay solid.": {
-    "Lets the desktop show through the window. Text and controls stay solid.": ""
+    "Lets the desktop show through the window. Text and controls stay solid.": "Permite que el escritorio se vea a través de la ventana. El texto y los controles permanecen sólidos."
   },
   "Library": {
-    "Library": ""
+    "Library": "Biblioteca"
   },
   "Light": {
     "Light": "Claro"
   },
   "Limit the day and week views to a set hour range.": {
-    "Limit the day and week views to a set hour range.": ""
+    "Limit the day and week views to a set hour range.": "Limite las vistas de día y semana a un rango de horas determinado."
   },
   "List": {
-    "List": ""
+    "List": "Lista"
   },
   "Load colors from your own theme file.": {
-    "Load colors from your own theme file.": ""
+    "Load colors from your own theme file.": "Cargue colores desde su propio archivo de tema."
   },
   "Loading setup instructions…": {
     "Loading setup instructions…": "Cargando instrucciones de configuración…"
@@ -897,64 +891,64 @@
     "Local calendars": "Calendarios locales"
   },
   "Locale used for day and month names, time format and week start.": {
-    "Locale used for day and month names, time format and week start.": ""
+    "Locale used for day and month names, time format and week start.": "Configuración regional usada para los nombres de días y meses, el formato de hora y el inicio de la semana."
   },
   "Locale, views and defaults": {
-    "Locale, views and defaults": ""
+    "Locale, views and defaults": "Configuración regional, vistas y valores predeterminados"
   },
   "Location": {
     "Location": "Ubicación"
   },
   "Long": {
-    "Long": ""
+    "Long": "Largo"
   },
   "Longer": {
-    "Longer": ""
+    "Longer": "Más largo"
   },
   "Low": {
-    "Low": ""
+    "Low": "Baja"
   },
   "Marked as not done": {
-    "Marked as not done": ""
+    "Marked as not done": "Marcado como pendiente"
   },
   "Maximum title lines per event in month view.": {
-    "Maximum title lines per event in month view.": ""
+    "Maximum title lines per event in month view.": "Líneas de título máximas por evento en la vista mensual."
   },
   "Maximum title lines per event in week view.": {
-    "Maximum title lines per event in week view.": ""
+    "Maximum title lines per event in week view.": "Líneas de título máximas por evento en la vista semanal."
   },
   "Maybe": {
     "Maybe": "Quizás"
   },
   "Medium": {
-    "Medium": ""
+    "Medium": "Media"
   },
   "Meeting cancellation": {
-    "Meeting cancellation": ""
+    "Meeting cancellation": "Cancelación de la reunión"
   },
   "Meeting invitation": {
-    "Meeting invitation": ""
+    "Meeting invitation": "Invitación a la reunión"
   },
   "Meeting reply": {
-    "Meeting reply": ""
+    "Meeting reply": "Respuesta a la reunión"
   },
   "Menu": {
-    "Menu": ""
+    "Menu": "Menú"
   },
   "Merge duplicate events": {
-    "Merge duplicate events": ""
+    "Merge duplicate events": "Combinar eventos duplicados"
   },
   "Minimize": {
     "Minimize": "Minimizar"
   },
   "Monospace family": {
-    "Monospace family": ""
+    "Monospace family": "Familia monoespaciada"
   },
   "Month": {
     "Month": "Mes"
   },
   "Month event title lines": {
-    "Month event title lines": ""
+    "Month event title lines": "Líneas de título de eventos del mes"
   },
   "Month view": {
     "Month view": "Vista de mes"
@@ -963,40 +957,40 @@
     "Monthly": "Mensualmente"
   },
   "Motion": {
-    "Motion": ""
+    "Motion": "Movimiento"
   },
   "Move": {
     "Move": "Mover"
   },
   "Move %1 events": {
-    "Move %1 events": ""
+    "Move %1 events": "Mover %1 eventos"
   },
   "Move %1 events here": {
-    "Move %1 events here": ""
+    "Move %1 events here": "Mover %1 eventos aquí"
   },
   "Move 1 event here": {
-    "Move 1 event here": ""
+    "Move 1 event here": "Mover 1 evento aquí"
   },
   "Move recurring events?": {
-    "Move recurring events?": ""
+    "Move recurring events?": "¿Mover eventos periódicos?"
   },
   "Move through sidebar items": {
-    "Move through sidebar items": ""
+    "Move through sidebar items": "Moverse por los elementos de la barra lateral"
   },
   "Move to selected day": {
-    "Move to selected day": ""
+    "Move to selected day": "Mover al día seleccionado"
   },
   "Moved %1 events": {
-    "Moved %1 events": ""
+    "Moved %1 events": "Se movieron %1 eventos"
   },
   "Moved %1 of %2 events": {
-    "Moved %1 of %2 events": ""
+    "Moved %1 of %2 events": "Se movieron %1 de %2 eventos"
   },
   "Moved 1 event": {
-    "Moved 1 event": ""
+    "Moved 1 event": "Se movió 1 evento"
   },
   "Moving a recurring event moves its entire series.": {
-    "Moving a recurring event moves its entire series.": ""
+    "Moving a recurring event moves its entire series.": "Mover un evento periódico mueve toda su serie."
   },
   "My calendars": {
     "My calendars": "Mis calendarios"
@@ -1005,7 +999,7 @@
     "My server": "Mi servidor"
   },
   "Names, visibility, removal": {
-    "Names, visibility, removal": ""
+    "Names, visibility, removal": "Nombres, visibilidad, eliminación"
   },
   "Navigation": {
     "Navigation": "Navegación"
@@ -1023,34 +1017,34 @@
     "New event": "Nuevo evento"
   },
   "New events": {
-    "New events": ""
+    "New events": "Nuevos eventos"
   },
   "New task": {
     "New task": "Nueva tarea"
   },
   "Next": {
-    "Next": ""
+    "Next": "Siguiente"
   },
   "Next day": {
     "Next day": "Próximo día"
   },
   "Next day with events": {
-    "Next day with events": ""
+    "Next day with events": "Siguiente día con eventos"
   },
   "Next day, week or month": {
-    "Next day, week or month": ""
+    "Next day, week or month": "Siguiente día, semana o mes"
   },
   "Next event (next week in month view)": {
-    "Next event (next week in month view)": ""
+    "Next event (next week in month view)": "Siguiente evento (semana siguiente en vista mensual)"
   },
   "Next month": {
-    "Next month": ""
+    "Next month": "Mes siguiente"
   },
   "Next year": {
-    "Next year": ""
+    "Next year": "Año siguiente"
   },
   "No OAuth client found in that file — expected the %1 downloaded from %2.": {
-    "No OAuth client found in that file — expected the %1 downloaded from %2.": ""
+    "No OAuth client found in that file — expected the %1 downloaded from %2.": "No se encontró ningún cliente OAuth en ese archivo — se esperaba %1 descargado de %2."
   },
   "No accounts yet. Click \"Add account\" to connect one.": {
     "No accounts yet. Click \"Add account\" to connect one.": "No hay cuentas todavía. Haz clic en \"Añadir cuenta\" para conectar una."
@@ -1065,22 +1059,22 @@
     "No calendars yet. Add one to start creating events.": "Aún no hay calendarios. Añade uno para empezar a crear eventos."
   },
   "No due date": {
-    "No due date": ""
+    "No due date": "Sin fecha de vencimiento"
   },
   "No matching events": {
     "No matching events": "No se encontraron eventos"
   },
   "No overlapping busy events": {
-    "No overlapping busy events": ""
+    "No overlapping busy events": "Sin eventos ocupados superpuestos"
   },
   "No task list available": {
-    "No task list available": ""
+    "No task list available": "No hay lista de tareas disponible"
   },
   "No tasks yet": {
-    "No tasks yet": ""
+    "No tasks yet": "Aún no hay tareas"
   },
   "No theme file selected": {
-    "No theme file selected": ""
+    "No theme file selected": "Ningún archivo de tema seleccionado"
   },
   "No writable calendar available": {
     "No writable calendar available": "No No hay ningún calendario editable disponible"
@@ -1092,16 +1086,16 @@
     "Not authorized — remove this account and add it again": "No autorizado — elimina esta cuenta y vuelve a añadirla"
   },
   "Not signed in — click to reconnect or re-add this account": {
-    "Not signed in — click to reconnect or re-add this account": ""
+    "Not signed in — click to reconnect or re-add this account": "Sesión no iniciada — haz clic para reconecar o volver a agregar esta cuenta"
   },
   "Notes": {
-    "Notes": ""
+    "Notes": "Notas"
   },
   "Nothing scheduled in the next %1 days": {
     "Nothing scheduled in the next %1 days": "Nada programado en los próximos %1 días"
   },
   "Notification sound": {
-    "Notification sound": ""
+    "Notification sound": "Sonido de notificación"
   },
   "Notifications": {
     "Notifications": "Notificaciones"
@@ -1110,10 +1104,10 @@
     "Notify for all-day events without their own reminders.": "Notificar eventos de todo el día sin recordatorio propio."
   },
   "Off": {
-    "Off": ""
+    "Off": "Desactivado"
   },
   "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": ""
+    "Off lets the compositor decorate windows. Open windows update when reopened.": "Desactivado permite que el compositor decore las ventanas. Las ventanas abiertas se actualizan al reabrirse."
   },
   "Offline": {
     "Offline": "Sin conexión"
@@ -1125,7 +1119,7 @@
     "On the day": "En el día"
   },
   "Opacity": {
-    "Opacity": ""
+    "Opacity": "Opacidad"
   },
   "Open": {
     "Open": "Abrir"
@@ -1140,25 +1134,25 @@
     "Open event": "Abrir evento"
   },
   "Open event actions": {
-    "Open event actions": ""
+    "Open event actions": "Abrir acciones de eventos"
   },
   "Open or create event": {
     "Open or create event": "Abrir o crear evento"
   },
   "Open the existing meeting to handle this reply or cancellation.": {
-    "Open the existing meeting to handle this reply or cancellation.": ""
+    "Open the existing meeting to handle this reply or cancellation.": "Abre la reunión existente para gestionar esta respuesta o cancelación."
   },
   "Organized by %1": {
-    "Organized by %1": ""
+    "Organized by %1": "Organizado por %1"
   },
   "Outline": {
-    "Outline": ""
+    "Outline": "Contorno"
   },
   "Outline the control that has keyboard focus.": {
-    "Outline the control that has keyboard focus.": ""
+    "Outline the control that has keyboard focus.": "Delinear el control que tiene el foco del teclado."
   },
   "Overdue": {
-    "Overdue": ""
+    "Overdue": "Vencido"
   },
   "Override": {
     "Override": "Sobreescribir"
@@ -1176,121 +1170,121 @@
     "Password (optional)": "Contraseña (opcional)"
   },
   "Paste %1 events": {
-    "Paste %1 events": ""
+    "Paste %1 events": "Pegar %1 eventos"
   },
   "Paste %1 events here": {
-    "Paste %1 events here": ""
+    "Paste %1 events here": "Pegar %1 eventos aquí"
   },
   "Paste 1 event": {
-    "Paste 1 event": ""
+    "Paste 1 event": "Pegar 1 evento"
   },
   "Paste 1 event here": {
-    "Paste 1 event here": ""
+    "Paste 1 event here": "Pegar 1 evento aquí"
   },
   "Paste credentials": {
     "Paste credentials": "Pega las credenciales"
   },
   "Paste events on the selected day": {
-    "Paste events on the selected day": ""
+    "Paste events on the selected day": "Pegar eventos en el día seleccionado"
   },
   "Paste the Application (client) ID from your app registration's Overview page.": {
     "Paste the Application (client) ID from your app registration's Overview page.": "Pega el ID de aplicación (cliente) de la página de información general de registro de tu aplicación."
   },
   "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": {
-    "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": ""
+    "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": "Pega la URL de un feed de calendario externo para suscribirte a él. El calendario es de solo lectura y se actualiza en segundo plano. Se aceptan enlaces %1."
   },
   "Paste your credentials": {
     "Paste your credentials": "Pega tus credenciales"
   },
   "Pasted %1 events": {
-    "Pasted %1 events": ""
+    "Pasted %1 events": "Se pegaron %1 eventos"
   },
   "Pasted %1 of %2 events": {
-    "Pasted %1 of %2 events": ""
+    "Pasted %1 of %2 events": "Se pegaron %1 de %2 eventos"
   },
   "Pasted 1 event": {
-    "Pasted 1 event": ""
+    "Pasted 1 event": "Se pegó 1 evento"
   },
   "Pick a color source, palette, or your own theme file.": {
-    "Pick a color source, palette, or your own theme file.": ""
+    "Pick a color source, palette, or your own theme file.": "Elija una origen de color, una paleta o su propio archivo de tema."
   },
   "Pick time": {
-    "Pick time": ""
+    "Pick time": "Elegir hora"
   },
   "Play a sound when a reminder fires.": {
-    "Play a sound when a reminder fires.": ""
+    "Play a sound when a reminder fires.": "Reproducir un sonido cuando se active un recordatorio."
   },
   "Playful": {
-    "Playful": ""
+    "Playful": "Juguetón"
   },
   "Point at a directory of %1 files. Each subdirectory or %1 file becomes a calendar — compatible with %2 layouts. The directory is created if it doesn't exist.": {
-    "Point at a directory of %1 files. Each subdirectory or %1 file becomes a calendar — compatible with %2 layouts. The directory is created if it doesn't exist.": ""
+    "Point at a directory of %1 files. Each subdirectory or %1 file becomes a calendar — compatible with %2 layouts. The directory is created if it doesn't exist.": "Apunta a un directorio de archivos %1. Cada subdirectorio o archivo %1 se convierte en un calendario, compatible con los diseños de %2. El directorio se creará si no existe."
   },
   "Preset": {
-    "Preset": ""
+    "Preset": "Preajuste"
   },
   "Previous": {
-    "Previous": ""
+    "Previous": "Anterior"
   },
   "Previous day": {
     "Previous day": "Día anterior"
   },
   "Previous day with events": {
-    "Previous day with events": ""
+    "Previous day with events": "Día anterior con eventos"
   },
   "Previous day, week or month": {
-    "Previous day, week or month": ""
+    "Previous day, week or month": "Día, semana o mes anterior"
   },
   "Previous event (previous week in month view)": {
-    "Previous event (previous week in month view)": ""
+    "Previous event (previous week in month view)": "Evento anterior (semana anterior en vista mensual)"
   },
   "Previous month": {
-    "Previous month": ""
+    "Previous month": "Mes anterior"
   },
   "Previous year": {
-    "Previous year": ""
+    "Previous year": "Año anterior"
   },
   "Primary": {
-    "Primary": ""
+    "Primary": "Principal"
   },
   "Priority": {
-    "Priority": ""
+    "Priority": "Prioridad"
   },
   "Quit": {
     "Quit": "Salir"
   },
   "Radius strength": {
-    "Radius strength": ""
+    "Radius strength": "Intensidad del radio"
   },
   "Read-only events can't be cut": {
-    "Read-only events can't be cut": ""
+    "Read-only events can't be cut": "Los eventos de solo lectura no se pueden cortar"
   },
   "Read-only events can't be deleted": {
-    "Read-only events can't be deleted": ""
+    "Read-only events can't be deleted": "Los eventos de solo lectura no se pueden eliminar"
   },
   "Read-only events can't be moved": {
-    "Read-only events can't be moved": ""
+    "Read-only events can't be moved": "Los eventos de solo lectura no se pueden mover"
   },
   "Reading file...": {
-    "Reading file...": ""
+    "Reading file...": "Leyendo archivo..."
   },
   "Reconnect": {
     "Reconnect": "Volver a conectar"
   },
   "Recurring event · conflicts checked through %1": {
-    "Recurring event · conflicts checked through %1": ""
+    "Recurring event · conflicts checked through %1": "Evento recurrente · conflictos verificados hasta %1"
   },
   "Recurring tasks are managed in %1.": {
-    "Recurring tasks are managed in %1.": ""
+    "Recurring tasks are managed in %1.": "Las tareas recurrentes se gestionan en %1."
   },
   "Reduce motion": {
-    "Reduce motion": ""
+    "Reduce motion": "Reducir movimiento"
   },
   "Reminders": {
-    "Reminders": ""
+    "Reminders": "Recordatorios"
   },
   "Reminders and alerts": {
-    "Reminders and alerts": ""
+    "Reminders and alerts": "Recordatorios y alertas"
   },
   "Reminders and desktop alerts.": {
     "Reminders and desktop alerts.": "Recordatorios y alertas de escritorio."
@@ -1311,16 +1305,16 @@
     "Remove \"%1\"?": "Eliminar \"%1\"?"
   },
   "Remove calendar or account": {
-    "Remove calendar or account": ""
+    "Remove calendar or account": "Eliminar calendario o cuenta"
   },
   "Remove reminder": {
-    "Remove reminder": ""
+    "Remove reminder": "Eliminar recordatorio"
   },
   "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.": {
-    "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.": ""
+    "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.": "Elimina esta cuenta y sus calendarios y eventos de %1. No se elimina nada del proveedor."
   },
   "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": {
-    "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": ""
+    "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": "Elimina este calendario y sus eventos de %1. Si el proveedor todavía lo ofrece, volverá a aparecer en la siguiente sincronización."
   },
   "Remove…": {
     "Remove…": "Eliminar..."
@@ -1335,13 +1329,13 @@
     "Rename…": "Renombrar..."
   },
   "Repeat": {
-    "Repeat": ""
+    "Repeat": "Repetir"
   },
   "Repeat %1 events next week": {
-    "Repeat %1 events next week": ""
+    "Repeat %1 events next week": "Repetir %1 eventos la próxima semana"
   },
   "Repeat %1 events tomorrow": {
-    "Repeat %1 events tomorrow": ""
+    "Repeat %1 events tomorrow": "Repetir %1 eventos mañana"
   },
   "Repeat next week": {
     "Repeat next week": "Repetir la semana que viene"
@@ -1350,7 +1344,7 @@
     "Repeat tomorrow": "Repetir mañana"
   },
   "Repeats": {
-    "Repeats": ""
+    "Repeats": "Se repite"
   },
   "Repeats every %1": {
     "Repeats every %1": "Repetir cada %1"
@@ -1362,16 +1356,16 @@
     "Reset to global": "Restablecer a global"
   },
   "Restart required": {
-    "Restart required": ""
+    "Restart required": "Requiere reinicio"
   },
   "Revision": {
-    "Revision": ""
+    "Revision": "Revisión"
   },
   "Ripple effects": {
-    "Ripple effects": ""
+    "Ripple effects": "Efectos de onda"
   },
   "Runtime": {
-    "Runtime": ""
+    "Runtime": "Tiempo de ejecución"
   },
   "Save": {
     "Save": "Guardar"
@@ -1380,10 +1374,10 @@
     "Saving...": "Guardando..."
   },
   "Scale": {
-    "Scale": ""
+    "Scale": "Escala"
   },
   "Scales the whole app. Takes effect after a restart.": {
-    "Scales the whole app. Takes effect after a restart.": ""
+    "Scales the whole app. Takes effect after a restart.": "Escala toda la aplicación. Surtirá efecto tras reiniciar."
   },
   "Search": {
     "Search": "Buscar"
@@ -1398,31 +1392,31 @@
     "Searching": "Buscando"
   },
   "Secondary": {
-    "Secondary": ""
+    "Secondary": "Secundario"
   },
   "Select %1": {
-    "Select %1": ""
+    "Select %1": "Seleccionar %1"
   },
   "Select a range of events": {
-    "Select a range of events": ""
+    "Select a range of events": "Seleccionar un rango de eventos"
   },
   "Select all %1 events": {
-    "Select all %1 events": ""
+    "Select all %1 events": "Seleccionar los %1 eventos"
   },
   "Select all events on the selected day": {
-    "Select all events on the selected day": ""
+    "Select all events on the selected day": "Seleccionar todos los eventos del día seleccionado"
   },
   "Select days for a new event (month view)": {
-    "Select days for a new event (month view)": ""
+    "Select days for a new event (month view)": "Seleccionar días para un nuevo evento (vista mensual)"
   },
   "Select event": {
-    "Select event": ""
+    "Select event": "Seleccionar evento"
   },
   "Select file": {
     "Select file": "Seleccionar fichero"
   },
   "Select theme file": {
-    "Select theme file": ""
+    "Select theme file": "Seleccionar archivo de tema"
   },
   "Send test": {
     "Send test": "Enviar test"
@@ -1431,97 +1425,97 @@
     "Server URL": "URL del servidor"
   },
   "Set by %1.": {
-    "Set by %1.": ""
+    "Set by %1.": "Establecido por %1."
   },
   "Settings": {
     "Settings": "Ajustes"
   },
   "Shape": {
-    "Shape": ""
+    "Shape": "Forma"
   },
   "Short": {
-    "Short": ""
+    "Short": "Corto"
   },
   "Shorter": {
-    "Shorter": ""
+    "Shorter": "Más corto"
   },
   "Show": {
     "Show": "Mostrar"
   },
   "Show %1 in the system tray.": {
-    "Show %1 in the system tray.": ""
+    "Show %1 in the system tray.": "Mostrar %1 en la bandeja del sistema."
   },
   "Show all events in month view": {
-    "Show all events in month view": ""
+    "Show all events in month view": "Mostrar todos los eventos en la vista mensual"
   },
   "Show all-day reminders": {
     "Show all-day reminders": "Mostrar eventos de todo el día"
   },
   "Show an event that appears in several calendars once, with dots for the other calendars.": {
-    "Show an event that appears in several calendars once, with dots for the other calendars.": ""
+    "Show an event that appears in several calendars once, with dots for the other calendars.": "Muestra un evento que aparece en varios calendarios una sola vez, con puntos para los otros calendarios."
   },
   "Show calendar": {
-    "Show calendar": ""
+    "Show calendar": "Mostrar calendario"
   },
   "Show task lists and the Tasks view when an account provides them.": {
-    "Show task lists and the Tasks view when an account provides them.": ""
+    "Show task lists and the Tasks view when an account provides them.": "Muestre las listas de tareas y la vista Tareas cuando una cuenta las proporcione."
   },
   "Show tasks": {
-    "Show tasks": ""
+    "Show tasks": "Mostrar tareas"
   },
   "Show tray icon": {
-    "Show tray icon": ""
+    "Show tray icon": "Mostrar icono en la bandeja del sistema"
   },
   "Show week numbers": {
     "Show week numbers": "Mostrar números de semana"
   },
   "Showing the first 20 overlaps.": {
-    "Showing the first 20 overlaps.": ""
+    "Showing the first 20 overlaps.": "Mostrando las primeras 20 superposiciones."
   },
   "Sidebar": {
-    "Sidebar": ""
+    "Sidebar": "Barra lateral"
   },
   "Sign in with %1": {
     "Sign in with %1": "Iniciar sesión con %1"
   },
   "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your %3 calendars, events, and tasks.": {
-    "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your %3 calendars, events, and tasks.": ""
+    "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your %3 calendars, events, and tasks.": "Inicia sesión con %1 en tu navegador y listo: no requiere configuración. %2 sincroniza tus calendarios, eventos y tareas de %3."
   },
   "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your calendars, events, and tasks.": {
-    "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your calendars, events, and tasks.": ""
+    "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your calendars, events, and tasks.": "Inicia sesión con %1 en tu navegador y listo: no requiere configuración. %2 sincroniza tus calendarios, eventos y tareas."
   },
   "Sign in with your %1 account.": {
-    "Sign in with your %1 account.": ""
+    "Sign in with your %1 account.": "Inicia sesión con tu cuenta de %1."
   },
   "Sign in with your Apple ID and an app-specific password. Regular Apple ID passwords will not work.": {
     "Sign in with your Apple ID and an app-specific password. Regular Apple ID passwords will not work.": "Inicia sesión con tu ID de Apple y una contraseña específica de la aplicación. Las contraseñas normales del ID de Apple no funcionarán."
   },
   "Sign-in expired — click to reconnect": {
-    "Sign-in expired — click to reconnect": ""
+    "Sign-in expired — click to reconnect": "Inicio de sesión caducado — haz clic para reconectar"
   },
   "Sign-in expired — reconnect to keep syncing": {
     "Sign-in expired — reconnect to keep syncing": "Inicio de sesión expirado— vuelve a conectar para seguir sincronizando"
   },
   "Skip certificate verification": {
-    "Skip certificate verification": ""
+    "Skip certificate verification": "Omitir verificación de certificado"
   },
   "Smooth": {
-    "Smooth": ""
+    "Smooth": "Suave"
   },
   "Snooze duration": {
     "Snooze duration": "Tiempo para posponer"
   },
   "Some calendars couldn't be synced; their events may be missing or out of date.": {
-    "Some calendars couldn't be synced; their events may be missing or out of date.": ""
+    "Some calendars couldn't be synced; their events may be missing or out of date.": "No se pudieron sincronizar algunos calendarios; es posible que falten sus eventos o que no estén actualizados."
   },
   "Spring": {
-    "Spring": ""
+    "Spring": "Muelle"
   },
   "Square": {
-    "Square": ""
+    "Square": "Rectangular"
   },
   "Start": {
-    "Start": ""
+    "Start": "Inicio"
   },
   "Start at login": {
     "Start at login": "Lanzar al iniciar sesión"
@@ -1545,31 +1539,31 @@
     "Subscribe": "Suscribirse"
   },
   "Subscribe to an external calendar by URL (%1).": {
-    "Subscribe to an external calendar by URL (%1).": ""
+    "Subscribe to an external calendar by URL (%1).": "Suscribirse a un calendario externo por URL (%1)."
   },
   "Subscribing…": {
     "Subscribing…": "Suscribiéndose…"
   },
   "Support %1": {
-    "Support %1": ""
+    "Support %1": "Apoya a %1"
   },
   "Sync interval": {
-    "Sync interval": ""
+    "Sync interval": "Intervalo de sincronización"
   },
   "Sync is off — click to re-enable": {
-    "Sync is off — click to re-enable": ""
+    "Sync is off — click to re-enable": "Sincronización desactivada: haz clic para reactivar"
   },
   "Sync now": {
     "Sync now": "Sincronizar ahora"
   },
   "Synced as \"%2\". The name only changes in %1.": {
-    "Synced as \"%2\". The name only changes in %1.": ""
+    "Synced as \"%2\". The name only changes in %1.": "Sincronizado como \"%2\". El nombre solo cambia en %1."
   },
   "System": {
-    "System": ""
+    "System": "Sistema"
   },
   "System default": {
-    "System default": ""
+    "System default": "Predeterminado del sistema"
   },
   "System default (%1)": {
     "System default (%1)": "Por defecto del sistema (%1)"
@@ -1584,52 +1578,52 @@
     "Task completed": "Tarea completada"
   },
   "Task lists couldn't be loaded; calendars are still syncing.": {
-    "Task lists couldn't be loaded; calendars are still syncing.": ""
+    "Task lists couldn't be loaded; calendars are still syncing.": "No se pudieron cargar las listas de tareas; los calendarios se siguen sincronizando."
   },
   "Tasks": {
-    "Tasks": ""
+    "Tasks": "Tareas"
   },
   "Tasks view": {
-    "Tasks view": ""
+    "Tasks view": "Vista de tareas"
   },
   "Test notification": {
     "Test notification": "Notificación de prueba"
   },
   "Text color": {
-    "Text color": ""
+    "Text color": "Color del texto"
   },
   "That file is not valid JSON.": {
     "That file is not valid JSON.": "Fichero JSON inválido."
   },
   "The server refused to return some events or tasks, so they were skipped; the rest of the calendar is syncing.": {
-    "The server refused to return some events or tasks, so they were skipped; the rest of the calendar is syncing.": ""
+    "The server refused to return some events or tasks, so they were skipped; the rest of the calendar is syncing.": "El servidor se negó a devolver algunos eventos o tareas, por lo que se omitieron; el resto del calendario se está sincronizando."
   },
   "Theme": {
     "Theme": "Tema"
   },
   "Theme, shape and motion": {
-    "Theme, shape and motion": ""
+    "Theme, shape and motion": "Tema, forma y movimiento"
   },
   "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": {
-    "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": ""
+    "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": "Estos eventos se eliminarán de sus calendarios. Las selecciones periódicas solo eliminan las apariciones seleccionadas."
   },
   "Thickness": {
-    "Thickness": ""
+    "Thickness": "Grosor"
   },
   "This account cannot be reconnected — remove it and add it again.": {
     "This account cannot be reconnected — remove it and add it again.": "Esta cuenta no se puede volver a conectar — elimínala y vuelve a añadirla."
   },
   "This event": {
-    "This event": ""
+    "This event": "Este evento"
   },
   "This event will be deleted from its calendar.": {
-    "This event will be deleted from its calendar.": ""
+    "This event will be deleted from its calendar.": "Este evento se eliminará de su calendario."
   },
   "Time format": {
     "Time format": "Formato de hora"
   },
   "Title bars": {
-    "Title bars": ""
+    "Title bars": "Barras de título"
   },
   "Title is required": {
     "Title is required": "Título obligatorio"
@@ -1638,10 +1632,10 @@
     "Today": "Hoy"
   },
   "Toggle calendar, switch view or sync account": {
-    "Toggle calendar, switch view or sync account": ""
+    "Toggle calendar, switch view or sync account": "Alternar calendario, cambiar vista o sincronizar cuenta"
   },
   "Toggle sidebar": {
-    "Toggle sidebar": ""
+    "Toggle sidebar": "Alternar barra lateral"
   },
   "Toggle this help": {
     "Toggle this help": "Mostrar/ocultar esta ayuda"
@@ -1650,7 +1644,7 @@
     "Tomorrow": "Mañana"
   },
   "Trust self-signed certificates. Only enable this for servers you control.": {
-    "Trust self-signed certificates. Only enable this for servers you control.": ""
+    "Trust self-signed certificates. Only enable this for servers you control.": "Confiar en certificados autofirmados. Activa esto solo para servidores que controles."
   },
   "Try a different search.": {
     "Try a different search.": "Prueba una búsqueda diferente."
@@ -1662,40 +1656,40 @@
     "Type at least 2 characters to search events.": "Introduce al menos 2 caractéres para buscar eventos."
   },
   "Typography": {
-    "Typography": ""
+    "Typography": "Tipografía"
   },
   "Undo": {
-    "Undo": ""
+    "Undo": "Deshacer"
   },
   "University timetable": {
-    "University timetable": ""
+    "University timetable": "Horario universitario"
   },
   "Upcoming": {
-    "Upcoming": ""
+    "Upcoming": "Próximo"
   },
   "Use a bundled color palette.": {
-    "Use a bundled color palette.": ""
+    "Use a bundled color palette.": "Utilice una paleta de colores incluida."
   },
   "Use synced name": {
     "Use synced name": "Usar nombre sincronizado"
   },
   "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": {
-    "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": ""
+    "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": "Utiliza los calendarios que %1 ya gestiona en este equipo (%2, %3 y más). No se requiere inicio de sesión: %2 gestiona las credenciales y la sincronización."
   },
   "Use your own OAuth client": {
-    "Use your own OAuth client": ""
+    "Use your own OAuth client": "Usar tu propio cliente OAuth"
   },
   "Username": {
     "Username": "Nombre de usuario"
   },
   "Username (optional)": {
-    "Username (optional)": ""
+    "Username (optional)": "Nombre de usuario (opcional)"
   },
   "Using %1 colors.": {
-    "Using %1 colors.": ""
+    "Using %1 colors.": "Usando colores de %1."
   },
   "Using %1 dynamic colors.": {
-    "Using %1 dynamic colors.": ""
+    "Using %1 dynamic colors.": "Usando colores dinámicos de %1."
   },
   "Verify desktop notifications are working.": {
     "Verify desktop notifications are working.": "Comprobar que las notificaciones de escritorio funcionan."
@@ -1704,13 +1698,13 @@
     "Version": "Versión"
   },
   "Version and links": {
-    "Version and links": ""
+    "Version and links": "Versión y enlaces"
   },
   "View": {
     "View": "Vista"
   },
   "Views": {
-    "Views": ""
+    "Views": "Vistas"
   },
   "Visibility, names, and removal per calendar.": {
     "Visibility, names, and removal per calendar.": "Visibilidad, nombres y quitar calendarios individualmente."
@@ -1719,22 +1713,22 @@
     "Waiting for browser…": "Esperando al navegador..."
   },
   "Waiting for the %1 daemon...": {
-    "Waiting for the %1 daemon...": ""
+    "Waiting for the %1 daemon...": "Esperando al demonio de %1..."
   },
   "Week": {
     "Week": "Semana"
   },
   "Week event title lines": {
-    "Week event title lines": ""
+    "Week event title lines": "Líneas de título de eventos de la semana"
   },
   "Week view": {
     "Week view": "Vista semanal"
   },
   "Weekly": {
-    "Weekly": ""
+    "Weekly": "Semanalmente"
   },
   "Weight": {
-    "Weight": ""
+    "Weight": "Peso"
   },
   "What the window's close button does.": {
     "What the window's close button does.": "Qué hace el botón de cerrar."
@@ -1743,10 +1737,10 @@
     "When all-day event reminders fire.": "Cuándo se activan los recordatorios de eventos de todo el día."
   },
   "Windows": {
-    "Windows": ""
+    "Windows": "Ventanas"
   },
   "Yearly": {
-    "Yearly": ""
+    "Yearly": "Anualmente"
   },
   "Yesterday": {
     "Yesterday": "Ayer"
@@ -1755,16 +1749,16 @@
     "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": "Tus calendarios se sincronizarán en segundo plano. Puedes gestionar esta cuenta desde Ajustes → Cuentas."
   },
   "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": {
-    "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": ""
+    "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": "Tu ID de cliente, secreto y token de actualización se almacenan en el depósito de llaves del sistema (%1) cuando está disponible, o en un archivo local cifrado."
   },
   "Your compositor does not support background blur.": {
-    "Your compositor does not support background blur.": ""
+    "Your compositor does not support background blur.": "Tu compositor no admite el desenfoque de fondo."
   },
   "Your response": {
     "Your response": "Tu respuesta"
   },
   "Zoom": {
-    "Zoom": ""
+    "Zoom": "Zoom"
   },
   "all day": {
     "all day": "todo el día"
@@ -1779,10 +1773,10 @@
     "days": "días"
   },
   "e.g. 2022-01-01": {
-    "e.g. 2022-01-01": ""
+    "e.g. 2022-01-01": "ej. 2022-01-01"
   },
   "iCalendar subscription": {
-    "iCalendar subscription": ""
+    "iCalendar subscription": "Suscripción iCalendar"
   },
   "light": {
     "light": "claro"
@@ -1794,10 +1788,10 @@
     "months": "meses"
   },
   "on %1": {
-    "on %1": ""
+    "on %1": "el %1"
   },
   "only if the feed requires sign-in": {
-    "only if the feed requires sign-in": ""
+    "only if the feed requires sign-in": "solo si el feed requiere iniciar sesión"
   },
   "password": {
     "password": "contraseña"
@@ -1806,19 +1800,19 @@
     "read-only": "solo lectura"
   },
   "sync off": {
-    "sync off": ""
+    "sync off": "sincronización desactivada"
   },
   "synced as \"%1": {
     "synced as \"%1\"": "sincronizado como \"%1\""
   },
   "times": {
-    "times": ""
+    "times": "veces"
   },
   "to": {
-    "to": ""
+    "to": "a"
   },
   "until %1": {
-    "until %1": ""
+    "until %1": "hasta %1"
   },
   "username": {
     "username": "nombre de usuario"
