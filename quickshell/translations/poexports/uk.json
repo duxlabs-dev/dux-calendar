@@ -563,9 +563,6 @@
   "Decline": {
     "Decline": "Відхилити"
   },
-  "Decrease": {
-    "Decrease": "Зменшити"
-  },
   "Default": {
     "Default": ""
   },
@@ -823,9 +820,6 @@
   },
   "Importing...": {
     "Importing...": "Імпортування..."
-  },
-  "Increase": {
-    "Increase": "Збільшити"
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "Нагадування за замовчуванням для нових подій."

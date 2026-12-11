@@ -36,7 +36,7 @@
     "%1 theme missing or invalid — using the %2 preset.": "ערכת הנושא של %1 חסרה או אינה תקינה, נעשה שימוש בהגדרה המוכנה מראש %2."
   },
   "%1 time": {
-    "%1 time": ""
+    "%1 time": "פעם אחת"
   },
   "%1 times": {
     "%1 times": "%1 פעמים"
@@ -563,9 +563,6 @@
   "Decline": {
     "Decline": "דחייה"
   },
-  "Decrease": {
-    "Decrease": "הקטן/י"
-  },
   "Default": {
     "Default": "ברירת מחדל"
   },
@@ -823,9 +820,6 @@
   },
   "Importing...": {
     "Importing...": "מייבא..."
-  },
-  "Increase": {
-    "Increase": "הגדל/י"
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "תזכורת התחלתית המוגדרת לאירועים חדשים."

@@ -563,9 +563,6 @@
   "Decline": {
     "Decline": "Odrzuć"
   },
-  "Decrease": {
-    "Decrease": ""
-  },
   "Default": {
     "Default": ""
   },
@@ -823,9 +820,6 @@
   },
   "Importing...": {
     "Importing...": ""
-  },
-  "Increase": {
-    "Increase": ""
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "Domyślne przypomnienie dla nowych wydarzeń."

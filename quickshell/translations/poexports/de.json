@@ -36,7 +36,7 @@
     "%1 theme missing or invalid — using the %2 preset.": "%1 Theme fehlt oder ist ungültig – verwendet wird das %2 Preset."
   },
   "%1 time": {
-    "%1 time": ""
+    "%1 time": "%1 Zeit"
   },
   "%1 times": {
     "%1 times": "%1 Mal"
@@ -563,9 +563,6 @@
   "Decline": {
     "Decline": "Ablehnen"
   },
-  "Decrease": {
-    "Decrease": "Verringern"
-  },
   "Default": {
     "Default": "Vorgabe"
   },
@@ -801,7 +798,7 @@
     "Hour range shown in day and week views.": "Stundenbereich, der in Tages- und Wochenansichten angezeigt wird."
   },
   "How long the snooze button postpones a reminder.": {
-    "How long the snooze button postpones a reminder.": "Wie lange die Snooze-Taste eine Erinnerung verschiebt."
+    "How long the snooze button postpones a reminder.": "Wie lange die Snooze-Schaltfläche eine Erinnerung verschiebt."
   },
   "How often accounts are polled for changes.": {
     "How often accounts are polled for changes.": "Wie oft Konten auf Änderungen abgefragt werden."
@@ -823,9 +820,6 @@
   },
   "Importing...": {
     "Importing...": "Importieren ..."
-  },
-  "Increase": {
-    "Increase": "Erhöhen"
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "Initiale Erinnerung bei neuen Ereignissen gesetzt."
@@ -1752,7 +1746,7 @@
     "Yesterday": "Gestern"
   },
   "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": {
-    "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": "Ihre Kalender werden im Hintergrund synchronisiert. Sie können dieses Konto unter Einstellungen → Konten verwalten."
+    "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": "Ihre Kalender werden im Hintergrund synchronisiert. Sie können dieses Konto verwalten unter Einstellungen → Konten."
   },
   "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": {
     "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": "Ihre Client-ID, Ihr Geheimnis und Ihr Aktualisierungstoken werden, sofern verfügbar, im System-Schlüsselbund (%1) oder in einer verschlüsselten lokalen Datei gespeichert."
