@@ -105,13 +105,18 @@ function createFields(event, dayOffset, calendarId, preserveRecurrence) {
     return fields
 }
 
-function moveFields(event, dayOffset, minuteOffset) {
+function supportsOccurrenceEdit(accountKind) {
+    return accountKind === "local" || accountKind === "caldav"
+}
+
+function moveFields(event, dayOffset, minuteOffset, accountKind) {
     const minutes = event.allDay ? 0 : (minuteOffset || 0)
     const fields = {
         "start": wireTime(shiftDateTime(event.start, dayOffset, minutes), event.allDay),
         "end": wireTime(shiftDateTime(event.end, dayOffset, minutes), event.allDay)
     }
-    if ((event.recurringId || "") !== "" || (event.recurrence || []).length > 0) {
+    const recurring = (event.recurringId || "") !== "" || (event.recurrence || []).length > 0
+    if (recurring && supportsOccurrenceEdit(accountKind)) {
         fields.scope = (event.recurrence || []).length > 0 ? "series" : "occurrence"
         fields.occurrenceStart = wireTime(event.originalStart || event.start, event.allDay)
     }

@@ -1035,7 +1035,7 @@ Singleton {
     function moveEvents(eventsToMove, dayOffset, minuteOffset, callback) {
         const params = eventsToMove.map(event => Object.assign({
                 "id": event.id
-            }, EventUtils.moveFields(event, dayOffset, minuteOffset)));
+            }, EventUtils.moveFields(event, dayOffset, minuteOffset, calendarAccountKind(event.calendarId))));
         mutateEvents("events.update", params, callback);
     }
 
