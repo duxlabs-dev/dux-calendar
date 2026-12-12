@@ -125,6 +125,8 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 		}
 		occStart = parsed
 	}
+	// Shift against the occurrence key so the master takes the caller's new
+	// start.
 	if scope != editScopeLegacy && occStart.IsZero() && entEv.OriginalStart != nil {
 		occStart = *entEv.OriginalStart
 	}
@@ -149,19 +151,19 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 			w.RespondError(req.ID, err.Error())
 			return
 		}
-		ev.ID = ""
-		ev.Recurrence = nil
-		ev.RecurringID = master.UID
-		ev.OriginalStart = occStart
-		ev.UID = master.UID + "/" + exDateValue(occStart, master.AllDay)
+		ev = asOverride(ev, master, occStart)
 	} else {
 		ev, err = eventFromParams(eventconv.FromEnt(master), req.Params)
 		if err != nil {
 			w.RespondError(req.ID, err.Error())
 			return
 		}
-		if !occStart.IsZero() && isSeries {
-			ev = shiftSeriesTimes(ev, master.Start, occStart)
+		if isSeries {
+			reference := entEv.Start
+			if !occStart.IsZero() {
+				reference = occStart
+			}
+			ev = shiftSeriesTimes(ev, master.Start, reference)
 		}
 	}
 
@@ -172,7 +174,9 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	}
 	defer provider.Close()
 
-	if scope == editScopeOccurrence {
+	writesOverride := scope == editScopeOccurrence ||
+		(scope == editScopeSeries && isSeries && entEv.RecurringID != "")
+	if writesOverride {
 		switch provider.Kind() {
 		case calendar.AccountLocal, calendar.AccountCalDAV:
 		default:
@@ -193,16 +197,17 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 		return
 	}
 
-	if scope == editScopeSeries {
-		if err := collapseSeriesOverride(ctx, deps, provider, domCal, entEv); err != nil {
-			w.RespondError(req.ID, err.Error())
-			return
-		}
-		if isSeries {
-			if err := rebaseSeriesOverrides(ctx, deps, provider, domCal, master, ev.Start.Sub(master.Start)); err != nil {
+	if scope == editScopeSeries && isSeries {
+		delta := ev.Start.Sub(master.Start)
+		if entEv.RecurringID != "" {
+			if err := collapseSeriesOverride(ctx, deps, provider, domCal, entEv); err != nil {
 				w.RespondError(req.ID, err.Error())
 				return
 			}
+		}
+		if err := rebaseSeriesOverrides(ctx, deps, provider, domCal, master, delta); err != nil {
+			w.RespondError(req.ID, err.Error())
+			return
 		}
 	}
 
@@ -210,15 +215,24 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	w.Respond(req.ID, mapEvent(stored))
 }
 
-// collapseSeriesOverride drops the exception a series-wide edit started from.
+// asOverride turns ev into the component that replaces one instance of a series.
+func asOverride(ev calendar.Event, master *ent.Event, original time.Time) calendar.Event {
+	ev.Recurrence = nil
+	ev.RecurringID = master.UID
+	ev.OriginalStart = original
+	ev.UID = master.UID + "/" + exDateValue(original, master.AllDay)
+	return ev
+}
+
+// collapseSeriesOverride drops the override a series edit has taken over, so
+// the occurrence renders from the master again.
 func collapseSeriesOverride(ctx context.Context, deps Deps, provider calendar.Provider, domCal calendar.Calendar, entEv *ent.Event) error {
-	if entEv.RecurringID == "" {
-		return nil
+	remover, ok := provider.(calendar.OccurrenceRemover)
+	if !ok {
+		return errors.New("provider cannot remove an occurrence override")
 	}
-	if remover, ok := provider.(calendar.OccurrenceRemover); ok {
-		if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
-			return fmt.Errorf("remove occurrence override: %w", err)
-		}
+	if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
+		return fmt.Errorf("remove occurrence override: %w", err)
 	}
 	return deps.Repo.DeleteEvent(ctx, entEv.ID)
 }

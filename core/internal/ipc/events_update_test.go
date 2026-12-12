@@ -140,7 +140,27 @@ func TestEventUpdateSeriesRebasesOverrideSlots(t *testing.T) {
 	assert.Equal(t, 1, movedCount)
 }
 
-func TestEventUpdateSeriesCollapsesEditedException(t *testing.T) {
+// overrideProvider adds the override capabilities to the mock and records the
+// order they run in. The fixed mapping mirrors icalconv.RebaseEventOverrides.
+type overrideProvider struct {
+	*mocks.MockProvider
+	calls   []string
+	removed []calendar.Event
+	mapping map[string]string
+}
+
+func (p *overrideProvider) RemoveEventOccurrence(_ context.Context, _ calendar.Calendar, ev calendar.Event) error {
+	p.calls = append(p.calls, "remove")
+	p.removed = append(p.removed, ev)
+	return nil
+}
+
+func (p *overrideProvider) RebaseEventOccurrences(_ context.Context, _ calendar.Calendar, _ calendar.Event, _ time.Duration) (map[string]string, error) {
+	p.calls = append(p.calls, "rebase")
+	return p.mapping, nil
+}
+
+func TestEventUpdateSeriesFromExceptionCollapsesOverride(t *testing.T) {
 	f := newIcsFixture(t, account.KindLocal, false)
 	ctx := context.Background()
 
@@ -155,48 +175,84 @@ func TestEventUpdateSeriesCollapsesEditedException(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	occurrence := masterStart.AddDate(0, 0, 7)
-	moved := occurrence.Add(5 * time.Hour)
-	override, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
-		CalendarID:    "cal",
-		UID:           "weekly/20260608T090000Z",
-		Summary:       "Weekly (moved)",
-		Start:         moved,
-		End:           moved.Add(time.Hour),
-		RecurringID:   "weekly",
-		OriginalStart: occurrence,
-	})
-	require.NoError(t, err)
+	seedOverride := func(uid, summary string, slot, start time.Time) string {
+		row, upsertErr := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+			CalendarID:    "cal",
+			UID:           uid,
+			Summary:       summary,
+			Start:         start,
+			End:           start.Add(time.Hour),
+			RecurringID:   "weekly",
+			OriginalStart: slot,
+		})
+		require.NoError(t, upsertErr)
+		return row.ID
+	}
+
+	editedSlot := masterStart.AddDate(0, 0, 7)
+	editedStart := editedSlot.Add(2 * time.Hour)
+	editedID := seedOverride("weekly/20260608T090000Z", "Weekly (edited)", editedSlot, editedStart)
+
+	otherSlot := masterStart.AddDate(0, 0, 14)
+	otherStart := otherSlot.Add(5 * time.Hour)
+	seedOverride("weekly/20260615T090000Z", "Weekly (other)", otherSlot, otherStart)
 
 	provider := mocks.NewMockProvider(t)
+	overrides := &overrideProvider{
+		MockProvider: provider,
+		mapping: map[string]string{
+			"weekly/20260615T090000Z": "weekly/20260615T120000Z",
+		},
+	}
 	provider.EXPECT().Close().Return(nil)
+	provider.EXPECT().Kind().Return(calendar.AccountLocal)
 	provider.EXPECT().UpdateEvent(mock.Anything, mock.Anything, mock.Anything).
 		RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
 			return ev, nil
 		})
-	f.register(t, calendar.AccountLocal, provider)
+	f.register(t, calendar.AccountLocal, overrides)
 
+	requestedStart := editedStart.Add(time.Hour)
 	resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.update", Params: map[string]any{
-		"id":      override.ID,
+		"id":      editedID,
 		"scope":   "series",
-		"summary": "Weekly (new time)",
-		"start":   occurrence.Add(6 * time.Hour).Format(time.RFC3339),
-		"end":     occurrence.Add(7 * time.Hour).Format(time.RFC3339),
+		"summary": "Weekly (renamed)",
+		"start":   requestedStart.Format(time.RFC3339),
+		"end":     requestedStart.Add(time.Hour).Format(time.RFC3339),
 		"allDay":  false,
 	}}, f.deps))
 
-	_, err = f.repo.GetEvent(ctx, override.ID)
-	require.Error(t, err)
+	require.Len(t, overrides.removed, 1, "the series edit takes over the override")
+	assert.Equal(t, "weekly", overrides.removed[0].RecurringID)
+	assert.True(t, overrides.removed[0].OriginalStart.Equal(editedSlot))
+	assert.Equal(t, []string{"remove", "rebase"}, overrides.calls, "the override must be gone before the rebase moves its occurrence key")
+
+	_, err = f.repo.GetEvent(ctx, editedID)
+	assert.Error(t, err, "the occurrence renders from the master again")
+
+	storedMaster, err := f.repo.GetEventByUID(ctx, "weekly", "cal")
+	require.NoError(t, err)
+	assert.Equal(t, "Weekly (renamed)", storedMaster.Summary)
+	assert.True(t, storedMaster.Start.Equal(masterStart.Add(3*time.Hour)), "the series takes the caller's new start")
+
+	storedOther, err := f.repo.GetEventByUID(ctx, "weekly/20260615T120000Z", "cal")
+	require.NoError(t, err)
+	assert.Equal(t, "Weekly (other)", storedOther.Summary)
+	require.NotNil(t, storedOther.OriginalStart)
+	assert.True(t, storedOther.OriginalStart.Equal(otherSlot.Add(3*time.Hour)))
+	assert.True(t, storedOther.Start.Equal(otherStart), "the other exception keeps its own start")
 
 	from := masterStart.Add(-24 * time.Hour)
-	to := masterStart.AddDate(0, 0, 15)
+	to := masterStart.AddDate(0, 0, 22)
 	events, _, err := f.repo.ListEvents(ctx, repo.ListEventsParams{
 		Filter: repo.EventFilter{From: &from, To: &to, IncludeRecurring: true},
 	})
 	require.NoError(t, err)
-	require.Len(t, events, 3)
+	require.Len(t, events, 4, "one occurrence per week, the other exception kept its own start")
+
+	hours := make([]int, 0, len(events))
 	for _, ev := range events {
-		require.Equal(t, "Weekly (new time)", ev.Summary)
-		assert.Equal(t, 15, ev.Start.Hour())
+		hours = append(hours, ev.Start.Hour())
 	}
+	assert.Equal(t, []int{12, 12, 14, 12}, hours)
 }
