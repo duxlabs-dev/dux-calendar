@@ -1044,7 +1044,7 @@ Singleton {
             const fields = {
                 "id": event.id
             };
-            if ((event.recurringId || "") !== "" || (event.recurrence || []).length > 0)
+            if ((event.recurrence || []).length > 0)
                 fields.occurrenceStart = EventUtils.wireTime(event.start, event.allDay);
             return fields;
         });
