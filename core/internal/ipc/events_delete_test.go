@@ -1,0 +1,166 @@
+package ipc
+
+import (
+	"context"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/mock"
+	"github.com/stretchr/testify/require"
+
+	"github.com/duxlabs-dev/dux-calendar/core/ent"
+	"github.com/duxlabs-dev/dux-calendar/core/ent/account"
+	"github.com/duxlabs-dev/dux-calendar/core/internal/calendar"
+	"github.com/duxlabs-dev/dux-calendar/core/internal/mocks"
+	"github.com/duxlabs-dev/dux-calendar/core/repo"
+)
+
+// removerProvider adds OccurrenceRemover to the generated provider mock so the
+// Local/CalDAV exception path can be exercised.
+type removerProvider struct {
+	*mocks.MockProvider
+	removed []calendar.Event
+}
+
+func (p *removerProvider) RemoveEventOccurrence(_ context.Context, _ calendar.Calendar, ev calendar.Event) error {
+	p.removed = append(p.removed, ev)
+	return nil
+}
+
+type exceptionSeries struct {
+	master *ent.Event
+	target *ent.Event
+	other  *ent.Event
+	occ    time.Time
+}
+
+func seedExceptionSeries(t *testing.T, f icsFixture) exceptionSeries {
+	t.Helper()
+	ctx := context.Background()
+	masterStart := time.Date(2026, 6, 1, 9, 0, 0, 0, time.UTC)
+	master, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+		CalendarID: "cal", UID: "weekly", Summary: "Weekly",
+		Start:      masterStart,
+		End:        masterStart.Add(time.Hour),
+		Recurrence: map[string]any{"rrule": []string{"FREQ=WEEKLY"}},
+	})
+	require.NoError(t, err)
+
+	occ := masterStart.AddDate(0, 0, 7)
+	target, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+		CalendarID: "cal", UID: "weekly/" + exDateValue(occ, false), RecurringID: "weekly",
+		OriginalStart: occ, Summary: "Weekly (moved)",
+		Start: occ.Add(2 * time.Hour), End: occ.Add(3 * time.Hour),
+	})
+	require.NoError(t, err)
+
+	otherOcc := masterStart.AddDate(0, 0, 14)
+	other, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+		CalendarID: "cal", UID: "weekly/" + exDateValue(otherOcc, false), RecurringID: "weekly",
+		OriginalStart: otherOcc, Summary: "Weekly (other)",
+		Start: otherOcc, End: otherOcc.Add(time.Hour),
+	})
+	require.NoError(t, err)
+
+	return exceptionSeries{master: master, target: target, other: other, occ: occ}
+}
+
+func TestEventDeleteExceptionKeepsSeries(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		accountKind account.Kind
+		calKind     calendar.AccountKind
+	}{
+		{"local", account.KindLocal, calendar.AccountLocal},
+		{"caldav", account.KindCaldav, calendar.AccountCalDAV},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			f := newIcsFixture(t, tc.accountKind, false)
+			series := seedExceptionSeries(t, f)
+
+			provider := mocks.NewMockProvider(t)
+			remover := &removerProvider{MockProvider: provider}
+			provider.EXPECT().Close().Return(nil).Maybe()
+
+			var deleted []calendar.Event
+			provider.EXPECT().DeleteEvent(mock.Anything, mock.Anything, mock.Anything).
+				RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev calendar.Event) error {
+					deleted = append(deleted, ev)
+					return nil
+				}).Maybe()
+
+			var updated calendar.Event
+			provider.EXPECT().UpdateEvent(mock.Anything, mock.Anything, mock.Anything).
+				RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
+					updated = *ev
+					return ev, nil
+				}).Maybe()
+
+			f.register(t, tc.calKind, remover)
+
+			resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+				"id": series.target.ID,
+			}}, f.deps))
+
+			require.Len(t, remover.removed, 1, "the override component must be removed")
+			assert.Equal(t, series.target.UID, remover.removed[0].UID)
+			assert.Equal(t, "weekly", remover.removed[0].RecurringID)
+			assert.Empty(t, deleted, "an exception delete must not delete a whole event")
+
+			require.NotNil(t, updated.Recurrence)
+			assert.Equal(t, "weekly", updated.UID)
+			assert.Contains(t, updated.Recurrence.ExDate, exDateValue(series.occ, false))
+
+			_, err := f.repo.GetEvent(ctx, series.master.ID)
+			require.NoError(t, err, "the master must survive")
+			_, err = f.repo.GetEvent(ctx, series.other.ID)
+			require.NoError(t, err, "other exceptions must survive")
+			_, err = f.repo.GetEvent(ctx, series.target.ID)
+			assert.Error(t, err, "the deleted exception row must be gone")
+
+			from := series.occ.Add(-time.Hour)
+			to := series.occ.Add(24 * time.Hour)
+			events, _, err := f.repo.ListEvents(ctx, repo.ListEventsParams{
+				Filter: repo.EventFilter{CalendarIDs: []string{"cal"}, From: &from, To: &to, IncludeRecurring: true},
+			})
+			require.NoError(t, err)
+			for _, e := range events {
+				assert.False(t, e.Start.UTC().Equal(series.occ), "deleted occurrence must not be expanded again: %s", e.Summary)
+			}
+		})
+	}
+}
+
+func TestEventDeleteExceptionIgnoresEditedStart(t *testing.T) {
+	ctx := context.Background()
+	f := newIcsFixture(t, account.KindLocal, false)
+	series := seedExceptionSeries(t, f)
+
+	provider := mocks.NewMockProvider(t)
+	remover := &removerProvider{MockProvider: provider}
+	provider.EXPECT().Close().Return(nil).Maybe()
+	provider.EXPECT().DeleteEvent(mock.Anything, mock.Anything, mock.Anything).Return(nil).Maybe()
+
+	var updated calendar.Event
+	provider.EXPECT().UpdateEvent(mock.Anything, mock.Anything, mock.Anything).
+		RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
+			updated = *ev
+			return ev, nil
+		}).Maybe()
+	f.register(t, calendar.AccountLocal, remover)
+
+	editedStart := series.occ.Add(2 * time.Hour)
+	resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+		"id":              series.target.ID,
+		"occurrenceStart": editedStart.Format(time.RFC3339),
+	}}, f.deps))
+
+	require.NotNil(t, updated.Recurrence)
+	assert.Contains(t, updated.Recurrence.ExDate, exDateValue(series.occ, false))
+	assert.NotContains(t, updated.Recurrence.ExDate, exDateValue(editedStart, false))
+
+	_, err := f.repo.GetEvent(ctx, series.master.ID)
+	require.NoError(t, err)
+}

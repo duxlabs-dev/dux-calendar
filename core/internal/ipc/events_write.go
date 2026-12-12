@@ -286,6 +286,11 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	}
 	calendarID := entEv.Edges.Calendar.ID
 
+	if entEv.RecurringID != "" {
+		deleteEventException(ctx, w, req, deps, entEv, calendarID)
+		return
+	}
+
 	if raw := ParamString(req.Params, "occurrenceStart"); raw != "" {
 		occStart, perr := parseOccurrenceStart(raw, entEv.AllDay)
 		if perr != nil {
@@ -312,6 +317,58 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 		seriesUID = entEv.RecurringID
 	}
 	if err := deps.Repo.DeleteEventsInSeries(ctx, calendarID, seriesUID); err != nil {
+		w.RespondError(req.ID, err.Error())
+		return
+	}
+
+	publishEventsChanged(deps, calendarID)
+	w.Respond(req.ID, map[string]any{"deleted": true})
+}
+
+// deleteEventException removes one overridden occurrence from its series. The
+// override is dropped and an EXDATE is added to the master so the occurrence is
+// not regenerated; only the exception row is removed locally.
+func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps Deps, entEv *ent.Event, calendarID string) {
+	master, err := deps.Repo.FindEventByUID(ctx, calendarID, entEv.RecurringID)
+	if err != nil {
+		w.RespondError(req.ID, err.Error())
+		return
+	}
+	occStart := entEv.Start
+	if entEv.OriginalStart != nil {
+		occStart = *entEv.OriginalStart
+	}
+
+	provider, domCal, err := providerForCalendar(ctx, deps, calendarID)
+	if err != nil {
+		w.RespondError(req.ID, err.Error())
+		return
+	}
+	defer provider.Close()
+
+	if remover, ok := provider.(calendar.OccurrenceRemover); ok {
+		if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
+			w.RespondError(req.ID, fmt.Sprintf("remove occurrence override: %v", err))
+			return
+		}
+	}
+
+	ev := eventconv.FromEnt(master)
+	if ev.Recurrence == nil {
+		w.RespondError(req.ID, "event is not recurring")
+		return
+	}
+	ev.Recurrence.ExDate = append(ev.Recurrence.ExDate, exDateValue(occStart, ev.AllDay))
+	updated, err := provider.UpdateEvent(ctx, domCal, &ev)
+	if err != nil {
+		w.RespondError(req.ID, fmt.Sprintf("update series: %v", err))
+		return
+	}
+	if _, err := persistEvent(ctx, deps, domCal.ID, updated); err != nil {
+		w.RespondError(req.ID, err.Error())
+		return
+	}
+	if err := deps.Repo.DeleteEvent(ctx, entEv.ID); err != nil {
 		w.RespondError(req.ID, err.Error())
 		return
 	}
