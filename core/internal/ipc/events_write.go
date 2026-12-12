@@ -301,6 +301,11 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 		return
 	}
 
+	deleteEventSeries(ctx, w, req, deps, entEv, calendarID)
+}
+
+// deleteEventSeries removes a master event and every stored exception.
+func deleteEventSeries(ctx context.Context, w *ConnWriter, req Request, deps Deps, entEv *ent.Event, calendarID string) {
 	provider, domCal, err := providerForCalendar(ctx, deps, calendarID)
 	if err != nil {
 		w.RespondError(req.ID, err.Error())
@@ -348,13 +353,8 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 		return
 	}
 
-	if remover, ok := provider.(calendar.OccurrenceRemover); ok {
-		if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
-			w.RespondError(req.ID, fmt.Sprintf("remove occurrence override: %v", err))
-			return
-		}
-	} else if err := provider.DeleteEvent(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
-		w.RespondError(req.ID, fmt.Sprintf("delete occurrence: %v", err))
+	if err := removeExceptionInstance(ctx, provider, domCal, entEv); err != nil {
+		w.RespondError(req.ID, err.Error())
 		return
 	}
 
@@ -375,6 +375,22 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 
 	publishEventsChanged(deps, calendarID)
 	w.Respond(req.ID, map[string]any{"deleted": true})
+}
+
+// removeExceptionInstance drops the remote form of one exception. A provider
+// with OccurrenceRemover drops the override component; the rest delete the
+// single instance.
+func removeExceptionInstance(ctx context.Context, provider calendar.Provider, domCal calendar.Calendar, entEv *ent.Event) error {
+	if remover, ok := provider.(calendar.OccurrenceRemover); ok {
+		if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
+			return fmt.Errorf("remove occurrence override: %v", err)
+		}
+		return nil
+	}
+	if err := provider.DeleteEvent(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
+		return fmt.Errorf("delete occurrence: %v", err)
+	}
+	return nil
 }
 
 // deleteEventOccurrence removes one instance of a recurring series by adding
