@@ -666,3 +666,64 @@ END:VCALENDAR
 	removed := decodeICS(t, string(putBody))
 	require.Len(t, removed.Events(), 1)
 }
+
+func TestDeleteObjectDecidesByStatus(t *testing.T) {
+	const objectHref = "/dav/calendars/user/cal/gone.ics"
+
+	tests := []struct {
+		name    string
+		status  int
+		body    string
+		wantErr string
+	}{
+		{name: "missing object is already deleted", status: http.StatusNotFound},
+		{name: "missing object with a custom body", status: http.StatusNotFound, body: "no such object"},
+		{
+			name:    "server error that mentions 404 is not a missing object",
+			status:  http.StatusInternalServerError,
+			body:    "upstream said 404 Not Found",
+			wantErr: "500",
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				path := strings.TrimSuffix(r.URL.Path, "/")
+				switch {
+				case r.Method == "PROPFIND" && path == "":
+					writeMultiStatus(w, principalXML)
+				case r.Method == "PROPFIND" && path == "/dav/principals/user":
+					writeMultiStatus(w, homeSetXML)
+				case r.Method == http.MethodDelete && path == objectHref:
+					w.WriteHeader(test.status)
+					w.Write([]byte(test.body))
+				default:
+					w.WriteHeader(http.StatusMethodNotAllowed)
+				}
+			}))
+			t.Cleanup(server.Close)
+
+			p, err := New(context.Background(), cal.Account{ID: "acc"}, newSecrets(t), server.URL, "user")
+			require.NoError(t, err)
+
+			err = p.DeleteEvent(context.Background(), cal.Calendar{RemoteID: "/dav/calendars/user/cal/"}, cal.Event{RemoteID: objectHref})
+			if test.wantErr != "" {
+				require.ErrorContains(t, err, test.wantErr)
+				return
+			}
+			require.NoError(t, err)
+		})
+	}
+}
+
+func TestResponseErrorKeepsItsMessage(t *testing.T) {
+	resp := &http.Response{
+		StatusCode: http.StatusPreconditionFailed,
+		Status:     "412 Precondition Failed",
+		Body:       io.NopCloser(strings.NewReader("no-uid-conflict")),
+	}
+	err := responseError(resp)
+	require.ErrorContains(t, err, "412 Precondition Failed")
+	require.ErrorContains(t, err, "no-uid-conflict")
+}

@@ -71,9 +71,29 @@ func responseError(resp *http.Response) error {
 	detail, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))
 	text := strings.TrimSpace(string(detail))
 	if text == "" {
-		return errors.New(resp.Status)
+		return &statusError{code: resp.StatusCode, err: errors.New(resp.Status)}
 	}
-	return fmt.Errorf("%s: %s", resp.Status, text)
+	return &statusError{code: resp.StatusCode, err: fmt.Errorf("%s: %s", resp.Status, text)}
+}
+
+// statusError keeps the HTTP status so callers branch on the code instead of
+// reading the message.
+type statusError struct {
+	code int
+	err  error
+}
+
+func (e *statusError) Error() string { return e.err.Error() }
+
+func (e *statusError) Unwrap() error { return e.err }
+
+// errorStatus reports the HTTP status behind err when it came from a response.
+func errorStatus(err error) (int, bool) {
+	var se *statusError
+	if errors.As(err, &se) {
+		return se.code, true
+	}
+	return 0, false
 }
 
 func (p *Provider) putObject(ctx context.Context, href string, doc *ical.Calendar) (string, error) {
@@ -102,8 +122,7 @@ func (p *Provider) deleteObject(ctx context.Context, href string) error {
 	resp, err := p.doObject(ctx, http.MethodDelete, href, nil, "")
 	if err != nil {
 		// A delete is idempotent: the object is already gone.
-		if strings.Contains(err.Error(), http.StatusText(http.StatusNotFound)) ||
-			strings.Contains(err.Error(), strconv.Itoa(http.StatusNotFound)) {
+		if code, ok := errorStatus(err); ok && code == http.StatusNotFound {
 			return nil
 		}
 		return err
