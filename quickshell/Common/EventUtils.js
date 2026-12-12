@@ -109,6 +109,10 @@ function supportsOccurrenceEdit(accountKind) {
     return accountKind === "local" || accountKind === "caldav"
 }
 
+function needsEditScope(createMode, hasSeries, accountKind) {
+    return !createMode && hasSeries && supportsOccurrenceEdit(accountKind)
+}
+
 function moveFields(event, dayOffset, minuteOffset, accountKind) {
     const minutes = event.allDay ? 0 : (minuteOffset || 0)
     const fields = {

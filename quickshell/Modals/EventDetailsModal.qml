@@ -40,6 +40,7 @@ FloatingWindow {
     readonly property bool isOccurrence: (event.recurringId || "") !== "" && (event.recurrence || []).length > 0
     readonly property bool isRecurring: (event.recurrence || []).length > 0
     readonly property bool hasSeries: isRecurring || (event.recurringId || "") !== ""
+    readonly property bool showScopePrompt: EventUtils.needsEditScope(createMode, hasSeries, DankCalService.calendarAccountKind(event.calendarId))
     readonly property int maxReminders: 5
 
     readonly property var reminderOptions: [
@@ -360,7 +361,7 @@ FloatingWindow {
             formError = error;
             return;
         }
-        if (!createMode && hasSeries) {
+        if (showScopePrompt) {
             pendingEditScope = true;
             return;
         }
@@ -402,7 +403,7 @@ FloatingWindow {
         };
         if (recurrenceEditable && recurrencePickerItem)
             fields.recurrence = recurrencePickerItem.currentRules();
-        if (!createMode && hasSeries) {
+        if (showScopePrompt) {
             fields.scope = scope === "occurrence" ? "occurrence" : "series";
             if (scope === "occurrence")
                 fields.occurrenceStart = EventUtils.wireTime(event.originalStart || event.start, event.allDay);

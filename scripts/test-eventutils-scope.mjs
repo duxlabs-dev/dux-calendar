@@ -18,6 +18,11 @@ for (const kind of ['local', 'caldav'])
 for (const kind of ['google', 'microsoft', 'evolution', 'ical', ''])
     assert.equal(context.supportsOccurrenceEdit(kind), false, kind);
 
+assert.equal(context.needsEditScope(false, true, 'local'), true, 'local series asks for scope');
+assert.equal(context.needsEditScope(false, true, 'google'), false, 'google series skips the prompt');
+assert.equal(context.needsEditScope(true, true, 'local'), false, 'create mode never prompts');
+assert.equal(context.needsEditScope(false, false, 'local'), false, 'non-series never prompts');
+
 const master = {
     start: '2026-06-01T09:00:00Z',
     end: '2026-06-01T10:00:00Z',
