@@ -312,11 +312,7 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 		w.RespondError(req.ID, fmt.Sprintf("delete event: %v", err))
 		return
 	}
-	seriesUID := entEv.UID
-	if entEv.RecurringID != "" {
-		seriesUID = entEv.RecurringID
-	}
-	if err := deps.Repo.DeleteEventsInSeries(ctx, calendarID, seriesUID); err != nil {
+	if err := deps.Repo.DeleteEventsInSeries(ctx, calendarID, entEv.UID); err != nil {
 		w.RespondError(req.ID, err.Error())
 		return
 	}
@@ -346,6 +342,12 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 	}
 	defer provider.Close()
 
+	ev := eventconv.FromEnt(master)
+	if ev.Recurrence == nil || len(ev.Recurrence.RRule)+len(ev.Recurrence.RDate) == 0 {
+		w.RespondError(req.ID, "event is not recurring")
+		return
+	}
+
 	if remover, ok := provider.(calendar.OccurrenceRemover); ok {
 		if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
 			w.RespondError(req.ID, fmt.Sprintf("remove occurrence override: %v", err))
@@ -356,11 +358,6 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 		return
 	}
 
-	ev := eventconv.FromEnt(master)
-	if ev.Recurrence == nil {
-		w.RespondError(req.ID, "event is not recurring")
-		return
-	}
 	ev.Recurrence.ExDate = append(ev.Recurrence.ExDate, exDateValue(occStart, ev.AllDay))
 	updated, err := provider.UpdateEvent(ctx, domCal, &ev)
 	if err != nil {

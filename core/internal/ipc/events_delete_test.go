@@ -257,3 +257,42 @@ func TestEventDeleteMasterStillRemovesSeries(t *testing.T) {
 		assert.Error(t, err, "master delete must remove the whole series")
 	}
 }
+
+func TestEventDeleteExceptionWithoutRecurringMasterMakesNoProviderCall(t *testing.T) {
+	ctx := context.Background()
+	f := newIcsFixture(t, account.KindLocal, false)
+
+	masterStart := time.Date(2026, 6, 1, 9, 0, 0, 0, time.UTC)
+	master, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+		CalendarID: "cal", UID: "plain", Summary: "Plain",
+		Start: masterStart, End: masterStart.Add(time.Hour),
+	})
+	require.NoError(t, err)
+
+	occ := masterStart.AddDate(0, 0, 7)
+	target, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+		CalendarID: "cal", UID: "plain/" + exDateValue(occ, false), RecurringID: "plain",
+		OriginalStart: occ, Summary: "Plain (moved)",
+		Start: occ, End: occ.Add(time.Hour),
+	})
+	require.NoError(t, err)
+
+	provider := mocks.NewMockProvider(t)
+	remover := &removerProvider{MockProvider: provider}
+	provider.EXPECT().Close().Return(nil).Maybe()
+	f.register(t, calendar.AccountLocal, remover)
+
+	out := routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+		"id": target.ID,
+	}}, f.deps)
+
+	errMsg, ok := out["error"].(string)
+	require.True(t, ok)
+	assert.Contains(t, errMsg, "event is not recurring")
+
+	assert.Empty(t, remover.removed, "the override must not be removed before validation")
+	_, err = f.repo.GetEvent(ctx, target.ID)
+	require.NoError(t, err, "the exception row must remain")
+	_, err = f.repo.GetEvent(ctx, master.ID)
+	require.NoError(t, err, "the master must remain")
+}
