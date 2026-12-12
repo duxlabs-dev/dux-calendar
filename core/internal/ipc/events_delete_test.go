@@ -282,12 +282,16 @@ func TestEventDeleteSeriesPromotesOverrides(t *testing.T) {
 			first, err := f.repo.GetEventByUID(ctx, "promoted-1", "cal")
 			require.NoError(t, err)
 			assert.Empty(t, first.RecurringID)
+			assert.Nil(t, first.OriginalStart)
+			assert.Nil(t, first.Recurrence)
 			assert.Equal(t, series.target.Summary, first.Summary)
 			assert.True(t, first.Start.Equal(series.target.Start))
 
 			second, err := f.repo.GetEventByUID(ctx, "promoted-2", "cal")
 			require.NoError(t, err)
 			assert.Empty(t, second.RecurringID)
+			assert.Nil(t, second.OriginalStart)
+			assert.Nil(t, second.Recurrence)
 			assert.True(t, second.Start.Equal(series.other.Start))
 		})
 	}
