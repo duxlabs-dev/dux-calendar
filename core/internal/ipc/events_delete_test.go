@@ -16,8 +16,7 @@ import (
 	"github.com/duxlabs-dev/dux-calendar/core/repo"
 )
 
-// removerProvider adds OccurrenceRemover to the generated provider mock so the
-// Local/CalDAV exception path can be exercised.
+// removerProvider adds OccurrenceRemover to the provider mock.
 type removerProvider struct {
 	*mocks.MockProvider
 	removed []calendar.Event

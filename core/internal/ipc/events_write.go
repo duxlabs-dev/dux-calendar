@@ -326,9 +326,7 @@ func deleteEventSeries(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	w.Respond(req.ID, map[string]any{"deleted": true})
 }
 
-// deleteEventException removes one overridden occurrence from its series. The
-// override is dropped and an EXDATE is added to the master so the occurrence is
-// not regenerated; only the exception row is removed locally.
+// deleteEventException drops one override, adds its EXDATE to the master, and deletes only that row.
 func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps Deps, entEv *ent.Event, calendarID string) {
 	master, err := deps.Repo.FindEventByUID(ctx, calendarID, entEv.RecurringID)
 	if err != nil {
@@ -377,9 +375,7 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 	w.Respond(req.ID, map[string]any{"deleted": true})
 }
 
-// removeExceptionInstance drops the remote form of one exception. A provider
-// with OccurrenceRemover drops the override component; the rest delete the
-// single instance.
+// removeExceptionInstance drops the remote copy of one exception.
 func removeExceptionInstance(ctx context.Context, provider calendar.Provider, domCal calendar.Calendar, entEv *ent.Event) error {
 	if remover, ok := provider.(calendar.OccurrenceRemover); ok {
 		if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
@@ -393,8 +389,7 @@ func removeExceptionInstance(ctx context.Context, provider calendar.Provider, do
 	return nil
 }
 
-// deleteEventOccurrence removes one instance of a recurring series by adding
-// an EXDATE to the master and updating it in place.
+// deleteEventOccurrence adds an EXDATE to the master for one occurrence and updates it.
 func deleteEventOccurrence(ctx context.Context, w *ConnWriter, req Request, deps Deps, entEv *ent.Event, calendarID string, occStart time.Time) {
 	ev := eventconv.FromEnt(entEv)
 	if ev.Recurrence == nil || len(ev.Recurrence.RRule)+len(ev.Recurrence.RDate) == 0 {

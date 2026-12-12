@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-// Run the real QML JavaScript helper without a desktop session. The pragma line
-// is QML-only and not valid JavaScript, so drop it before evaluating.
+// Run the real QML helper without a desktop session. Drop the QML-only pragma first.
 const source = readFileSync(new URL('../quickshell/Common/EventUtils.js', import.meta.url), 'utf8')
     .replace(/^\.pragma library\s*$/m, '');
 const context = {};
