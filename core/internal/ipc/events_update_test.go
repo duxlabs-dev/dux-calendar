@@ -256,3 +256,110 @@ func TestEventUpdateSeriesFromExceptionCollapsesOverride(t *testing.T) {
 	}
 	assert.Equal(t, []int{12, 12, 14, 12}, hours)
 }
+
+func TestEventMoveKeepsDeletedOccurrenceGone(t *testing.T) {
+	f := newIcsFixture(t, account.KindLocal, false)
+	ctx := context.Background()
+
+	masterStart := time.Date(2026, 6, 1, 9, 0, 0, 0, time.UTC)
+	master, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+		CalendarID: "cal",
+		UID:        "weekly",
+		Summary:    "Weekly",
+		Start:      masterStart,
+		End:        masterStart.Add(time.Hour),
+		Recurrence: map[string]any{"rrule": []string{"FREQ=WEEKLY"}},
+	})
+	require.NoError(t, err)
+
+	provider := mocks.NewMockProvider(t)
+	provider.EXPECT().Close().Return(nil).Twice()
+	provider.EXPECT().UpdateEvent(mock.Anything, mock.Anything, mock.Anything).
+		RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
+			return ev, nil
+		}).Twice()
+	f.register(t, calendar.AccountLocal, provider)
+
+	deleted := masterStart.AddDate(0, 0, 7)
+	resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+		"id":              master.ID,
+		"occurrenceStart": deleted.Format(time.RFC3339),
+	}}, f.deps))
+
+	resultOf(t, routeAndRead(t, Request{ID: 2, Method: "events.update", Params: map[string]any{
+		"id":      master.ID,
+		"scope":   "series",
+		"summary": "Weekly",
+		"start":   masterStart.Add(time.Hour).Format(time.RFC3339),
+		"end":     masterStart.Add(2 * time.Hour).Format(time.RFC3339),
+		"allDay":  false,
+	}}, f.deps))
+
+	from := masterStart.Add(-time.Hour)
+	to := masterStart.AddDate(0, 0, 15)
+	events, _, err := f.repo.ListEvents(ctx, repo.ListEventsParams{
+		Filter: repo.EventFilter{From: &from, To: &to, IncludeRecurring: true},
+	})
+	require.NoError(t, err)
+	require.Len(t, events, 2, "June 1 and June 15 remain, June 8 stays deleted")
+	for _, ev := range events {
+		assert.False(t, ev.Start.Equal(deleted), "the deleted occurrence must stay gone")
+		assert.False(t, ev.Start.Equal(deleted.Add(time.Hour)), "the deleted occurrence must not come back at the moved time")
+		assert.Equal(t, 10, ev.Start.Hour())
+	}
+}
+
+func TestEventMoveKeepsBoundedSeriesLength(t *testing.T) {
+	f := newIcsFixture(t, account.KindLocal, false)
+	ctx := context.Background()
+
+	masterStart := time.Date(2026, 6, 1, 9, 0, 0, 0, time.UTC)
+	master, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+		CalendarID: "cal",
+		UID:        "weekly",
+		Summary:    "Weekly",
+		Start:      masterStart,
+		End:        masterStart.Add(time.Hour),
+		Recurrence: map[string]any{"rrule": []string{"FREQ=WEEKLY;UNTIL=20260615T090000Z"}},
+	})
+	require.NoError(t, err)
+
+	provider := mocks.NewMockProvider(t)
+	provider.EXPECT().Close().Return(nil).Twice()
+	provider.EXPECT().UpdateEvent(mock.Anything, mock.Anything, mock.Anything).
+		RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
+			return ev, nil
+		}).Twice()
+	f.register(t, calendar.AccountLocal, provider)
+
+	deleted := masterStart.AddDate(0, 0, 7)
+	resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+		"id":              master.ID,
+		"occurrenceStart": deleted.Format(time.RFC3339),
+	}}, f.deps))
+
+	resultOf(t, routeAndRead(t, Request{ID: 2, Method: "events.update", Params: map[string]any{
+		"id":      master.ID,
+		"scope":   "series",
+		"summary": "Weekly",
+		"start":   masterStart.Add(time.Hour).Format(time.RFC3339),
+		"end":     masterStart.Add(2 * time.Hour).Format(time.RFC3339),
+		"allDay":  false,
+	}}, f.deps))
+
+	stored, err := f.repo.GetEventByUID(ctx, "weekly", "cal")
+	require.NoError(t, err)
+	rule := calendar.RecurrenceFromMap(stored.Recurrence)
+	require.NotNil(t, rule)
+	require.Len(t, rule.RRule, 1)
+	assert.Equal(t, "FREQ=WEEKLY;UNTIL=20260615T100000Z", rule.RRule[0])
+	assert.Equal(t, []string{"20260608T100000Z"}, rule.ExDate)
+
+	from := masterStart.Add(-time.Hour)
+	to := masterStart.AddDate(0, 0, 15)
+	events, _, err := f.repo.ListEvents(ctx, repo.ListEventsParams{
+		Filter: repo.EventFilter{From: &from, To: &to, IncludeRecurring: true},
+	})
+	require.NoError(t, err)
+	require.Len(t, events, 2, "a bounded series keeps its occurrence count after the move")
+}
