@@ -420,3 +420,39 @@ func TestDirCalendarRemovesOccurrenceOverride(t *testing.T) {
 	require.Equal(t, "weekly@dankcal", events[0].UID)
 	require.NotNil(t, events[0].Recurrence)
 }
+
+func TestFileCalendarSeriesDeleteRemovesOverrides(t *testing.T) {
+	root := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(root, "personal.ics"), []byte(sampleICS), 0o600))
+
+	provider, err := local.New(calendar.Account{ID: "t"}, root)
+	require.NoError(t, err)
+
+	ctx := context.Background()
+	cal := calendar.Calendar{ID: "cal-1", RemoteID: "file:personal.ics"}
+
+	master := newTestEvent("Weekly")
+	master.UID = "weekly@dankcal"
+	master.Recurrence = &calendar.Recurrence{RRule: []string{"FREQ=WEEKLY"}}
+	_, err = provider.CreateEvent(ctx, cal, master)
+	require.NoError(t, err)
+
+	occurrence := master.Start.AddDate(0, 0, 7)
+	override := newTestEvent("Weekly (moved)")
+	override.UID = "weekly@dankcal/20260608T090000Z"
+	override.RecurringID = "weekly@dankcal"
+	override.OriginalStart = occurrence
+	override.Start = occurrence.Add(time.Hour)
+	override.End = occurrence.Add(2 * time.Hour)
+	_, err = provider.UpdateEvent(ctx, cal, override)
+	require.NoError(t, err)
+
+	require.NoError(t, provider.DeleteEvent(ctx, cal, *master))
+
+	events, err := provider.ListEvents(ctx, cal, calendar.ListEventsOptions{})
+	require.NoError(t, err)
+	for _, ev := range events {
+		require.NotEqual(t, "weekly@dankcal", ev.UID, "the master component must be gone")
+		require.NotEqual(t, "weekly@dankcal", ev.RecurringID, "its override component must be gone too")
+	}
+}

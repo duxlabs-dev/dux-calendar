@@ -177,13 +177,9 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 
 	writesOverride := scope == editScopeOccurrence ||
 		(scope == editScopeSeries && isSeries && entEv.RecurringID != "")
-	if writesOverride {
-		switch provider.Kind() {
-		case calendar.AccountLocal, calendar.AccountCalDAV:
-		default:
-			w.RespondError(req.ID, "editing a single occurrence is not supported for this calendar")
-			return
-		}
+	if writesOverride && !supportsOverrides(provider) {
+		w.RespondError(req.ID, "editing a single occurrence is not supported for this calendar")
+		return
 	}
 
 	updated, err := provider.UpdateEvent(ctx, domCal, &ev)
@@ -319,7 +315,9 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	deleteEventSeries(ctx, w, req, deps, entEv, calendarID)
 }
 
-// deleteEventSeries removes a master event and every stored exception.
+// deleteEventSeries drops a master event and its series rows. Customised
+// occurrences are written again as standalone events first, so deleting the
+// series does not destroy them.
 func deleteEventSeries(ctx context.Context, w *ConnWriter, req Request, deps Deps, entEv *ent.Event, calendarID string) {
 	provider, domCal, err := providerForCalendar(ctx, deps, calendarID)
 	if err != nil {
@@ -327,6 +325,13 @@ func deleteEventSeries(ctx context.Context, w *ConnWriter, req Request, deps Dep
 		return
 	}
 	defer provider.Close()
+
+	if supportsOverrides(provider) {
+		if err := promoteOverrides(ctx, deps, provider, domCal, entEv); err != nil {
+			w.RespondError(req.ID, err.Error())
+			return
+		}
+	}
 
 	if err := provider.DeleteEvent(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
 		w.RespondError(req.ID, fmt.Sprintf("delete event: %v", err))
@@ -339,6 +344,47 @@ func deleteEventSeries(ctx context.Context, w *ConnWriter, req Request, deps Dep
 
 	publishEventsChanged(deps, calendarID)
 	w.Respond(req.ID, map[string]any{"deleted": true})
+}
+
+// promoteOverrides rewrites every customised occurrence of the series as a
+// standalone event. The promoted copies are written before the master is
+// deleted, so a failure leaves the series intact rather than losing entries.
+func promoteOverrides(ctx context.Context, deps Deps, provider calendar.Provider, domCal calendar.Calendar, master *ent.Event) error {
+	overrides, err := deps.Repo.ListEventOverrides(ctx, domCal.ID, master.UID)
+	if err != nil {
+		return err
+	}
+	for _, override := range overrides {
+		ev := eventconv.FromEnt(override)
+		ev.UID = ""
+		ev.RemoteID = ""
+		ev.Etag = ""
+		ev.RecurringID = ""
+		ev.OriginalStart = time.Time{}
+		ev.Recurrence = nil
+		ev.RawICS = ""
+
+		created, err := provider.CreateEvent(ctx, domCal, &ev)
+		if err != nil {
+			return fmt.Errorf("promote occurrence: %w", err)
+		}
+		if _, err := persistEvent(ctx, deps, domCal.ID, created); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// supportsOverrides reports whether the provider stores RECURRENCE-ID
+// components. Occurrence edits and the promotion on series delete are limited
+// to those providers; the rest keep the existing series delete.
+func supportsOverrides(provider calendar.Provider) bool {
+	switch provider.Kind() {
+	case calendar.AccountLocal, calendar.AccountCalDAV:
+		return true
+	default:
+		return false
+	}
 }
 
 // deleteEventException drops one override, adds its EXDATE to the master, and deletes only that row.

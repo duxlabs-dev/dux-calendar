@@ -2,6 +2,7 @@ package ipc
 
 import (
 	"context"
+	"fmt"
 	"testing"
 	"time"
 
@@ -229,13 +230,77 @@ func TestEventDeleteExceptionNonRemoverDeletesInstance(t *testing.T) {
 	}
 }
 
-func TestEventDeleteMasterStillRemovesSeries(t *testing.T) {
+func TestEventDeleteSeriesPromotesOverrides(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		accountKind account.Kind
+		calKind     calendar.AccountKind
+	}{
+		{"local", account.KindLocal, calendar.AccountLocal},
+		{"caldav", account.KindCaldav, calendar.AccountCalDAV},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			f := newIcsFixture(t, tc.accountKind, false)
+			series := seedExceptionSeries(t, f)
+
+			provider := mocks.NewMockProvider(t)
+			provider.EXPECT().Close().Return(nil).Maybe()
+			provider.EXPECT().Kind().Return(tc.calKind)
+
+			promoted := 0
+			provider.EXPECT().CreateEvent(mock.Anything, mock.Anything, mock.Anything).
+				RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
+					promoted++
+					out := *ev
+					out.UID = fmt.Sprintf("promoted-%d", promoted)
+					return &out, nil
+				}).Twice()
+
+			var deleted []calendar.Event
+			provider.EXPECT().DeleteEvent(mock.Anything, mock.Anything, mock.Anything).
+				RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev calendar.Event) error {
+					deleted = append(deleted, ev)
+					return nil
+				}).Once()
+
+			f.register(t, tc.calKind, provider)
+
+			resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+				"id": series.master.ID,
+			}}, f.deps))
+
+			require.Equal(t, 2, promoted, "every customised occurrence becomes a standalone event")
+			require.Len(t, deleted, 1)
+			assert.Equal(t, series.master.UID, deleted[0].UID)
+
+			for _, gone := range []*ent.Event{series.master, series.target, series.other} {
+				_, err := f.repo.GetEvent(ctx, gone.ID)
+				assert.Error(t, err, "the series rows are gone")
+			}
+
+			first, err := f.repo.GetEventByUID(ctx, "promoted-1", "cal")
+			require.NoError(t, err)
+			assert.Empty(t, first.RecurringID)
+			assert.Equal(t, series.target.Summary, first.Summary)
+			assert.True(t, first.Start.Equal(series.target.Start))
+
+			second, err := f.repo.GetEventByUID(ctx, "promoted-2", "cal")
+			require.NoError(t, err)
+			assert.Empty(t, second.RecurringID)
+			assert.True(t, second.Start.Equal(series.other.Start))
+		})
+	}
+}
+
+func TestEventDeleteSeriesDropsOverridesOnOtherProviders(t *testing.T) {
 	ctx := context.Background()
-	f := newIcsFixture(t, account.KindLocal, false)
+	f := newIcsFixture(t, account.KindGoogle, false)
 	series := seedExceptionSeries(t, f)
 
 	provider := mocks.NewMockProvider(t)
 	provider.EXPECT().Close().Return(nil).Maybe()
+	provider.EXPECT().Kind().Return(calendar.AccountGoogle)
 
 	var deleted []calendar.Event
 	provider.EXPECT().DeleteEvent(mock.Anything, mock.Anything, mock.Anything).
@@ -243,7 +308,7 @@ func TestEventDeleteMasterStillRemovesSeries(t *testing.T) {
 			deleted = append(deleted, ev)
 			return nil
 		}).Once()
-	f.register(t, calendar.AccountLocal, provider)
+	f.register(t, calendar.AccountGoogle, provider)
 
 	resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
 		"id": series.master.ID,
@@ -251,9 +316,9 @@ func TestEventDeleteMasterStillRemovesSeries(t *testing.T) {
 
 	require.Len(t, deleted, 1)
 	assert.Equal(t, series.master.UID, deleted[0].UID)
-	for _, e := range []*ent.Event{series.master, series.target, series.other} {
-		_, err := f.repo.GetEvent(ctx, e.ID)
-		assert.Error(t, err, "master delete must remove the whole series")
+	for _, gone := range []*ent.Event{series.master, series.target, series.other} {
+		_, err := f.repo.GetEvent(ctx, gone.ID)
+		assert.Error(t, err, "other providers keep the old series delete")
 	}
 }
 

@@ -217,7 +217,7 @@ func deleteInDirectory(dir, uid string) error {
 		return err
 	}
 
-	removeComponent(doc, ical.CompEvent, uid)
+	removeComponents(doc, ical.CompEvent, uid)
 	if len(doc.Children) == 0 {
 		return os.Remove(path)
 	}
@@ -229,7 +229,7 @@ func deleteInFile(path, uid string) error {
 	if err != nil {
 		return err
 	}
-	if !removeComponent(doc, ical.CompEvent, uid) {
+	if !removeComponents(doc, ical.CompEvent, uid) {
 		return fmt.Errorf("event not found")
 	}
 	return writeAtomic(path, doc)
@@ -295,15 +295,18 @@ func replaceComponent(doc *ical.Calendar, name, uid string, newChild *ical.Compo
 	return false
 }
 
-func removeComponent(doc *ical.Calendar, name, uid string) bool {
-	for i, child := range doc.Children {
-		if child.Name != name || icalconv.ComponentUID(child) != uid {
+func removeComponents(doc *ical.Calendar, name, uid string) bool {
+	removed := false
+	kept := doc.Children[:0]
+	for _, child := range doc.Children {
+		if child.Name == name && icalconv.ComponentUID(child) == uid {
+			removed = true
 			continue
 		}
-		doc.Children = append(doc.Children[:i], doc.Children[i+1:]...)
-		return true
+		kept = append(kept, child)
 	}
-	return false
+	doc.Children = kept
+	return removed
 }
 
 func storedEvent(cal calendar.Calendar, uid string, ev *calendar.Event) *calendar.Event {
