@@ -351,6 +351,9 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 			w.RespondError(req.ID, fmt.Sprintf("remove occurrence override: %v", err))
 			return
 		}
+	} else if err := provider.DeleteEvent(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
+		w.RespondError(req.ID, fmt.Sprintf("delete occurrence: %v", err))
+		return
 	}
 
 	ev := eventconv.FromEnt(master)

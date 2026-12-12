@@ -164,3 +164,96 @@ func TestEventDeleteExceptionIgnoresEditedStart(t *testing.T) {
 	_, err := f.repo.GetEvent(ctx, series.master.ID)
 	require.NoError(t, err)
 }
+
+func TestEventDeleteExceptionNonRemoverDeletesInstance(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		accountKind account.Kind
+		calKind     calendar.AccountKind
+	}{
+		{"google", account.KindGoogle, calendar.AccountGoogle},
+		{"microsoft", account.KindMicrosoft, calendar.AccountMicrosoft},
+		{"evolution", account.KindEvolution, calendar.AccountEvolution},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			f := newIcsFixture(t, tc.accountKind, false)
+			series := seedExceptionSeries(t, f)
+
+			provider := mocks.NewMockProvider(t)
+			provider.EXPECT().Close().Return(nil).Maybe()
+
+			var deleted []calendar.Event
+			provider.EXPECT().DeleteEvent(mock.Anything, mock.Anything, mock.Anything).
+				RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev calendar.Event) error {
+					deleted = append(deleted, ev)
+					return nil
+				}).Once()
+
+			var updated calendar.Event
+			provider.EXPECT().UpdateEvent(mock.Anything, mock.Anything, mock.Anything).
+				RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
+					updated = *ev
+					return ev, nil
+				}).Once()
+
+			f.register(t, tc.calKind, provider)
+
+			resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+				"id": series.target.ID,
+			}}, f.deps))
+
+			require.Len(t, deleted, 1, "the remote instance must be cancelled exactly once")
+			assert.Equal(t, series.target.UID, deleted[0].UID)
+
+			require.NotNil(t, updated.Recurrence)
+			assert.Equal(t, "weekly", updated.UID)
+			assert.Contains(t, updated.Recurrence.ExDate, exDateValue(series.occ, false))
+
+			_, err := f.repo.GetEvent(ctx, series.master.ID)
+			require.NoError(t, err, "the master must remain")
+			_, err = f.repo.GetEvent(ctx, series.other.ID)
+			require.NoError(t, err, "other exceptions must remain")
+			_, err = f.repo.GetEvent(ctx, series.target.ID)
+			assert.Error(t, err, "the deleted exception row must be gone")
+
+			from := series.occ.Add(-time.Hour)
+			to := series.occ.Add(24 * time.Hour)
+			events, _, err := f.repo.ListEvents(ctx, repo.ListEventsParams{
+				Filter: repo.EventFilter{CalendarIDs: []string{"cal"}, From: &from, To: &to, IncludeRecurring: true},
+			})
+			require.NoError(t, err)
+			for _, e := range events {
+				assert.False(t, e.Start.UTC().Equal(series.occ), "deleted occurrence must not be expanded again: %s", e.Summary)
+			}
+		})
+	}
+}
+
+func TestEventDeleteMasterStillRemovesSeries(t *testing.T) {
+	ctx := context.Background()
+	f := newIcsFixture(t, account.KindLocal, false)
+	series := seedExceptionSeries(t, f)
+
+	provider := mocks.NewMockProvider(t)
+	provider.EXPECT().Close().Return(nil).Maybe()
+
+	var deleted []calendar.Event
+	provider.EXPECT().DeleteEvent(mock.Anything, mock.Anything, mock.Anything).
+		RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev calendar.Event) error {
+			deleted = append(deleted, ev)
+			return nil
+		}).Once()
+	f.register(t, calendar.AccountLocal, provider)
+
+	resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+		"id": series.master.ID,
+	}}, f.deps))
+
+	require.Len(t, deleted, 1)
+	assert.Equal(t, series.master.UID, deleted[0].UID)
+	for _, e := range []*ent.Event{series.master, series.target, series.other} {
+		_, err := f.repo.GetEvent(ctx, e.ID)
+		assert.Error(t, err, "master delete must remove the whole series")
+	}
+}
