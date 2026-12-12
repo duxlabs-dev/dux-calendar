@@ -1305,7 +1305,7 @@ FloatingWindow {
                         }
 
                         StyledText {
-                            visible: !eventModal.createMode && recurrencePicker.isRecurring
+                            visible: eventModal.showScopePrompt && recurrencePicker.isRecurring
                             text: I18n.tr("You'll choose which events to update when saving", "event form note when editing a recurring event")
                             font.pixelSize: Theme.fontSizeSmall
                             color: Theme.surfaceVariantText
@@ -1335,6 +1335,7 @@ FloatingWindow {
                         }
 
                         StyledText {
+                            visible: eventModal.showScopePrompt
                             text: I18n.tr("You'll choose which events to update when saving", "event form note when editing a recurring event")
                             font.pixelSize: Theme.fontSizeSmall
                             color: Theme.surfaceVariantText
