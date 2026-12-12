@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Widgets
 import qs.DCommon.Widgets
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: settingsModal
@@ -24,7 +25,7 @@ FloatingWindow {
     onClosed: hide()
 
     title: I18n.tr("Calendar Settings", "settings window title")
-    minimumSize: Qt.size(520, 420)
+    minimumSize: WindowFit.minimumSize(settingsModal, 520, 420)
     implicitWidth: Math.max(minimumSize.width, Theme.modalWidth(parentWindow, screen, 880))
     implicitHeight: Math.max(minimumSize.height, Theme.modalHeight(parentWindow, screen, 720))
     color: Theme.windowSurface

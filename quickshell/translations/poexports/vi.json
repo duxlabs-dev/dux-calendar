@@ -35,6 +35,9 @@
   "%1 theme missing or invalid — using the %2 preset.": {
     "%1 theme missing or invalid — using the %2 preset.": ""
   },
+  "%1 time": {
+    "%1 time": ""
+  },
   "%1 times": {
     "%1 times": "%1 lần"
   },
@@ -560,9 +563,6 @@
   "Decline": {
     "Decline": "Từ chối"
   },
-  "Decrease": {
-    "Decrease": "Giảm"
-  },
   "Default": {
     "Default": ""
   },
@@ -820,9 +820,6 @@
   },
   "Importing...": {
     "Importing...": "Đang nhập..."
-  },
-  "Increase": {
-    "Increase": "Tăng"
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "Lời nhắc mặc định được đặt khi tạo sự kiện mới."

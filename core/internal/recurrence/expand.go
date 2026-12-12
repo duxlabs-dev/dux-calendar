@@ -39,6 +39,7 @@ func Expand(s Series, from, to time.Time) ([]time.Time, error) {
 			continue
 		}
 		opt.Dtstart = dtstart
+		defaultYearlyMonth(opt, dtstart)
 		// rrule-go caps unbounded rules at dtstart + ~292 years (1<<63-1 ns), so
 		// series starting far in the past (Evolution's year-1604 birthday
 		// placeholder) would never reach the window. Bounding at the window end
@@ -111,5 +112,21 @@ func ParseDateTime(raw string, loc *time.Location) (time.Time, error) {
 		return time.ParseInLocation("20060102", raw, loc)
 	default:
 		return time.ParseInLocation("20060102T150405", raw, loc)
+	}
+}
+
+// defaultYearlyMonth fills in BYMONTH from dtstart when FREQ=YEARLY specifies
+// BYMONTHDAY without BYMONTH (or other year/week/weekday filters). rrule-go
+// only defaults BYMONTH when BYMONTHDAY is empty, which would otherwise expand
+// onto every month of the year.
+func defaultYearlyMonth(opt *rrule.ROption, dtstart time.Time) {
+	if opt.Freq == rrule.YEARLY &&
+		len(opt.Bymonth) == 0 &&
+		len(opt.Bymonthday) > 0 &&
+		len(opt.Byweekno) == 0 &&
+		len(opt.Byyearday) == 0 &&
+		len(opt.Byweekday) == 0 &&
+		len(opt.Byeaster) == 0 {
+		opt.Bymonth = []int{int(dtstart.Month())}
 	}
 }

@@ -35,6 +35,9 @@
   "%1 theme missing or invalid — using the %2 preset.": {
     "%1 theme missing or invalid — using the %2 preset.": ""
   },
+  "%1 time": {
+    "%1 time": ""
+  },
   "%1 times": {
     "%1 times": "%1 alkalommal"
   },
@@ -560,9 +563,6 @@
   "Decline": {
     "Decline": "Elutasítás"
   },
-  "Decrease": {
-    "Decrease": "Csökkenés"
-  },
   "Default": {
     "Default": "Alapértelmezett"
   },
@@ -820,9 +820,6 @@
   },
   "Importing...": {
     "Importing...": "Beolvasás…"
-  },
-  "Increase": {
-    "Increase": "Növelés"
   },
   "Initial reminder set on new events.": {
     "Initial reminder set on new events.": "Új eseményeknél beállított kezdeti emlékeztető."

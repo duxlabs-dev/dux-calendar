@@ -196,5 +196,11 @@ func mapEvent(e *ent.Event) map[string]any {
 	if e.OriginalStart != nil {
 		entry["originalStart"] = e.OriginalStart
 	}
+	if e.Transparency != "" {
+		entry["transparency"] = e.Transparency
+	}
+	if len(e.Categories) > 0 {
+		entry["categories"] = e.Categories
+	}
 	return entry
 }

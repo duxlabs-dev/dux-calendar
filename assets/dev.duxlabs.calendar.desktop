@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Dux Calendar
+Name=Calendar
 GenericName=Calendar
-Comment=Local, Google, Microsoft, and CalDAV calendars for the dank desktop
+Comment=Manage Local, Google, Microsoft, CalDAV, and iCloud calendars
 Exec=dcal open %U
 Icon=dev.duxlabs.calendar
 Terminal=false

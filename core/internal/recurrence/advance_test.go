@@ -58,3 +58,13 @@ func TestAdvanceNoRule(t *testing.T) {
 	_, _, ok := Advance(Series{Start: time.Date(2026, 8, 20, 9, 0, 0, 0, time.UTC)})
 	assert.False(t, ok)
 }
+
+func TestAdvanceYearlyByMonthDayDefaultsToStartMonth(t *testing.T) {
+	next, rules, ok := Advance(Series{
+		Start: time.Date(2025, 1, 2, 0, 0, 0, 0, time.UTC),
+		RRule: []string{"FREQ=YEARLY;BYMONTHDAY=2"},
+	})
+	require.True(t, ok)
+	assert.Equal(t, time.Date(2026, 1, 2, 0, 0, 0, 0, time.UTC), next)
+	assert.Equal(t, []string{"FREQ=YEARLY;BYMONTHDAY=2"}, rules)
+}

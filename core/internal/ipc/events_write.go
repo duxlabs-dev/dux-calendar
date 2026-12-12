@@ -140,9 +140,9 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 			return
 		}
 
-		base := domainEventFromEnt(master)
+		base := eventconv.FromEnt(master)
 		if entEv.RecurringID != "" {
-			base = domainEventFromEnt(entEv)
+			base = eventconv.FromEnt(entEv)
 		}
 		ev, err = eventFromParams(base, req.Params)
 		if err != nil {
@@ -155,7 +155,7 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 		ev.OriginalStart = occStart
 		ev.UID = master.UID + "/" + exDateValue(occStart, master.AllDay)
 	} else {
-		ev, err = eventFromParams(domainEventFromEnt(master), req.Params)
+		ev, err = eventFromParams(eventconv.FromEnt(master), req.Params)
 		if err != nil {
 			w.RespondError(req.ID, err.Error())
 			return
@@ -216,7 +216,7 @@ func collapseSeriesOverride(ctx context.Context, deps Deps, provider calendar.Pr
 		return nil
 	}
 	if remover, ok := provider.(calendar.OccurrenceRemover); ok {
-		if err := remover.RemoveEventOccurrence(ctx, domCal, domainEventFromEnt(entEv)); err != nil {
+		if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
 			return fmt.Errorf("remove occurrence override: %w", err)
 		}
 	}
@@ -240,7 +240,7 @@ func rebaseSeriesOverrides(ctx context.Context, deps Deps, provider calendar.Pro
 
 	mapping := map[string]string{}
 	if rebaser, ok := provider.(calendar.OccurrenceRebaser); ok {
-		mapping, err = rebaser.RebaseEventOccurrences(ctx, domCal, domainEventFromEnt(master), delta)
+		mapping, err = rebaser.RebaseEventOccurrences(ctx, domCal, eventconv.FromEnt(master), delta)
 		if err != nil {
 			return fmt.Errorf("rebase occurrences: %w", err)
 		}
@@ -303,7 +303,7 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	}
 	defer provider.Close()
 
-	if err := provider.DeleteEvent(ctx, domCal, domainEventFromEnt(entEv)); err != nil {
+	if err := provider.DeleteEvent(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
 		w.RespondError(req.ID, fmt.Sprintf("delete event: %v", err))
 		return
 	}
@@ -323,7 +323,7 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 // deleteEventOccurrence removes one instance of a recurring series by adding
 // an EXDATE to the master and updating it in place.
 func deleteEventOccurrence(ctx context.Context, w *ConnWriter, req Request, deps Deps, entEv *ent.Event, calendarID string, occStart time.Time) {
-	ev := domainEventFromEnt(entEv)
+	ev := eventconv.FromEnt(entEv)
 	if ev.Recurrence == nil || len(ev.Recurrence.RRule)+len(ev.Recurrence.RDate) == 0 {
 		w.RespondError(req.ID, "event is not recurring")
 		return
@@ -753,33 +753,6 @@ func reminderMinutes(raw any) (int, bool) {
 	default:
 		return 0, false
 	}
-}
-
-func domainEventFromEnt(e *ent.Event) calendar.Event {
-	ev := calendar.Event{
-		ID:            e.ID,
-		UID:           e.UID,
-		RemoteID:      e.RemoteID,
-		Etag:          e.Etag,
-		Summary:       e.Summary,
-		Description:   e.Description,
-		Location:      e.Location,
-		URL:           e.URL,
-		MeetingURL:    e.MeetingURL,
-		Status:        calendar.EventStatus(e.Status),
-		Start:         e.Start,
-		End:           e.End,
-		AllDay:        e.AllDay,
-		StartTimeZone: e.StartTz,
-		EndTimeZone:   e.EndTz,
-		Recurrence:    calendar.RecurrenceFromMap(e.Recurrence),
-		RecurringID:   e.RecurringID,
-		Reminders:     calendar.RemindersFromMaps(e.Reminders),
-	}
-	if e.OriginalStart != nil {
-		ev.OriginalStart = *e.OriginalStart
-	}
-	return ev
 }
 
 func persistEvent(ctx context.Context, deps Deps, calendarID string, ev *calendar.Event) (*ent.Event, error) {

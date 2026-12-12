@@ -703,13 +703,15 @@ Singleton {
 
     // a tiled parent keeps its on-screen size under zoom, so the cap undoes the zoom
     function modalWidth(parentWin, scr, preferred) {
-        const screenCap = scr ? scr.width - 80 : 1200;
+        const fitScreen = parentWin?.screen ?? scr;
+        const screenCap = fitScreen ? fitScreen.width - 80 : 1200;
         const parentCap = parentWin && parentWin.width > 0 ? parentWin.width * 0.8 * SettingsData.effectiveUiScale : screenCap;
         return Math.round(Math.min(preferred, screenCap, parentCap));
     }
 
     function modalHeight(parentWin, scr, natural) {
-        const screenCap = scr ? scr.height - 80 : 900;
+        const fitScreen = parentWin?.screen ?? scr;
+        const screenCap = fitScreen ? fitScreen.height - 80 : 900;
         const parentCap = parentWin && parentWin.height > 0 ? parentWin.height * 0.8 * SettingsData.effectiveUiScale : screenCap;
         return Math.round(Math.min(natural, screenCap, parentCap));
     }
@@ -719,6 +721,7 @@ Singleton {
         path: root.dmsColorsPath
         blockLoading: false
         watchChanges: true
+        printErrors: false
 
         onLoaded: {
             try {
@@ -736,7 +739,7 @@ Singleton {
 
         onLoadFailed: function (error) {
             if (!root.useLegacyDmsCache) {
-                root.useLegacyDmsCache = true;
+                Qt.callLater(() => root.useLegacyDmsCache = true);
                 return;
             }
             root.colorsLoaded = false;

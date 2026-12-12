@@ -115,7 +115,7 @@ func (s *EngineSuite) TestDefaultReminderFiresOnce() {
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
 	s.Equal("Event ev1", captured.Summary)
-	s.Equal("Starts today at 12:10", captured.Body)
+	s.Equal("Starts in 10 min (today at 12:10)", captured.Body)
 
 	// Already recorded as fired: no second notification.
 	s.Require().NoError(s.engine.Tick(s.ctx))
@@ -130,7 +130,7 @@ func (s *EngineSuite) TestHighPriorityTaskDueUsesCriticalAlarm() {
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
 	s.Equal("Task task1", captured.Summary)
-	s.Equal("Due today at 12:00", captured.Body)
+	s.Equal("Due now (today at 12:00)", captured.Body)
 	s.Equal(notify.UrgencyCritical, captured.Urgency)
 	s.Equal(notify.SoundTask, captured.SoundName)
 
@@ -146,13 +146,13 @@ func (s *EngineSuite) TestTaskStartAndDueBothNotifyWithMappedPriority() {
 	})
 	started := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Starts today at 12:00", started.Body)
+	s.Equal("Starts now (today at 12:00)", started.Body)
 	s.Equal(notify.UrgencyLow, started.Urgency)
 
 	s.clock = t0.Add(2 * time.Minute)
 	due := s.expectSend(2)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Due today at 12:02", due.Body)
+	s.Equal("Due now (today at 12:02)", due.Body)
 }
 
 func (s *EngineSuite) TestCompletedTaskDoesNotNotify() {
@@ -228,7 +228,7 @@ func (s *EngineSuite) TestTwelveHourClockInBody() {
 
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Starts today at 12:10 PM", captured.Body)
+	s.Equal("Starts in 10 min (today at 12:10 PM)", captured.Body)
 }
 
 func (s *EngineSuite) TestJustStartedStillFires() {
@@ -236,7 +236,7 @@ func (s *EngineSuite) TestJustStartedStillFires() {
 
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Started today at 11:58", captured.Body)
+	s.Equal("Started 2 min ago (today at 11:58)", captured.Body)
 }
 
 func (s *EngineSuite) TestAllDayGatedBySetting() {
@@ -293,7 +293,7 @@ func (s *EngineSuite) TestSnoozeUntilStartRefiresAtStart() {
 	s.clock = t0.Add(10 * time.Minute)
 	captured := s.expectSend(8)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Starts today at 12:10", captured.Body)
+	s.Equal("Starts now (today at 12:10)", captured.Body)
 
 	// Refire cleared the snooze: no further notifications.
 	s.clock = t0.Add(12 * time.Minute)
@@ -423,7 +423,7 @@ func (s *EngineSuite) TestRecurringOccurrenceFires() {
 
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Starts today at 12:10", captured.Body)
+	s.Equal("Starts in 10 min (today at 12:10)", captured.Body)
 
 	// Same occurrence stays deduped; the next day's occurrence fires fresh.
 	s.Require().NoError(s.engine.Tick(s.ctx))
@@ -471,7 +471,7 @@ func (s *EngineSuite) TestNotificationCarriesSettings() {
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
 	s.False(captured.Resident)
-	s.Equal("Starts today at 12:10\nConference Room", captured.Body)
+	s.Equal("Starts in 10 min (today at 12:10)\nConference Room", captured.Body)
 	s.Require().Len(captured.Actions, 4)
 	s.Equal("Snooze 15 min", captured.Actions[1].Label)
 	s.Equal("snooze_start", captured.Actions[2].Key)
@@ -592,7 +592,7 @@ func (s *EngineSuite) TestTaskAlarmFiresOnlyAtItsAnchor() {
 	s.clock = t0.Add(time.Minute)
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Due today at 12:16", captured.Body)
+	s.Equal("Due in 15 min (today at 12:16)", captured.Body)
 
 	s.clock = t0.Add(16 * time.Minute)
 	s.Require().NoError(s.engine.Tick(s.ctx))
@@ -607,7 +607,7 @@ func (s *EngineSuite) TestTaskStartAlarmSkipsDueDefault() {
 
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Starts today at 12:10", captured.Body)
+	s.Equal("Starts in 10 min (today at 12:10)", captured.Body)
 
 	s.clock = t0.Add(20 * time.Minute)
 	s.Require().NoError(s.engine.Tick(s.ctx))
@@ -621,5 +621,15 @@ func (s *EngineSuite) TestTaskWithOnlyDueOwnsStartRelatedAlarm() {
 
 	captured := s.expectSend(1)
 	s.Require().NoError(s.engine.Tick(s.ctx))
-	s.Equal("Due today at 12:30", captured.Body)
+	s.Equal("Due in 30 min (today at 12:30)", captured.Body)
+}
+
+func TestFormatSpan(t *testing.T) {
+	assert.Equal(t, "", formatSpan(0))
+	assert.Equal(t, "", formatSpan(20*time.Second))
+	assert.Equal(t, "15 min", formatSpan(15*time.Minute))
+	assert.Equal(t, "1 hr", formatSpan(time.Hour))
+	assert.Equal(t, "1 hr 30 min", formatSpan(90*time.Minute))
+	assert.Equal(t, "2 d", formatSpan(48*time.Hour))
+	assert.Equal(t, "2 d 3 hr", formatSpan(51*time.Hour))
 }

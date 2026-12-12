@@ -13,6 +13,7 @@ Item {
     readonly property string githubUrl: "https://github.com/duxlabs-dev/dux-calendar"
     readonly property string docsUrl: "https://duxlabs.dev/docs"
     readonly property string discordUrl: "https://discord.gg/ppWTpKmPgT"
+    readonly property string redditUrl: "https://reddit.com/r/duxlabs"
     readonly property string kofiUrl: "https://ko-fi.com/duxlabs"
     readonly property string licenseUrl: githubUrl + "/blob/master/LICENSE"
     readonly property string version: DankCalService.daemonVersion.match(/^v?(\d+\.\d+)/)?.[1] ?? ""
@@ -80,6 +81,20 @@ Item {
                     width: Theme.iconSize
                     height: Theme.iconSize
                     source: Qt.resolvedUrl("../assets/discord.svg")
+                    sourceSize: Qt.size(Theme.iconSize, Theme.iconSize)
+                    smooth: true
+                    fillMode: Image.PreserveAspectFit
+                }
+            }
+
+            SettingsLinkRow {
+                title: "r/duxlabs"
+                subtitle: root.host(root.redditUrl)
+                url: root.redditUrl
+                leading: Image {
+                    width: Theme.iconSize
+                    height: Theme.iconSize
+                    source: Qt.resolvedUrl("../assets/reddit.svg")
                     sourceSize: Qt.size(Theme.iconSize, Theme.iconSize)
                     smooth: true
                     fillMode: Image.PreserveAspectFit

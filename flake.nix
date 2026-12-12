@@ -1,6 +1,11 @@
 {
   description = "Dux Calendar";
 
+  nixConfig = {
+    extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+    extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+  };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     dank-qml-common = {
@@ -85,7 +90,7 @@
             pname = "dankcalendar";
             src = ./.;
             modRoot = "core";
-            vendorHash = "sha256-0dhVy8BNTRrNo1cFAVlR80yaUMqa2PCNbx4cYl04g9g=";
+            vendorHash = "sha256-mG+ADvlxiFTraNnPJ4zZ0j4cIV4qNlkSHPprL4GI9t0=";
 
             subPackages = [ "cmd/dcal" ];
 

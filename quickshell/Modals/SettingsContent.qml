@@ -313,6 +313,23 @@ Item {
         onDoubleClicked: root.windowDragControls.tryToggleMaximize()
     }
 
+    // The page scrolls away behind its header
+    Loader {
+        x: -SettingsMetrics.focusGutter
+        width: parent.width + SettingsMetrics.focusGutter * 2
+        height: pageHeader.height - SettingsMetrics.focusGutter
+        active: pageLoader.item?.isSettingsPage ?? false
+        sourceComponent: DEdgeFade {
+            target: pageLoader.item
+
+            Binding {
+                target: pageLoader.item
+                property: "fadeEdges"
+                value: false
+            }
+        }
+    }
+
     Item {
         id: pageHeader
         anchors.left: parent.left
@@ -334,6 +351,7 @@ Item {
     }
 
     Loader {
+        id: pageLoader
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: pageHeader.bottom
@@ -1320,9 +1338,10 @@ Item {
                         readonly property bool keyringLocked: modelData.keyringLocked === true
                         readonly property bool healthy: !needsReauth && !keyringLocked && authorized
                         readonly property string noticeText: root.accountNotice(modelData)
+                        readonly property string accountTitle: DankCalService.accountLabel(modelData)
 
-                        title: meta.label
-                        subtitle: DankCalService.accountLabel(modelData)
+                        title: accountTitle || meta.label
+                        subtitle: accountTitle && accountTitle !== meta.label ? meta.label : ""
 
                         leading: Rectangle {
                             width: Theme.iconButtonSize

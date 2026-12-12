@@ -1182,8 +1182,10 @@ Singleton {
             if (names.length > 0)
                 label += " " + I18n.tr("on %1", "recurrence label suffix listing weekdays, %1 like 'Mon, Wed'").arg(names.join(", "));
         }
-        if (count > 0)
-            label += ", " + I18n.tr("%1 times", "recurrence label suffix for a fixed number of occurrences").arg(count);
+        if (count === 1)
+            label += ", " + I18n.tr("%1 time", "recurrence label suffix for a fixed number of occurrences, singular, %1 is 1").arg(count);
+        else if (count > 1)
+            label += ", " + I18n.tr("%1 times", "recurrence label suffix for a fixed number of occurrences, plural, %1 is a number").arg(count);
         else if (until)
             label += ", " + I18n.tr("until %1", "recurrence label suffix with an end date").arg(SettingsData.formatDate(until, "MMM d, yyyy"));
         return label;
@@ -1835,8 +1837,8 @@ Singleton {
         }
     }
 
-    // accountSummary renders a calendar's owning account as "Provider · label"
-    // (e.g. "Google · me@gmail.com"), or just the provider when there's no label.
+    // accountSummary renders a calendar's owning account as "label · Provider"
+    // (e.g. "me@gmail.com · Google"), or just the provider when there's no label.
     function accountSummary(calendarId) {
         const cal = calendarById(calendarId);
         if (!cal)
@@ -1848,6 +1850,6 @@ Singleton {
         const label = accountLabel(acc);
         if (!label || label === provider)
             return provider;
-        return provider + " · " + label;
+        return label + " · " + provider;
     }
 }

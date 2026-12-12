@@ -27,6 +27,7 @@ func Advance(s Series) (next time.Time, rules []string, ok bool) {
 		}
 		stored := *opt
 		opt.Dtstart = dtstart
+		defaultYearlyMonth(opt, dtstart)
 		rule, err := rrule.NewRRule(*opt)
 		if err != nil {
 			continue

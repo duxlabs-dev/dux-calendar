@@ -1,0 +1,1835 @@
+{
+  "%1 AM": {
+    "%1 AM": "%1 AM"
+  },
+  "%1 PM": {
+    "%1 PM": "%1 PM"
+  },
+  "%1 access wasn't granted. Reconnect this account to sync tasks.": {
+    "%1 access wasn't granted. Reconnect this account to sync tasks.": "Níor deonaíodh rochtain ar %1. Athcheangail an cuntas seo chun tascanna a shioncronú."
+  },
+  "%1 appointments fall outside core hours": {
+    "%1 appointments fall outside core hours": "Tá %1 de na coinní lasmuigh de na príomhuaireanta"
+  },
+  "%1 calendars via app-specific password.": {
+    "%1 calendars via app-specific password.": "%1 féilire trí phasfhocal a bhaineann go sonrach leis an aip."
+  },
+  "%1 events selected": {
+    "%1 events selected": "%1 imeacht roghnaithe"
+  },
+  "%1 not detected — using the %2 preset.": {
+    "%1 not detected — using the %2 preset.": "Níor aimsíodh %1 — á úsáid an réamhshocrú %2."
+  },
+  "%1 not detected, using %2.": {
+    "%1 not detected, using %2.": "Níor aimsíodh %1, á úsáid %2."
+  },
+  "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": {
+    "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": "Is minic a thugann %1 %2 ar ais ar feadh na gcéad nóiméad tar éis clárú aipe a chruthú nó a athrú. Fan nóiméad nó dhó agus bain triail as arís."
+  },
+  "%1 overlapping events": {
+    "%1 overlapping events": "%1 imeacht a fhorluíonn"
+  },
+  "%1 selected": {
+    "%1 selected": "%1 roghnaithe"
+  },
+  "%1 theme missing or invalid — using the %2 preset.": {
+    "%1 theme missing or invalid — using the %2 preset.": "Tá an téama %1 ar iarraidh nó neamhbhailí — á úsáid an réamhshocrú %2."
+  },
+  "%1 time": {
+    "%1 time": ""
+  },
+  "%1 times": {
+    "%1 times": "%1 uair"
+  },
+  "%1 will close and reopen with the new zoom.": {
+    "%1 will close and reopen with the new zoom.": "Dúnfar %1 agus osclófar arís é leis an súmáil nua."
+  },
+  "%1 · All day": {
+    "%1 · All day": "%1 · An lá ar fad"
+  },
+  "%1, %2 and %3 calendars.": {
+    "%1, %2 and %3 calendars.": "Féilirí %1, %2 agus %3."
+  },
+  "%1d before": {
+    "%1d before": "%1 lá roimhe"
+  },
+  "%1h": {
+    "%1h": "%1 uair"
+  },
+  "%1h before": {
+    "%1h before": "%1 uair roimhe"
+  },
+  "%1h%2m": {
+    "%1h%2m": "%1u%2n"
+  },
+  "%1m": {
+    "%1m": "%1n"
+  },
+  "%1m before": {
+    "%1m before": "%1n roimhe"
+  },
+  "%1w before": {
+    "%1w before": "%1s roimhe"
+  },
+  "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": {
+    "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": "Is féilire é %2 don deasc nua-aimseartha Linux, le dearadh atá <a href=\"%3\" style=\"text-decoration:none; color:%1;\">spreagtha ag Material 3</a>, chomh maith le comhéadan líne orduithe in-athraithe agus API soicéid le haghaidh comhtháthaithe.<br /><br/>Tá sé tógtha le %4 — creat oibre QT6 chun sliogáin deisce a chruthú — agus %5, teanga ríomhchlárúcháin thiomsaithe a bhfuil cló statach aici."
+  },
+  "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": {
+    "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": "Níl %3 ar fáil. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Cumasaigh a API</a> nó athcheangail an cuntas seo, agus ansin déan athnuachan, chun tascanna a shioncronú."
+  },
+  "(untitled)": {
+    "(untitled)": "(gan teideal)"
+  },
+  "+%1 more": {
+    "+%1 more": "+%1 eile"
+  },
+  "+1 day": {
+    "+1 day": "+1 lá"
+  },
+  "+1 week": {
+    "+1 week": "+1 seachtain"
+  },
+  "1 appointment falls outside core hours": {
+    "1 appointment falls outside core hours": "Tá coinne amháin lasmuigh de na príomhuaireanta"
+  },
+  "1 day before": {
+    "1 day before": "1 lá roimhe"
+  },
+  "1 hour": {
+    "1 hour": "1 uair an chloig"
+  },
+  "1 hour before": {
+    "1 hour before": "1 uair an chloig roimhe"
+  },
+  "1 line": {
+    "1 line": "1 líne"
+  },
+  "1 minute": {
+    "1 minute": "1 nóiméad"
+  },
+  "1 overlapping event": {
+    "1 overlapping event": "1 imeacht fhorluiteach"
+  },
+  "1 week before": {
+    "1 week before": "1 seachtain roimhe"
+  },
+  "1.5 hours": {
+    "1.5 hours": "1.5 uair an chloig"
+  },
+  "10 minutes": {
+    "10 minutes": "10 nóiméad"
+  },
+  "10 minutes before": {
+    "10 minutes before": "10 nóiméad roimhe"
+  },
+  "12-hour": {
+    "12-hour": "12 uair an chloig"
+  },
+  "12h": {
+    "12h": "12u"
+  },
+  "15 minutes": {
+    "15 minutes": "15 nóiméad"
+  },
+  "15 minutes before": {
+    "15 minutes before": "15 nóiméad roimhe"
+  },
+  "2 days before": {
+    "2 days before": "2 lá roimhe"
+  },
+  "2 hours": {
+    "2 hours": "2 uair an chloig"
+  },
+  "2 hours before": {
+    "2 hours before": "2 uair an chloig roimhe"
+  },
+  "2 lines": {
+    "2 lines": "2 líne"
+  },
+  "24-hour": {
+    "24-hour": "24 uair an chloig"
+  },
+  "24h": {
+    "24h": "24u"
+  },
+  "3 lines": {
+    "3 lines": "3 líne"
+  },
+  "30 minutes": {
+    "30 minutes": "30 nóiméad"
+  },
+  "30 minutes before": {
+    "30 minutes before": "30 nóiméad roimhe"
+  },
+  "45 minutes": {
+    "45 minutes": "45 nóiméad"
+  },
+  "5 minutes": {
+    "5 minutes": "5 nóiméad"
+  },
+  "5 minutes before": {
+    "5 minutes before": "5 nóiméad roimhe"
+  },
+  "50 uses %1 shapes. Lower values reduce rounding; higher values increase it.": {
+    "50 uses %1 shapes. Lower values reduce rounding; higher values increase it.": "Úsáideann 50 cruthanna %1. Laghdaíonn luachanna níos ísle an slánú; méadaíonn luachanna níos airde é."
+  },
+  "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">MIT License</a>": {
+    "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">MIT License</a>": "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">Ceadúnas MIT</a>"
+  },
+  "A folder of %1 files on this machine.": {
+    "A folder of %1 files on this machine.": "Fillteán ina bhfuil %1 comhad ar an meaisín seo."
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Maidir le"
+  },
+  "Accept": {
+    "Accept": "Glac"
+  },
+  "Account connected": {
+    "Account connected": "Cuntas ceangailte"
+  },
+  "Account options": {
+    "Account options": "Roghanna cuntais"
+  },
+  "Account problem — click for options": {
+    "Account problem — click for options": "Fadhb leis an gcuntas — cliceáil le haghaidh roghanna"
+  },
+  "Accounts": {
+    "Accounts": "Cuntais"
+  },
+  "Actions apply to the whole selection": {
+    "Actions apply to the whole selection": "Baineann gníomhartha leis an roghnúchán iomlán"
+  },
+  "Add": {
+    "Add": "Cuir leis"
+  },
+  "Add a %1, local, %2, or %3 account with a task list to create tasks.": {
+    "Add a %1, local, %2, or %3 account with a task list to create tasks.": "Cuir cuntas %1, cuntas áitiúil, %2, nó %3 le liosta tascanna leis chun tascanna a chruthú."
+  },
+  "Add a calendar": {
+    "Add a calendar": "Cuir féilire leis"
+  },
+  "Add account": {
+    "Add account": "Cuir cuntas leis"
+  },
+  "Add description": {
+    "Add description": "Cuir cur síos leis"
+  },
+  "Add or remove an event from the selection": {
+    "Add or remove an event from the selection": "Cuir imeacht leis an roghnú nó bain imeacht de"
+  },
+  "Add reminder": {
+    "Add reminder": "Cuir meabhrúchán leis"
+  },
+  "Add task": {
+    "Add task": "Cuir tasc leis"
+  },
+  "Add title": {
+    "Add title": "Cuir teideal leis"
+  },
+  "Add to calendar": {
+    "Add to calendar": "Cuir leis an bhféilire"
+  },
+  "Adding…": {
+    "Adding…": "Ag cur leis…"
+  },
+  "Adds a calendar to \"%1\".": {
+    "Adds a calendar to \"%1\".": "Cuireann sé féilire le \"%1\"."
+  },
+  "After": {
+    "After": "Tar éis"
+  },
+  "Agenda": {
+    "Agenda": "Clár oibre"
+  },
+  "Agenda view": {
+    "Agenda view": "Amharc ar an gclár oibre"
+  },
+  "All credentials are stored in your system keyring when available.": {
+    "All credentials are stored in your system keyring when available.": "Stóráiltear gach dintiúr i bhfáinne eochracha do chórais, nuair a bhíonn sé ar fáil."
+  },
+  "All day": {
+    "All day": "An lá ar fad"
+  },
+  "All done": {
+    "All done": "Críochnaithe ar fad"
+  },
+  "All events": {
+    "All events": "Gach imeacht"
+  },
+  "All-day events": {
+    "All-day events": "Imeachtaí a mhaireann an lá ar fad"
+  },
+  "All-day reminder time": {
+    "All-day reminder time": "Am meabhrúcháin don lá ar fad"
+  },
+  "All-day reminder timing": {
+    "All-day reminder timing": "Amú an mheabhrúcháin don lá ar fad"
+  },
+  "Already in %1": {
+    "Already in %1": "Cheana féin i %1"
+  },
+  "Also in these calendars": {
+    "Also in these calendars": "Chomh maith leis sin sna féilirí seo"
+  },
+  "Always use the dark theme.": {
+    "Always use the dark theme.": "Bain úsáid as an téama dorcha i gcónaí."
+  },
+  "Always use the light theme.": {
+    "Always use the light theme.": "Bain úsáid as an téama éadrom i gcónaí."
+  },
+  "App": {
+    "App": "Aip"
+  },
+  "App-specific password": {
+    "App-specific password": "Pasfhocal a bhaineann le haip"
+  },
+  "Appearance": {
+    "Appearance": "Cuma"
+  },
+  "Apple ID": {
+    "Apple ID": "Aitheantas Apple"
+  },
+  "Apply and restart": {
+    "Apply and restart": "Cuir i bhfeidhm agus atosaigh"
+  },
+  "Approve access in your browser. The window will return here automatically when %1 sends us back the authorization code.": {
+    "Approve access in your browser. The window will return here automatically when %1 sends us back the authorization code.": "Ceadaigh rochtain i do bhrabhsálaí. Fillfidh an fhuinneog anseo go huathoibríoch nuair a sheolfaidh %1 an cód údaraithe ar ais chugainn."
+  },
+  "At start": {
+    "At start": "Ag an tús"
+  },
+  "Attendees": {
+    "Attendees": "Daoine i láthair"
+  },
+  "Authorization failed": {
+    "Authorization failed": "Theip ar an údarú"
+  },
+  "Authorize in your browser": {
+    "Authorize in your browser": "Údarú i do bhrabhsálaí"
+  },
+  "Auto": {
+    "Auto": "Uath"
+  },
+  "Auto follows your locale (%1).": {
+    "Auto follows your locale (%1).": "Leanann sé do shuíomh go huathoibríoch (%1)."
+  },
+  "Back": {
+    "Back": "Ar ais"
+  },
+  "Back to the calendar": {
+    "Back to the calendar": "Ar ais chuig an bhféilire"
+  },
+  "Backend": {
+    "Backend": "Cúlchóras"
+  },
+  "Backend not connected.": {
+    "Backend not connected.": "Níl an cúlchóras ceangailte."
+  },
+  "Background blur": {
+    "Background blur": "Doiléiriú cúlra"
+  },
+  "Balanced": {
+    "Balanced": "Cothrom"
+  },
+  "Blurs what shows through the window. Needs an opacity below 100%.": {
+    "Blurs what shows through the window. Needs an opacity below 100%.": "Déanann sé an rud atá le feiceáil tríd an bhfuinneog a dhoiléiriú. Teastaíonn teimhneacht faoi bhun 100%."
+  },
+  "Busy": {
+    "Busy": "Gnóthach"
+  },
+  "Calendar": {
+    "Calendar": "Féilire"
+  },
+  "Calendar Settings": {
+    "Calendar Settings": "Socruithe Féilire"
+  },
+  "Calendar file": {
+    "Calendar file": "Comhad féilire"
+  },
+  "Calendar name": {
+    "Calendar name": "Ainm an fhéilire"
+  },
+  "Calendar options": {
+    "Calendar options": "Roghanna féilire"
+  },
+  "Calendar preselected when creating events.": {
+    "Calendar preselected when creating events.": "Féilire réamhroghnaithe agus imeachtaí á gcruthú."
+  },
+  "Calendars": {
+    "Calendars": "Féilirí"
+  },
+  "Calendars couldn't be loaded; tasks are still syncing.": {
+    "Calendars couldn't be loaded; tasks are still syncing.": "Níorbh fhéidir féilirí a luchtú; tá tascanna fós á sioncronú."
+  },
+  "Cancel": {
+    "Cancel": "Cealaigh"
+  },
+  "Capabilities": {
+    "Capabilities": "Cumais"
+  },
+  "Changes apply to the whole series": {
+    "Changes apply to the whole series": "Baineann na hathruithe leis an tsraith ar fad"
+  },
+  "Choose a JSON color theme file.": {
+    "Choose a JSON color theme file.": "Roghnaigh comhad téama dathanna JSON."
+  },
+  "Choose a provider": {
+    "Choose a provider": "Roghnaigh soláthraí"
+  },
+  "Choose calendar directory": {
+    "Choose calendar directory": "Roghnaigh eolaire féilire"
+  },
+  "Clear": {
+    "Clear": "Glan"
+  },
+  "Clear event selection": {
+    "Clear event selection": "Glan roghnú imeachtaí"
+  },
+  "Click to zoom · Esc to close": {
+    "Click to zoom · Esc to close": "Cliceáil chun súmáil · Esc chun dúnadh"
+  },
+  "Client ID": {
+    "Client ID": "Aitheantas an Chliaint"
+  },
+  "Client Secret": {
+    "Client Secret": "Rún an Chliaint"
+  },
+  "Close": {
+    "Close": "Dún"
+  },
+  "Close behavior": {
+    "Close behavior": "Iompar dlúth"
+  },
+  "Closing hides the window; reopen it from your app launcher.": {
+    "Closing hides the window; reopen it from your app launcher.": "Má dhúnann tú é, folófar an fhuinneog; is féidir leat í a oscailt arís ón seolaitheoir aipeanna."
+  },
+  "Collapse or expand a section": {
+    "Collapse or expand a section": "Dún nó leathnaigh rannán"
+  },
+  "Color": {
+    "Color": "Dath"
+  },
+  "Color source": {
+    "Color source": "Foinse datha"
+  },
+  "Coming soon": {
+    "Coming soon": "Ag teacht go luath"
+  },
+  "Community": {
+    "Community": "Pobal"
+  },
+  "Completed": {
+    "Completed": "Críochnaithe"
+  },
+  "Confirm": {
+    "Confirm": "Deimhnigh"
+  },
+  "Confirm delete": {
+    "Confirm delete": "Deimhnigh an scriosadh"
+  },
+  "Conflicts use events currently synced to %1. You can still import an overlapping event.": {
+    "Conflicts use events currently synced to %1. You can still import an overlapping event.": "Tá coinbhleachtaí ann a bhaineann le himeachtaí atá sioncronaithe faoi láthair le %1. Is féidir leat imeacht a fhorluíonn leo a allmhairiú fós."
+  },
+  "Connect": {
+    "Connect": "Ceangail"
+  },
+  "Connect %1": {
+    "Connect %1": "Ceangail %1"
+  },
+  "Connect %1 Account": {
+    "Connect %1 Account": "Ceangail Cuntas %1"
+  },
+  "Connect any %1-compatible server.": {
+    "Connect any %1-compatible server.": "Ceangail aon fhreastalaí atá comhoiriúnach le %1."
+  },
+  "Connected": {
+    "Connected": "Ceangailte"
+  },
+  "Connected calendar providers.": {
+    "Connected calendar providers.": "Soláthraithe féilire ceangailte."
+  },
+  "Connected providers": {
+    "Connected providers": "Soláthraithe nasctha"
+  },
+  "Connecting…": {
+    "Connecting…": "Ag nascadh…"
+  },
+  "Continue": {
+    "Continue": "Lean ar aghaidh"
+  },
+  "Copied %1 events": {
+    "Copied %1 events": "Cóipeáladh %1 imeacht"
+  },
+  "Copied 1 event": {
+    "Copied 1 event": "Cóipeáladh 1 imeacht"
+  },
+  "Copied to clipboard": {
+    "Copied to clipboard": "Cóipeáilte chuig an ngearrthaisce"
+  },
+  "Copy": {
+    "Copy": "Cóipeáil"
+  },
+  "Copy %1 events": {
+    "Copy %1 events": "Cóipeáil imeachtaí %1"
+  },
+  "Copy event": {
+    "Copy event": "Cóipeáil imeacht"
+  },
+  "Copy link": {
+    "Copy link": "Cóipeáil an nasc"
+  },
+  "Copy selected events": {
+    "Copy selected events": "Cóipeáil imeachtaí roghnaithe"
+  },
+  "Core hours": {
+    "Core hours": "Príomhuaireanta"
+  },
+  "Could not read that file — expected a JSON color theme.": {
+    "Could not read that file — expected a JSON color theme.": "Níorbh fhéidir an comhad sin a léamh — bhí téama dathanna JSON ag teastáil."
+  },
+  "Could not read that file.": {
+    "Could not read that file.": "Níorbh fhéidir an comhad sin a léamh."
+  },
+  "Couldn't reconnect. Add the account again to sign in.": {
+    "Couldn't reconnect. Add the account again to sign in.": "Níorbh fhéidir athcheangal. Cuir an cuntas leis arís chun logáil isteach."
+  },
+  "Couldn't update task": {
+    "Couldn't update task": "Níorbh fhéidir an tasc a nuashonrú"
+  },
+  "Create": {
+    "Create": "Cruthaigh"
+  },
+  "Create event": {
+    "Create event": "Cruthaigh imeacht"
+  },
+  "Created %1 events": {
+    "Created %1 events": "Cruthaíodh %1 imeacht"
+  },
+  "Created %1 of %2 events": {
+    "Created %1 of %2 events": "Cruthaíodh %1 as %2 imeacht"
+  },
+  "Created 1 event": {
+    "Created 1 event": "Cruthaíodh 1 imeacht"
+  },
+  "Credentials stay on this machine": {
+    "Credentials stay on this machine": "Fanann dintiúirí ar an meaisín seo"
+  },
+  "Custom": {
+    "Custom": "Saincheaptha"
+  },
+  "Cut": {
+    "Cut": "Gearr"
+  },
+  "Cut %1 events": {
+    "Cut %1 events": "Gearr imeachtaí %1"
+  },
+  "Cut 1 event": {
+    "Cut 1 event": "Gearr imeacht amháin"
+  },
+  "Cut event": {
+    "Cut event": "Imeacht gearrtha"
+  },
+  "Cut selected events": {
+    "Cut selected events": "Gearr imeachtaí roghnaithe"
+  },
+  "Daemon offline": {
+    "Daemon offline": "Deamhan as líne"
+  },
+  "Daily": {
+    "Daily": "Go laethúil"
+  },
+  "Dark": {
+    "Dark": "Dorcha"
+  },
+  "Date": {
+    "Date": "Dáta"
+  },
+  "Date and time locale": {
+    "Date and time locale": "Suíomh dáta agus ama"
+  },
+  "Day": {
+    "Day": "Lá"
+  },
+  "Day actions": {
+    "Day actions": "Gníomhartha lae"
+  },
+  "Day view": {
+    "Day view": "Amharc lae"
+  },
+  "Decline": {
+    "Decline": "Diúltaigh"
+  },
+  "Default": {
+    "Default": "Réamhshocrú"
+  },
+  "Default calendar": {
+    "Default calendar": "Féilire réamhshocraithe"
+  },
+  "Default event duration": {
+    "Default event duration": "Fad réamhshocraithe imeachta"
+  },
+  "Default reminder": {
+    "Default reminder": "Meabhrúchán réamhshocraithe"
+  },
+  "Defaults follow your locale unless overridden.": {
+    "Defaults follow your locale unless overridden.": "Leanann na réamhshocruithe do shuíomh réigiúnach, mura gcuirtear sárú orthu."
+  },
+  "Delete": {
+    "Delete": "Scrios"
+  },
+  "Delete \"%1\"?": {
+    "Delete \"%1\"?": "Scrios \"%1\"?"
+  },
+  "Delete %1 events": {
+    "Delete %1 events": "Scrios %1 imeacht"
+  },
+  "Delete %1 events?": {
+    "Delete %1 events?": "Scrios imeachtaí %1?"
+  },
+  "Delete %1 events…": {
+    "Delete %1 events…": "Scrios imeachtaí %1…"
+  },
+  "Delete event": {
+    "Delete event": "Scrios imeacht"
+  },
+  "Delete event?": {
+    "Delete event?": "Scrios an ócáid?"
+  },
+  "Delete event…": {
+    "Delete event…": "Scrios imeacht…"
+  },
+  "Delete occurrence": {
+    "Delete occurrence": "Scrios an teagmhas"
+  },
+  "Delete selected events": {
+    "Delete selected events": "Scrios imeachtaí roghnaithe"
+  },
+  "Delete series": {
+    "Delete series": "Scrios sraith"
+  },
+  "Deleted %1 events": {
+    "Deleted %1 events": "Scriosadh %1 imeacht"
+  },
+  "Deleted %1 of %2 events": {
+    "Deleted %1 of %2 events": "Scriosadh %1 as %2 imeacht"
+  },
+  "Deleted 1 event": {
+    "Deleted 1 event": "Scriosadh 1 imeacht"
+  },
+  "Delete…": {
+    "Delete…": "Scrios…"
+  },
+  "Description": {
+    "Description": "Cur síos"
+  },
+  "Desktop notifications for upcoming events.": {
+    "Desktop notifications for upcoming events.": "Fógraí deisce le haghaidh imeachtaí atá le teacht."
+  },
+  "Diagnostics": {
+    "Diagnostics": "Diagnóisic"
+  },
+  "Directory": {
+    "Directory": "Eolaire"
+  },
+  "Disable core hours": {
+    "Disable core hours": "Díchumasaigh príomhuaireanta"
+  },
+  "Disable sync": {
+    "Disable sync": "Díchumasaigh an sioncronú"
+  },
+  "Dismiss": {
+    "Dismiss": "Diúltaigh"
+  },
+  "Display ISO week numbers in month view.": {
+    "Display ISO week numbers in month view.": "Taispeáin uimhreacha seachtaine ISO sa radharc míosúil."
+  },
+  "Display family": {
+    "Display family": "Teaghlach cló"
+  },
+  "Display name (optional)": {
+    "Display name (optional)": "Ainm taispeána (roghnach)"
+  },
+  "Docs": {
+    "Docs": "Doiciméid"
+  },
+  "Does not repeat": {
+    "Does not repeat": "Ní dhéanann sé athrá"
+  },
+  "Done": {
+    "Done": "Déanta"
+  },
+  "Drag to pan · click to fit": {
+    "Drag to pan · click to fit": "Tarraing chun bogadh · cliceáil chun a fheistiú"
+  },
+  "Due date": {
+    "Due date": "Dáta dlite"
+  },
+  "Duplicate": {
+    "Duplicate": "Dúblaigh"
+  },
+  "Duplicate %1 events": {
+    "Duplicate %1 events": "Dúblaigh %1 imeacht"
+  },
+  "Duplicate selected events": {
+    "Duplicate selected events": "Dúblaigh na himeachtaí roghnaithe"
+  },
+  "Duplicate selected events to the next day": {
+    "Duplicate selected events to the next day": "Dúblaigh na himeachtaí roghnaithe go dtí an lá dár gcionn"
+  },
+  "Duration": {
+    "Duration": "Fad"
+  },
+  "Edit": {
+    "Edit": "Cuir in eagar"
+  },
+  "Edit event": {
+    "Edit event": "Cuir imeacht in eagar"
+  },
+  "Edit task": {
+    "Edit task": "Cuir tasc in eagar"
+  },
+  "Enable core hours": {
+    "Enable core hours": "Cumasaigh príomhuaireanta"
+  },
+  "Enable reminders": {
+    "Enable reminders": "Cumasaigh meabhrúcháin"
+  },
+  "Enable sync": {
+    "Enable sync": "Cumasaigh sioncronú"
+  },
+  "End": {
+    "End": "Deireadh"
+  },
+  "Ends": {
+    "Ends": "Críochnaíonn"
+  },
+  "Enlarge": {
+    "Enlarge": "Méadaigh"
+  },
+  "Enter a name for the calendar.": {
+    "Enter a name for the calendar.": "Cuir ainm isteach don fhéilire."
+  },
+  "Enter client ID": {
+    "Enter client ID": "Cuir isteach aitheantas an chliaint"
+  },
+  "Enter your %1 server details. The connection is verified before the account is saved.": {
+    "Enter your %1 server details. The connection is verified before the account is saved.": "Cuir isteach sonraí do fhreastalaí %1. Déantar an nasc a fhíorú sula sábhailtear an cuntas."
+  },
+  "Enter your client ID": {
+    "Enter your client ID": "Cuir isteach d’aitheantas cliant"
+  },
+  "Event": {
+    "Event": "Imeacht"
+  },
+  "Event actions": {
+    "Event actions": "Gníomhartha imeachta"
+  },
+  "Event details": {
+    "Event details": "Sonraí an imeachta"
+  },
+  "Every": {
+    "Every": "Gach"
+  },
+  "Everything in this file is already on your calendar.": {
+    "Everything in this file is already on your calendar.": "Tá gach rud sa chomhad seo ar do fhéilire cheana féin."
+  },
+  "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": {
+    "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": "Leathnaigh cealla lae le bheith oiriúnach do gach imeacht in ionad na míreanna breise a laghdú isteach i \"+N níos mó\"."
+  },
+  "Family": {
+    "Family": "Teaghlach"
+  },
+  "Feed URL": {
+    "Feed URL": "URL an fhotha"
+  },
+  "First calendar": {
+    "First calendar": "An chéad fhéilire"
+  },
+  "First day shown in week and month views.": {
+    "First day shown in week and month views.": "An chéad lá a thaispeántar i radhairc na seachtaine agus na míosa."
+  },
+  "Focus or leave the sidebar": {
+    "Focus or leave the sidebar": "Dírigh ar an mbarra taoibh nó fág é"
+  },
+  "Focus ring": {
+    "Focus ring": "Fáinne fócasaithe"
+  },
+  "Follow %1 colors, falling back to a preset.": {
+    "Follow %1 colors, falling back to a preset.": "Lean dathanna %1, ag filleadh ar shocrú réamhshainithe."
+  },
+  "Follow colors generated by %1.": {
+    "Follow colors generated by %1.": "Lean dathanna a ghineann %1."
+  },
+  "Follow language": {
+    "Follow language": "Lean an teanga"
+  },
+  "Following the system color scheme (currently %1).": {
+    "Following the system color scheme (currently %1).": "Ag leanúint scéim dathanna an chórais (faoi láthair %1)."
+  },
+  "Font source": {
+    "Font source": "Foinse cló"
+  },
+  "Foreground layers": {
+    "Foreground layers": "Sraitheanna tosaigh"
+  },
+  "General": {
+    "General": "Ginearálta"
+  },
+  "Generate app-specific password": {
+    "Generate app-specific password": "Gin pasfhocal a bhaineann go sonrach leis an aip"
+  },
+  "Go to date": {
+    "Go to date": "Téigh go dtí dáta"
+  },
+  "Go to today": {
+    "Go to today": "Téigh go dtí an lá inniu"
+  },
+  "Hide": {
+    "Hide": "Folaigh"
+  },
+  "High": {
+    "High": "Ard"
+  },
+  "Hour range shown in day and week views.": {
+    "Hour range shown in day and week views.": "Raon uaireanta ar taispeáint i radhairc an lae agus na seachtaine."
+  },
+  "How long the snooze button postpones a reminder.": {
+    "How long the snooze button postpones a reminder.": "Cé chomh fada a chuireann an cnaipe snooze meabhrúchán ar athló."
+  },
+  "How often accounts are polled for changes.": {
+    "How often accounts are polled for changes.": "Chomh minic is a dhéantar fiosrú ar chuntais féachaint an bhfuil athruithe ann."
+  },
+  "Import": {
+    "Import": "Iompórtáil"
+  },
+  "Import %1": {
+    "Import %1": "Iompórtáil %1"
+  },
+  "Import %1 events": {
+    "Import %1 events": "Iompórtáil imeachtaí %1"
+  },
+  "Import events": {
+    "Import events": "Imeachtaí a iompórtáil"
+  },
+  "Import the %1 you downloaded when creating the client, or paste the Client ID and Secret manually.": {
+    "Import the %1 you downloaded when creating the client, or paste the Client ID and Secret manually.": "Iompórtáil an %1 a d’íoslódáil tú agus an cliant á chruthú agat, nó greamaigh an tAitheantas Cliaint agus an Rún de láimh."
+  },
+  "Importing...": {
+    "Importing...": "Ag iompórtáil..."
+  },
+  "Initial reminder set on new events.": {
+    "Initial reminder set on new events.": "Meabhrúchán tosaigh socraithe ar imeachtaí nua."
+  },
+  "Join video call": {
+    "Join video call": "Glac páirt i nglao físe"
+  },
+  "Keep typing": {
+    "Keep typing": "Lean ort ag clóscríobh"
+  },
+  "Keep until dismissed": {
+    "Keep until dismissed": "Coinnigh go dtí go scaoilfear saor"
+  },
+  "Keeps cards and panes solid when the window is see-through.": {
+    "Keeps cards and panes solid when the window is see-through.": "Coinníonn sé cártaí agus painéil daingean nuair a bhíonn an fhuinneog trédhearcach."
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Aicearraí méarchláir"
+  },
+  "Keyring locked — unlock it to sync": {
+    "Keyring locked — unlock it to sync": "Fáinne eochracha faoi ghlas — díghlasáil é chun sioncronú a dhéanamh"
+  },
+  "Language": {
+    "Language": "Teanga"
+  },
+  "Language and time": {
+    "Language and time": "Teanga agus am"
+  },
+  "Language of the interface.": {
+    "Language of the interface.": "Teanga an chomhéadain."
+  },
+  "Launch %1 in the background when you log in.": {
+    "Launch %1 in the background when you log in.": "Seol %1 sa chúlra nuair a logálann tú isteach."
+  },
+  "Layer opacity": {
+    "Layer opacity": "Layer opacity"
+  },
+  "Length used when creating events.": {
+    "Length used when creating events.": "Fad a úsáidtear agus imeachtaí á gcruthú."
+  },
+  "Lets the desktop show through the window. Text and controls stay solid.": {
+    "Lets the desktop show through the window. Text and controls stay solid.": "Teimhneacht sraithe"
+  },
+  "Library": {
+    "Library": "Leabharlann"
+  },
+  "Light": {
+    "Light": "Solas"
+  },
+  "Limit the day and week views to a set hour range.": {
+    "Limit the day and week views to a set hour range.": "Cuir teorainn le radhairc an lae agus na seachtaine, ionas nach gclúdóidh siad ach réimse sonrach uaireanta."
+  },
+  "List": {
+    "List": "Liosta"
+  },
+  "Load colors from your own theme file.": {
+    "Load colors from your own theme file.": "Luchtaigh dathanna ó do chomhad téama féin."
+  },
+  "Loading setup instructions…": {
+    "Loading setup instructions…": "Treoracha socraithe á luchtú…"
+  },
+  "Local": {
+    "Local": "Áitiúil"
+  },
+  "Local calendar": {
+    "Local calendar": "Féilire áitiúil"
+  },
+  "Local calendars": {
+    "Local calendars": "Féilirí áitiúla"
+  },
+  "Locale used for day and month names, time format and week start.": {
+    "Locale used for day and month names, time format and week start.": "Suíomh réigiúnach a úsáidtear le haghaidh ainmneacha laethanta agus míonna, formáid ama, agus tús na seachtaine."
+  },
+  "Locale, views and defaults": {
+    "Locale, views and defaults": "Suíomh, radhairc agus réamhshocruithe"
+  },
+  "Location": {
+    "Location": "Suíomh"
+  },
+  "Long": {
+    "Long": "Fada"
+  },
+  "Longer": {
+    "Longer": "Níos faide"
+  },
+  "Low": {
+    "Low": "Íseal"
+  },
+  "Marked as not done": {
+    "Marked as not done": "Marcáilte mar rud nár críochnaíodh"
+  },
+  "Maximum title lines per event in month view.": {
+    "Maximum title lines per event in month view.": "Uasmhéid línte teidil in aghaidh na hócáide i radharc na míosa."
+  },
+  "Maximum title lines per event in week view.": {
+    "Maximum title lines per event in week view.": "Uasmhéid línte teidil in aghaidh na himeachta sa radharc seachtainiúil."
+  },
+  "Maybe": {
+    "Maybe": "B'fhéidir"
+  },
+  "Medium": {
+    "Medium": "Meánach"
+  },
+  "Meeting cancellation": {
+    "Meeting cancellation": "Cealú cruinnithe"
+  },
+  "Meeting invitation": {
+    "Meeting invitation": "Cuireadh chuig cruinniú"
+  },
+  "Meeting reply": {
+    "Meeting reply": "Freagra ar chruinniú"
+  },
+  "Menu": {
+    "Menu": "Roghchlár"
+  },
+  "Merge duplicate events": {
+    "Merge duplicate events": "Cumaisc imeachtaí dúblacha"
+  },
+  "Minimize": {
+    "Minimize": "Íoslaghdaigh"
+  },
+  "Monospace family": {
+    "Monospace family": "Teaghlach cló aonleithid"
+  },
+  "Month": {
+    "Month": "Mí"
+  },
+  "Month event title lines": {
+    "Month event title lines": "Línte teidil imeachtaí na míosa"
+  },
+  "Month view": {
+    "Month view": "Amharc míosa"
+  },
+  "Monthly": {
+    "Monthly": "Míosúil"
+  },
+  "Motion": {
+    "Motion": "Gluaisne"
+  },
+  "Move": {
+    "Move": "Bog"
+  },
+  "Move %1 events": {
+    "Move %1 events": "Bog %1 imeacht"
+  },
+  "Move %1 events here": {
+    "Move %1 events here": "Bog %1 imeacht anseo"
+  },
+  "Move 1 event here": {
+    "Move 1 event here": "Bog 1 imeacht anseo"
+  },
+  "Move recurring events?": {
+    "Move recurring events?": "Bog imeachtaí athfhillteacha?"
+  },
+  "Move through sidebar items": {
+    "Move through sidebar items": "Bog trí mhíreanna an bharra taoibh"
+  },
+  "Move to selected day": {
+    "Move to selected day": "Bog go dtí an lá roghnaithe"
+  },
+  "Moved %1 events": {
+    "Moved %1 events": "Bogadh %1 imeacht"
+  },
+  "Moved %1 of %2 events": {
+    "Moved %1 of %2 events": "Bogadh %1 as %2 imeacht"
+  },
+  "Moved 1 event": {
+    "Moved 1 event": "Bogadh 1 imeacht"
+  },
+  "Moving a recurring event moves its entire series.": {
+    "Moving a recurring event moves its entire series.": "Má bhogann tú imeacht athfhillteach, bogtar an tsraith ar fad."
+  },
+  "My calendars": {
+    "My calendars": "Mo chuid féilirí"
+  },
+  "My server": {
+    "My server": "Mo fhreastalaí"
+  },
+  "Names, visibility, removal": {
+    "Names, visibility, removal": "Ainmneacha, infheictheacht, baint"
+  },
+  "Navigation": {
+    "Navigation": "Nascleanúint"
+  },
+  "Never": {
+    "Never": "Choíche"
+  },
+  "New calendar": {
+    "New calendar": "Féilire nua"
+  },
+  "New calendar…": {
+    "New calendar…": "Féilire nua…"
+  },
+  "New event": {
+    "New event": "Imeacht nua"
+  },
+  "New events": {
+    "New events": "Imeachtaí nua"
+  },
+  "New task": {
+    "New task": "Tasc nua"
+  },
+  "Next": {
+    "Next": "Ar aghaidh"
+  },
+  "Next day": {
+    "Next day": "An lá dár gcionn"
+  },
+  "Next day with events": {
+    "Next day with events": "An lá dár gcionn le himeachtaí"
+  },
+  "Next day, week or month": {
+    "Next day, week or month": "An lá, an tseachtain nó an mhí dár gcionn"
+  },
+  "Next event (next week in month view)": {
+    "Next event (next week in month view)": "An chéad imeacht eile (an tseachtain seo chugainn i radharc na míosa)"
+  },
+  "Next month": {
+    "Next month": "An mhí seo chugainn"
+  },
+  "Next year": {
+    "Next year": "An bhliain seo chugainn"
+  },
+  "No OAuth client found in that file — expected the %1 downloaded from %2.": {
+    "No OAuth client found in that file — expected the %1 downloaded from %2.": "Níor aimsíodh aon chliant OAuth sa chomhad sin — bhíothas ag súil leis an %1 a íoslódáladh ó %2."
+  },
+  "No accounts yet. Click \"Add account\" to connect one.": {
+    "No accounts yet. Click \"Add account\" to connect one.": "Níl aon chuntais ann go fóill. Cliceáil \"Cuir cuntas leis\" chun ceann a nascadh."
+  },
+  "No calendars yet": {
+    "No calendars yet": "Gan féilirí go fóill"
+  },
+  "No calendars yet. Add an account first.": {
+    "No calendars yet. Add an account first.": "Níl aon fhéilirí ann go fóill. Cuir cuntas leis ar dtús."
+  },
+  "No calendars yet. Add one to start creating events.": {
+    "No calendars yet. Add one to start creating events.": "Níl aon fhéilirí ann go fóill. Cuir ceann leis chun tús a chur le himeachtaí a chruthú."
+  },
+  "No due date": {
+    "No due date": "Gan dáta dlite"
+  },
+  "No matching events": {
+    "No matching events": "Níl aon imeachtaí comhoiriúnacha ann"
+  },
+  "No overlapping busy events": {
+    "No overlapping busy events": "Gan imeachtaí gnóthacha a bheith forluiteach"
+  },
+  "No task list available": {
+    "No task list available": "Níl aon liosta tascanna ar fáil"
+  },
+  "No tasks yet": {
+    "No tasks yet": "Gan tascanna go fóill"
+  },
+  "No theme file selected": {
+    "No theme file selected": "Níl aon chomhad téama roghnaithe"
+  },
+  "No writable calendar available": {
+    "No writable calendar available": "Níl féilire in-scríofa ar fáil"
+  },
+  "None": {
+    "None": "Dada"
+  },
+  "Not authorized — remove this account and add it again": {
+    "Not authorized — remove this account and add it again": "Gan údarú — bain an cuntas seo agus cuir leis arís é"
+  },
+  "Not signed in — click to reconnect or re-add this account": {
+    "Not signed in — click to reconnect or re-add this account": "Gan síniú isteach — cliceáil chun athcheangal a dhéanamh nó chun an cuntas seo a chur leis arís"
+  },
+  "Notes": {
+    "Notes": "Nótaí"
+  },
+  "Nothing scheduled in the next %1 days": {
+    "Nothing scheduled in the next %1 days": "Níl aon rud sceidealta sna %1 lá amach romhainn"
+  },
+  "Notification sound": {
+    "Notification sound": "Fuaim fógra"
+  },
+  "Notifications": {
+    "Notifications": "Fógraí"
+  },
+  "Notify for all-day events without their own reminders.": {
+    "Notify for all-day events without their own reminders.": "Cuir fógra ar fáil d’imeachtaí a mhaireann an lá ar fad nach bhfuil meabhrúcháin dá gcuid féin acu."
+  },
+  "Off": {
+    "Off": "As"
+  },
+  "Off lets the compositor decorate windows. Open windows update when reopened.": {
+    "Off lets the compositor decorate windows. Open windows update when reopened.": "Ligeann an socrú seo don chomhdhéantóir fuinneoga a mhaisiú. Déantar fuinneoga oscailte a nuashonrú nuair a osclaítear arís iad."
+  },
+  "Offline": {
+    "Offline": "As líne"
+  },
+  "On date": {
+    "On date": "Ar an dáta"
+  },
+  "On the day": {
+    "On the day": "Ar an lá"
+  },
+  "Opacity": {
+    "Opacity": "Teimhneacht"
+  },
+  "Open": {
+    "Open": "Oscail"
+  },
+  "Open Calendar": {
+    "Open Calendar": "Oscail an Féilire"
+  },
+  "Open browser again": {
+    "Open browser again": "Oscail an brabhsálaí arís"
+  },
+  "Open event": {
+    "Open event": "Imeacht oscailte"
+  },
+  "Open event actions": {
+    "Open event actions": "Gníomhartha imeachta oscailte"
+  },
+  "Open or create event": {
+    "Open or create event": "Oscail nó cruthaigh imeacht"
+  },
+  "Open the existing meeting to handle this reply or cancellation.": {
+    "Open the existing meeting to handle this reply or cancellation.": "Oscail an cruinniú atá ann cheana chun an freagra nó an cealú seo a láimhseáil."
+  },
+  "Organized by %1": {
+    "Organized by %1": "Eagraithe ag %1"
+  },
+  "Outline": {
+    "Outline": "Imlíne"
+  },
+  "Outline the control that has keyboard focus.": {
+    "Outline the control that has keyboard focus.": "Sonraigh an rialú a bhfuil fócas an mhéarchláir aige."
+  },
+  "Overdue": {
+    "Overdue": "Imithe thar am"
+  },
+  "Override": {
+    "Override": "Sárú"
+  },
+  "Override the global reminder settings for this calendar. Unchanged options follow the global defaults.": {
+    "Override the global reminder settings for this calendar. Unchanged options follow the global defaults.": "Sáraigh na socruithe meabhrúcháin domhanda don fhéilire seo. Leanann na roghanna nár athraíodh na réamhshocruithe domhanda."
+  },
+  "Palette: %1": {
+    "Palette: %1": "Pailéad: %1"
+  },
+  "Password": {
+    "Password": "Focal faire"
+  },
+  "Password (optional)": {
+    "Password (optional)": "Pasfhocal (roghnach)"
+  },
+  "Paste %1 events": {
+    "Paste %1 events": "Greamaigh imeachtaí %1"
+  },
+  "Paste %1 events here": {
+    "Paste %1 events here": "Greamaigh imeachtaí %1 anseo"
+  },
+  "Paste 1 event": {
+    "Paste 1 event": "Greamaigh 1 imeacht"
+  },
+  "Paste 1 event here": {
+    "Paste 1 event here": "Greamaigh 1 imeacht anseo"
+  },
+  "Paste credentials": {
+    "Paste credentials": "Greamaigh dintiúirí"
+  },
+  "Paste events on the selected day": {
+    "Paste events on the selected day": "Greamaigh imeachtaí ar an lá roghnaithe"
+  },
+  "Paste the Application (client) ID from your app registration's Overview page.": {
+    "Paste the Application (client) ID from your app registration's Overview page.": "Greamaigh an tAitheantas Feidhmchláir (cliant) ó leathanach Forbhreathnaithe chlárú d'fheidhmchláir."
+  },
+  "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": {
+    "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": "Greamaigh URL fotha féilire sheachtraigh chun síntiús a fháil dó. Ní féidir an féilire a chur in eagar, agus déantar é a athnuachan sa chúlra. Glactar le naisc %1."
+  },
+  "Paste your credentials": {
+    "Paste your credentials": "Greamaigh do chuid dintiúirí"
+  },
+  "Pasted %1 events": {
+    "Pasted %1 events": "Greamaíodh %1 imeacht"
+  },
+  "Pasted %1 of %2 events": {
+    "Pasted %1 of %2 events": "Greamaíodh %1 de %2 imeacht"
+  },
+  "Pasted 1 event": {
+    "Pasted 1 event": "Greamaíodh 1 imeacht"
+  },
+  "Pick a color source, palette, or your own theme file.": {
+    "Pick a color source, palette, or your own theme file.": "Roghnaigh foinse datha, pailéad, nó do chomhad téama féin."
+  },
+  "Pick time": {
+    "Pick time": "Roghnaigh am"
+  },
+  "Play a sound when a reminder fires.": {
+    "Play a sound when a reminder fires.": "Seinn fuaim nuair a spreagtar meabhrúchán."
+  },
+  "Playful": {
+    "Playful": "Spraíúil"
+  },
+  "Point at a directory of %1 files. Each subdirectory or %1 file becomes a calendar — compatible with %2 layouts. The directory is created if it doesn't exist.": {
+    "Point at a directory of %1 files. Each subdirectory or %1 file becomes a calendar — compatible with %2 layouts. The directory is created if it doesn't exist.": "Sonraigh eolaire ina bhfuil comhaid %1. Déantar féilire de gach fo-eolaire nó comhad %1 — atá comhoiriúnach le leagan amach %2. ​​Cruthaítear an t-eolaire mura bhfuil sé ann cheana."
+  },
+  "Preset": {
+    "Preset": "Réamhshocrú"
+  },
+  "Previous": {
+    "Previous": "Roimhe seo"
+  },
+  "Previous day": {
+    "Previous day": "An lá roimhe"
+  },
+  "Previous day with events": {
+    "Previous day with events": "An lá roimhe sin ina raibh imeachtaí"
+  },
+  "Previous day, week or month": {
+    "Previous day, week or month": "An lá, an tseachtain nó an mhí roimhe sin"
+  },
+  "Previous event (previous week in month view)": {
+    "Previous event (previous week in month view)": "Imeacht roimhe seo (an tseachtain roimhe sin i radharc na míosa)"
+  },
+  "Previous month": {
+    "Previous month": "An mhí roimhe seo"
+  },
+  "Previous year": {
+    "Previous year": "An bhliain roimhe sin"
+  },
+  "Primary": {
+    "Primary": "Príomhúil"
+  },
+  "Priority": {
+    "Priority": "Tosaíocht"
+  },
+  "Quit": {
+    "Quit": "Scoir"
+  },
+  "Radius strength": {
+    "Radius strength": "Neart an gha"
+  },
+  "Read-only events can't be cut": {
+    "Read-only events can't be cut": "Ní féidir imeachtaí atá inléite amháin a ghearradh"
+  },
+  "Read-only events can't be deleted": {
+    "Read-only events can't be deleted": "Ní féidir imeachtaí atá inléite amháin a scriosadh"
+  },
+  "Read-only events can't be moved": {
+    "Read-only events can't be moved": "Ní féidir imeachtaí atá inléite amháin a bhogadh"
+  },
+  "Reading file...": {
+    "Reading file...": "Ag léamh comhaid..."
+  },
+  "Reconnect": {
+    "Reconnect": "Athcheangail"
+  },
+  "Recurring event · conflicts checked through %1": {
+    "Recurring event · conflicts checked through %1": "Imeacht athfhillteach · coimhlintí seiceáilte trí %1"
+  },
+  "Recurring tasks are managed in %1.": {
+    "Recurring tasks are managed in %1.": "Bainistítear tascanna athfhillteacha i %1."
+  },
+  "Reduce motion": {
+    "Reduce motion": "Laghdaigh gluaiseacht"
+  },
+  "Reminders": {
+    "Reminders": "Meabhrúcháin"
+  },
+  "Reminders and alerts": {
+    "Reminders and alerts": "Meabhrúcháin agus foláirimh"
+  },
+  "Reminders and desktop alerts.": {
+    "Reminders and desktop alerts.": "Meabhrúcháin agus foláirimh deisce."
+  },
+  "Reminders are disabled globally, so nothing fires until you re-enable them.": {
+    "Reminders are disabled globally, so nothing fires until you re-enable them.": "Tá meabhrúcháin díchumasaithe go domhanda, mar sin ní tharlóidh aon rud go dtí go gcumasaíonn tú arís iad."
+  },
+  "Reminders for \"%1": {
+    "Reminders for \"%1\"": "Meabhrúcháin do \"%1\""
+  },
+  "Reminders stay on screen until you act on them.": {
+    "Reminders stay on screen until you act on them.": "Fanann meabhrúcháin ar an scáileán go dtí go ndéanann tú gníomh ina leith."
+  },
+  "Remove": {
+    "Remove": "Bain"
+  },
+  "Remove \"%1\"?": {
+    "Remove \"%1\"?": "Bain \"%1\"?"
+  },
+  "Remove calendar or account": {
+    "Remove calendar or account": "Bain féilire nó cuntas"
+  },
+  "Remove reminder": {
+    "Remove reminder": "Bain an meabhrúchán"
+  },
+  "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.": {
+    "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.": "Baineann sé an cuntas seo, chomh maith lena fhéilirí agus a imeachtaí, ó %1. Ní scriostar aon rud ón soláthraí."
+  },
+  "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": {
+    "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": "Baineann sé an féilire seo agus na himeachtaí atá ann amach as %1. Má bhíonn sé ar fáil fós ón soláthraí, tiocfaidh sé ar ais an chéad uair eile a dhéanfar sioncronú."
+  },
+  "Remove…": {
+    "Remove…": "Bain…"
+  },
+  "Rename": {
+    "Rename": "Athainmnigh"
+  },
+  "Rename calendar": {
+    "Rename calendar": "Athainmnigh an féilire"
+  },
+  "Rename…": {
+    "Rename…": "Athainmnigh…"
+  },
+  "Repeat": {
+    "Repeat": "Athuair"
+  },
+  "Repeat %1 events next week": {
+    "Repeat %1 events next week": "Déan imeachtaí %1 arís an tseachtain seo chugainn"
+  },
+  "Repeat %1 events tomorrow": {
+    "Repeat %1 events tomorrow": "Déan imeachtaí %1 arís amárach"
+  },
+  "Repeat next week": {
+    "Repeat next week": "Déan arís an tseachtain seo chugainn"
+  },
+  "Repeat tomorrow": {
+    "Repeat tomorrow": "Déan arís amárach"
+  },
+  "Repeats": {
+    "Repeats": "Athuairí"
+  },
+  "Repeats every %1": {
+    "Repeats every %1": "Athuair gach %1"
+  },
+  "Repeats every %1 %2": {
+    "Repeats every %1 %2": "Athuair gach %1 %2"
+  },
+  "Reset to global": {
+    "Reset to global": "Athshocraigh go domhanda"
+  },
+  "Restart required": {
+    "Restart required": "Tá gá le hathtosú"
+  },
+  "Revision": {
+    "Revision": "Athbhreithniú"
+  },
+  "Ripple effects": {
+    "Ripple effects": "Iarmhairtí scaipthe"
+  },
+  "Runtime": {
+    "Runtime": "Am rite"
+  },
+  "Save": {
+    "Save": "Sábháil"
+  },
+  "Saving...": {
+    "Saving...": "Ag sábháil..."
+  },
+  "Scale": {
+    "Scale": "Scála"
+  },
+  "Scales the whole app. Takes effect after a restart.": {
+    "Scales the whole app. Takes effect after a restart.": "Athraíonn sé scála an fheidhmchláir ar fad. Tiocfaidh sé i bhfeidhm tar éis atáosú."
+  },
+  "Search": {
+    "Search": "Cuardaigh"
+  },
+  "Search events": {
+    "Search events": "Cuardaigh imeachtaí"
+  },
+  "Search failed": {
+    "Search failed": "Theip ar an gcuardach"
+  },
+  "Searching": {
+    "Searching": "Ag cuardach"
+  },
+  "Secondary": {
+    "Secondary": "Meánach"
+  },
+  "Select %1": {
+    "Select %1": "Roghnaigh %1"
+  },
+  "Select a range of events": {
+    "Select a range of events": "Roghnaigh raon imeachtaí"
+  },
+  "Select all %1 events": {
+    "Select all %1 events": "Roghnaigh gach imeacht %1"
+  },
+  "Select all events on the selected day": {
+    "Select all events on the selected day": "Roghnaigh gach imeacht ar an lá roghnaithe"
+  },
+  "Select days for a new event (month view)": {
+    "Select days for a new event (month view)": "Roghnaigh laethanta le haghaidh imeacht nua (amharc míosa)"
+  },
+  "Select event": {
+    "Select event": "Roghnaigh imeacht"
+  },
+  "Select file": {
+    "Select file": "Roghnaigh comhad"
+  },
+  "Select theme file": {
+    "Select theme file": "Roghnaigh comhad téama"
+  },
+  "Send test": {
+    "Send test": "Seol tástáil"
+  },
+  "Server URL": {
+    "Server URL": "URL an fhreastalaí"
+  },
+  "Set by %1.": {
+    "Set by %1.": "Socraithe ag %1."
+  },
+  "Settings": {
+    "Settings": "Socruithe"
+  },
+  "Shape": {
+    "Shape": "Cruth"
+  },
+  "Short": {
+    "Short": "Gearr"
+  },
+  "Shorter": {
+    "Shorter": "Níos giorra"
+  },
+  "Show": {
+    "Show": "Taispeáin"
+  },
+  "Show %1 in the system tray.": {
+    "Show %1 in the system tray.": "Taispeáin %1 sa tráidire córais."
+  },
+  "Show all events in month view": {
+    "Show all events in month view": "Taispeáin gach imeacht i radharc na míosa"
+  },
+  "Show all-day reminders": {
+    "Show all-day reminders": "Taispeáin meabhrúcháin don lá ar fad"
+  },
+  "Show an event that appears in several calendars once, with dots for the other calendars.": {
+    "Show an event that appears in several calendars once, with dots for the other calendars.": "Taispeáin uair amháin imeacht atá le feiceáil i bhféilirí éagsúla, agus cuir poncanna leis chun na féilirí eile a léiriú."
+  },
+  "Show calendar": {
+    "Show calendar": "Taispeáin féilire"
+  },
+  "Show task lists and the Tasks view when an account provides them.": {
+    "Show task lists and the Tasks view when an account provides them.": "Taispeáin liostaí tascanna agus an radharc Tascanna nuair a sholáthraíonn cuntas iad."
+  },
+  "Show tasks": {
+    "Show tasks": "Taispeáin tascanna"
+  },
+  "Show tray icon": {
+    "Show tray icon": "Taispeáin deilbhín an tráidire"
+  },
+  "Show week numbers": {
+    "Show week numbers": "Taispeáin uimhreacha seachtaine"
+  },
+  "Showing the first 20 overlaps.": {
+    "Showing the first 20 overlaps.": "Ag taispeáint an chéad 20 forluí."
+  },
+  "Sidebar": {
+    "Sidebar": "Barra taoibh"
+  },
+  "Sign in with %1": {
+    "Sign in with %1": "Sín isteach le %1"
+  },
+  "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your %3 calendars, events, and tasks.": {
+    "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your %3 calendars, events, and tasks.": "Sín isteach le %1 i do bhrabhsálaí agus tá gach rud réidh — ní gá aon rud a shocrú. Déanann %2 sioncronú ar do chuid féilirí, imeachtaí agus tascanna %3."
+  },
+  "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your calendars, events, and tasks.": {
+    "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your calendars, events, and tasks.": "Sín isteach le %1 i do bhrabhsálaí agus tá gach rud réidh — ní gá aon socrú a dhéanamh. Déanann %2 sioncronú ar do chalendar, d’imeachtaí agus do thascanna."
+  },
+  "Sign in with your %1 account.": {
+    "Sign in with your %1 account.": "Sín isteach le do chuntas %1."
+  },
+  "Sign in with your Apple ID and an app-specific password. Regular Apple ID passwords will not work.": {
+    "Sign in with your Apple ID and an app-specific password. Regular Apple ID passwords will not work.": "Sín isteach le d’Apple ID agus pasfhocal a bhaineann go sonrach leis an aip. Ní oibreoidh gnáthphasfhocail Apple ID."
+  },
+  "Sign-in expired — click to reconnect": {
+    "Sign-in expired — click to reconnect": "Tá an logáil isteach imithe in éag — cliceáil chun athcheangal a dhéanamh"
+  },
+  "Sign-in expired — reconnect to keep syncing": {
+    "Sign-in expired — reconnect to keep syncing": "Tá an logáil isteach imithe in éag — athcheangail chun leanúint ar aghaidh leis an sioncronú"
+  },
+  "Skip certificate verification": {
+    "Skip certificate verification": "Ná fíoraigh an deimhniú"
+  },
+  "Smooth": {
+    "Smooth": "Réidh"
+  },
+  "Snooze duration": {
+    "Snooze duration": "Fad suain"
+  },
+  "Some calendars couldn't be synced; their events may be missing or out of date.": {
+    "Some calendars couldn't be synced; their events may be missing or out of date.": "Níorbh fhéidir féilirí áirithe a shioncronú; d’fhéadfadh sé go bhfuil imeachtaí uathu nó go bhfuil siad as dáta."
+  },
+  "Spring": {
+    "Spring": "An tEarrach"
+  },
+  "Square": {
+    "Square": "Cearnóg"
+  },
+  "Start": {
+    "Start": "Tosaigh"
+  },
+  "Start at login": {
+    "Start at login": "Tosaigh ag an logáil isteach"
+  },
+  "Start week on": {
+    "Start week on": "Cuir tús leis an tseachtain ar"
+  },
+  "Starting…": {
+    "Starting…": "Ag tosú…"
+  },
+  "Status": {
+    "Status": "Stádas"
+  },
+  "Step %1": {
+    "Step %1": "Céim %1"
+  },
+  "Step %1: %2": {
+    "Step %1: %2": "Céim %1: %2"
+  },
+  "Subscribe": {
+    "Subscribe": "Liostáil"
+  },
+  "Subscribe to an external calendar by URL (%1).": {
+    "Subscribe to an external calendar by URL (%1).": "Liostáil le féilire seachtrach trí URL (%1)."
+  },
+  "Subscribing…": {
+    "Subscribing…": "Ag liostáil…"
+  },
+  "Support %1": {
+    "Support %1": "Tacaíocht %1"
+  },
+  "Sync interval": {
+    "Sync interval": "Eatramh sioncronaithe"
+  },
+  "Sync is off — click to re-enable": {
+    "Sync is off — click to re-enable": "Tá an sioncronú múchta — cliceáil chun é a athghníomhachtú"
+  },
+  "Sync now": {
+    "Sync now": "Sionc anois"
+  },
+  "Synced as \"%2\". The name only changes in %1.": {
+    "Synced as \"%2\". The name only changes in %1.": "Sioncronaithe mar \"%2\". Ní athraíonn an t-ainm ach i %1."
+  },
+  "System": {
+    "System": "Córas"
+  },
+  "System default": {
+    "System default": "Réamhshocrú an chórais"
+  },
+  "System default (%1)": {
+    "System default (%1)": "Réamhshocrú an chórais (%1)"
+  },
+  "System preference unavailable — using dark.": {
+    "System preference unavailable — using dark.": "Níl rogha an chórais ar fáil — á úsáid an téama dorcha."
+  },
+  "Task": {
+    "Task": "Tasc"
+  },
+  "Task completed": {
+    "Task completed": "Tasc curtha i gcrích"
+  },
+  "Task lists couldn't be loaded; calendars are still syncing.": {
+    "Task lists couldn't be loaded; calendars are still syncing.": "Níorbh fhéidir liostaí tascanna a luchtú; tá féilirí fós á sioncronú."
+  },
+  "Tasks": {
+    "Tasks": "Tascanna"
+  },
+  "Tasks view": {
+    "Tasks view": "Amharc ar thascanna"
+  },
+  "Test notification": {
+    "Test notification": "Fógra tástála"
+  },
+  "Text color": {
+    "Text color": "Dath an téacs"
+  },
+  "That file is not valid JSON.": {
+    "That file is not valid JSON.": "Ní JSON bailí é an comhad sin."
+  },
+  "The server refused to return some events or tasks, so they were skipped; the rest of the calendar is syncing.": {
+    "The server refused to return some events or tasks, so they were skipped; the rest of the calendar is syncing.": "Dhiúltaigh an freastalaí imeachtaí nó tascanna áirithe a chur ar ais, mar sin fágadh ar lár iad; tá an chuid eile den fhéilire á sioncronú."
+  },
+  "Theme": {
+    "Theme": "Téama"
+  },
+  "Theme, shape and motion": {
+    "Theme, shape and motion": "Téama, cruth agus gluaiseacht"
+  },
+  "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": {
+    "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": "Scriosfar na himeachtaí seo óna bhféilirí. I gcás míreanna athfhillteacha, ní scriostar ach na teagmhais atá roghnaithe."
+  },
+  "Thickness": {
+    "Thickness": "Tiús"
+  },
+  "This account cannot be reconnected — remove it and add it again.": {
+    "This account cannot be reconnected — remove it and add it again.": "Ní féidir an cuntas seo a athcheangal — bain é agus cuir arís é."
+  },
+  "This event": {
+    "This event": "An ócáid ​​seo"
+  },
+  "This event will be deleted from its calendar.": {
+    "This event will be deleted from its calendar.": "Scriosfar an t-imeacht seo óna fhéilire."
+  },
+  "Time format": {
+    "Time format": "Formáid ama"
+  },
+  "Title bars": {
+    "Title bars": "Barraí teidil"
+  },
+  "Title is required": {
+    "Title is required": "Tá teideal ag teastáil"
+  },
+  "Today": {
+    "Today": "Inniu"
+  },
+  "Toggle calendar, switch view or sync account": {
+    "Toggle calendar, switch view or sync account": "Scoránaigh féilire, athraigh an radharc nó sioncronaigh cuntas"
+  },
+  "Toggle sidebar": {
+    "Toggle sidebar": "Scoránaigh an barra taoibh"
+  },
+  "Toggle this help": {
+    "Toggle this help": "Scoránaigh an chabhair seo"
+  },
+  "Tomorrow": {
+    "Tomorrow": "Amárach"
+  },
+  "Trust self-signed certificates. Only enable this for servers you control.": {
+    "Trust self-signed certificates. Only enable this for servers you control.": "Cuir muinín i ndeimhnithe féinsínithe. Ná cumasaigh é seo ach amháin i gcás freastalaithe a bhfuil smacht agat orthu."
+  },
+  "Try a different search.": {
+    "Try a different search.": "Déan cuardach eile."
+  },
+  "Try again": {
+    "Try again": "Déan iarracht arís"
+  },
+  "Type at least 2 characters to search events.": {
+    "Type at least 2 characters to search events.": "Clóscríobh dhá charachtar ar a laghad chun imeachtaí a chuardach."
+  },
+  "Typography": {
+    "Typography": "Clóghrafaíocht"
+  },
+  "Undo": {
+    "Undo": "Cealaigh"
+  },
+  "University timetable": {
+    "University timetable": "Amchlár ollscoile"
+  },
+  "Upcoming": {
+    "Upcoming": "Atá le teacht"
+  },
+  "Use a bundled color palette.": {
+    "Use a bundled color palette.": "Úsáid pailéad dathanna cuachta."
+  },
+  "Use synced name": {
+    "Use synced name": "Úsáid ainm sioncronaithe"
+  },
+  "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": {
+    "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": "Úsáid na féilirí a bhainistíonn %1 cheana féin ar an meaisín seo (%2, %3, agus tuilleadh). Ní ​​gá logáil isteach — láimhseálann %2 na dintiúir agus an sioncronú."
+  },
+  "Use your own OAuth client": {
+    "Use your own OAuth client": "Úsáid do chliant OAuth féin"
+  },
+  "Username": {
+    "Username": "Ainm úsáideora"
+  },
+  "Username (optional)": {
+    "Username (optional)": "Ainm úsáideora (roghnach)"
+  },
+  "Using %1 colors.": {
+    "Using %1 colors.": "Ag úsáid %1 dath."
+  },
+  "Using %1 dynamic colors.": {
+    "Using %1 dynamic colors.": "Ag úsáid %1 dath dinimiciúil."
+  },
+  "Verify desktop notifications are working.": {
+    "Verify desktop notifications are working.": "Deimhnigh go bhfuil fógraí deisce ag obair."
+  },
+  "Version": {
+    "Version": "Leagan"
+  },
+  "Version and links": {
+    "Version and links": "Leagan agus naisc"
+  },
+  "View": {
+    "View": "Amharc"
+  },
+  "Views": {
+    "Views": "Radhairc"
+  },
+  "Visibility, names, and removal per calendar.": {
+    "Visibility, names, and removal per calendar.": "Infheictheacht, ainmneacha, agus baint de réir féilire."
+  },
+  "Waiting for browser…": {
+    "Waiting for browser…": "Ag fanacht leis an mbrabhsálaí…"
+  },
+  "Waiting for the %1 daemon...": {
+    "Waiting for the %1 daemon...": "Ag fanacht leis an deamhan %1..."
+  },
+  "Week": {
+    "Week": "Seachtain"
+  },
+  "Week event title lines": {
+    "Week event title lines": "Línte teidil d’imeachtaí na seachtaine"
+  },
+  "Week view": {
+    "Week view": "Amharc seachtaine"
+  },
+  "Weekly": {
+    "Weekly": "Seachtainiúil"
+  },
+  "Weight": {
+    "Weight": "Meáchan"
+  },
+  "What the window's close button does.": {
+    "What the window's close button does.": "An rud a dhéanann cnaipe dúnta na fuinneoige."
+  },
+  "When all-day event reminders fire.": {
+    "When all-day event reminders fire.": "Nuair a spreagtar meabhrúcháin d’imeachtaí a mhaireann an lá ar fad."
+  },
+  "Windows": {
+    "Windows": "Fuinneoga"
+  },
+  "Yearly": {
+    "Yearly": "Bliantúil"
+  },
+  "Yesterday": {
+    "Yesterday": "Inné"
+  },
+  "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": {
+    "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": "Déanfar do chuid féilirí a shioncronú sa chúlra. Is féidir leat an cuntas seo a bhainistiú trí Socruithe → Cuntais."
+  },
+  "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": {
+    "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": "Stóráiltear d’aitheantas cliant, do rún, agus do thoken athnuachana i bhfáinne eochracha an chórais (%1), nuair a bhíonn sé ar fáil, nó i gcomhad áitiúil criptithe."
+  },
+  "Your compositor does not support background blur.": {
+    "Your compositor does not support background blur.": "Ní thacaíonn do chomhdhéantóir le doiléiriú an chúlra."
+  },
+  "Your response": {
+    "Your response": "Do fhreagra"
+  },
+  "Zoom": {
+    "Zoom": "Súmáil"
+  },
+  "all day": {
+    "all day": "an lá ar fad"
+  },
+  "dark": {
+    "dark": "dorcha"
+  },
+  "day": {
+    "day": "lá"
+  },
+  "days": {
+    "days": "laethanta"
+  },
+  "e.g. 2022-01-01": {
+    "e.g. 2022-01-01": "m.sh. 2022-01-01"
+  },
+  "iCalendar subscription": {
+    "iCalendar subscription": "Síntiús iCalendar"
+  },
+  "light": {
+    "light": "geal"
+  },
+  "month": {
+    "month": "mí"
+  },
+  "months": {
+    "months": "míonna"
+  },
+  "on %1": {
+    "on %1": "ar %1"
+  },
+  "only if the feed requires sign-in": {
+    "only if the feed requires sign-in": "ach amháin má éilíonn an fotha logáil isteach"
+  },
+  "password": {
+    "password": "pasfhocal"
+  },
+  "read-only": {
+    "read-only": "léamh amháin"
+  },
+  "sync off": {
+    "sync off": "sioncronú múchta"
+  },
+  "synced as \"%1": {
+    "synced as \"%1\"": "sioncronaithe mar \"%1\""
+  },
+  "times": {
+    "times": "uaireanta"
+  },
+  "to": {
+    "to": "chuig"
+  },
+  "until %1": {
+    "until %1": "go dtí %1"
+  },
+  "username": {
+    "username": "ainm úsáideora"
+  },
+  "week": {
+    "week": "seachtain"
+  },
+  "weeks": {
+    "weeks": "seachtainí"
+  },
+  "year": {
+    "year": "bliain"
+  },
+  "years": {
+    "years": "blianta"
+  },
+  "· %1 invited · %2 accepted": {
+    "· %1 invited · %2 accepted": "· %1 tugtha cuireadh dóibh · %2 tar éis glacadh leis"
+  }
+}

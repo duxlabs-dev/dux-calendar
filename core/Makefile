@@ -27,7 +27,7 @@ all: build completions
 
 # QTBASE=1 builds the quickshell runtime from the dux-qt-base submodule and embeds it in dcal as libdux-qt-base.so,
 # which `dcal qs` dlopens. With the default QTBASE=0, `dcal qs` dlopens an installed libdux-qt-base.so.0
-# (next to dcal or in the system library dirs, e.g. a dux-qt-base package). `dcal run --qs-child` runs upstream qs instead.
+# (next to dcal or in the system library dirs, e.g. a dux-qt-base package).
 QTBASE ?= 0
 QTBASE_SRC ?= ../dux-qt-base
 QTBASE_BUILD ?= build/dux-qt-base

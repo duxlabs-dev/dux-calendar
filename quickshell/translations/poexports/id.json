@@ -1,0 +1,1835 @@
+{
+  "%1 AM": {
+    "%1 AM": "%1 AM"
+  },
+  "%1 PM": {
+    "%1 PM": "%1 PM"
+  },
+  "%1 access wasn't granted. Reconnect this account to sync tasks.": {
+    "%1 access wasn't granted. Reconnect this account to sync tasks.": "Akses %1 tidak diizinkan. Sambungkan lagi akun ini untuk menyinkronkan tugas."
+  },
+  "%1 appointments fall outside core hours": {
+    "%1 appointments fall outside core hours": "%1 janji temu berada di luar jam utama"
+  },
+  "%1 calendars via app-specific password.": {
+    "%1 calendars via app-specific password.": "Kalender %1 melalui kata sandi khusus aplikasi."
+  },
+  "%1 events selected": {
+    "%1 events selected": "%1 acara dipilih"
+  },
+  "%1 not detected — using the %2 preset.": {
+    "%1 not detected — using the %2 preset.": "%1 tidak terdeteksi — memakai preset %2."
+  },
+  "%1 not detected, using %2.": {
+    "%1 not detected, using %2.": "%1 tidak terdeteksi, memakai %2."
+  },
+  "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": {
+    "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": "%1 sering memberikan %2 selama beberapa menit pertama setelah pendaftaran aplikasi dibuat atau diubah. Tunggu satu atau dua menit dan coba lagi."
+  },
+  "%1 overlapping events": {
+    "%1 overlapping events": "%1 acara bertabrakan"
+  },
+  "%1 selected": {
+    "%1 selected": "%1 dipilih"
+  },
+  "%1 theme missing or invalid — using the %2 preset.": {
+    "%1 theme missing or invalid — using the %2 preset.": "Tema %1 hilang atau tidak sesuai — memakai preset %2."
+  },
+  "%1 time": {
+    "%1 time": "%1 kali"
+  },
+  "%1 times": {
+    "%1 times": "%1 kali"
+  },
+  "%1 will close and reopen with the new zoom.": {
+    "%1 will close and reopen with the new zoom.": "%1 akan ditutup dan dibuka lagi dengan pembesaran baru."
+  },
+  "%1 · All day": {
+    "%1 · All day": "%1 · Sepanjang hari"
+  },
+  "%1, %2 and %3 calendars.": {
+    "%1, %2 and %3 calendars.": "Kalender %1, %2, dan %3."
+  },
+  "%1d before": {
+    "%1d before": "%1h sebelum"
+  },
+  "%1h": {
+    "%1h": "%1j"
+  },
+  "%1h before": {
+    "%1h before": "%1j sebelum"
+  },
+  "%1h%2m": {
+    "%1h%2m": "%1j%2m"
+  },
+  "%1m": {
+    "%1m": "%1m"
+  },
+  "%1m before": {
+    "%1m before": "%1m sebelum"
+  },
+  "%1w before": {
+    "%1w before": "%1mggu sebelum"
+  },
+  "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": {
+    "%2 is a calendar for the modern Linux desktop with a <a href=\"%3\" style=\"text-decoration:none; color:%1;\">material 3 inspired</a> design, plus a hackable CLI and socket API for integrations.<br /><br/>It is built with %4, a QT6 framework for building desktop shells, and %5, a statically typed, compiled programming language.": "%2 adalah kalender untuk desktop Linux modern dengan desain <a href=\"%3\" style=\"text-decoration:none; color:%1;\">terinspirasi dari material 3</a>, serta CLI yang bisa dioprek-oprek dan soket API untuk integrasi.<br /><br/>Dibuat dengan %4, QT6 framework untuk membangun shell desktop, dan %5, yakni bahasa pemrograman yang terkompilasi, bertipe statis."
+  },
+  "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": {
+    "%3 is unavailable. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Enable its API</a> or reconnect this account, then refresh, to sync tasks.": "%3 tidak tersedia. <a href=\"%2\" style=\"text-decoration:none; color:%1;\">Aktifkan API-nya</a> atau sambungkan lagi akun ini, lalu segarkan, untuk menyinkronkan tugas."
+  },
+  "(untitled)": {
+    "(untitled)": "(tanpa judul)"
+  },
+  "+%1 more": {
+    "+%1 more": "+%1 lainnya"
+  },
+  "+1 day": {
+    "+1 day": "+1 hari"
+  },
+  "+1 week": {
+    "+1 week": "+1 minggu"
+  },
+  "1 appointment falls outside core hours": {
+    "1 appointment falls outside core hours": "1 janji temu berada di luar jam utama"
+  },
+  "1 day before": {
+    "1 day before": "1 hari sebelum"
+  },
+  "1 hour": {
+    "1 hour": "1 jam"
+  },
+  "1 hour before": {
+    "1 hour before": "1 jam sebelum"
+  },
+  "1 line": {
+    "1 line": "1 baris"
+  },
+  "1 minute": {
+    "1 minute": "1 menit"
+  },
+  "1 overlapping event": {
+    "1 overlapping event": "1 acara bertabrakan"
+  },
+  "1 week before": {
+    "1 week before": "1 minggu sebelum"
+  },
+  "1.5 hours": {
+    "1.5 hours": "1,5 jam"
+  },
+  "10 minutes": {
+    "10 minutes": "10 menit"
+  },
+  "10 minutes before": {
+    "10 minutes before": "10 menit sebelum"
+  },
+  "12-hour": {
+    "12-hour": "12 jam"
+  },
+  "12h": {
+    "12h": "12j"
+  },
+  "15 minutes": {
+    "15 minutes": "15 menit"
+  },
+  "15 minutes before": {
+    "15 minutes before": "15 menit sebelum"
+  },
+  "2 days before": {
+    "2 days before": "2 hari sebelum"
+  },
+  "2 hours": {
+    "2 hours": "2 jam"
+  },
+  "2 hours before": {
+    "2 hours before": "2 jam sebelum"
+  },
+  "2 lines": {
+    "2 lines": "2 baris"
+  },
+  "24-hour": {
+    "24-hour": "24 jam"
+  },
+  "24h": {
+    "24h": "24j"
+  },
+  "3 lines": {
+    "3 lines": "3 baris"
+  },
+  "30 minutes": {
+    "30 minutes": "30 menit"
+  },
+  "30 minutes before": {
+    "30 minutes before": "30 menit sebelum"
+  },
+  "45 minutes": {
+    "45 minutes": "45 menit"
+  },
+  "5 minutes": {
+    "5 minutes": "5 menit"
+  },
+  "5 minutes before": {
+    "5 minutes before": "5 menit sebelum"
+  },
+  "50 uses %1 shapes. Lower values reduce rounding; higher values increase it.": {
+    "50 uses %1 shapes. Lower values reduce rounding; higher values increase it.": "Setel di 50 akan memakai bentuk %1. Nilai yang lebih kecil akan mengurangi kebulatan; nilai yang lebih besar menaikkannya sampai lebih nge-bulat."
+  },
+  "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">MIT License</a>": {
+    "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">MIT License</a>": "<a href=\"%2\" style=\"text-decoration:none; color:%1;\">Lisensi MIT</a>"
+  },
+  "A folder of %1 files on this machine.": {
+    "A folder of %1 files on this machine.": "Folder dari file %1 di perangkat ini."
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Tentang"
+  },
+  "Accept": {
+    "Accept": "Terima"
+  },
+  "Account connected": {
+    "Account connected": "Akun tersambung"
+  },
+  "Account options": {
+    "Account options": "Pengaturan akun"
+  },
+  "Account problem — click for options": {
+    "Account problem — click for options": "Masalah akun — klik untuk melihat pengaturan"
+  },
+  "Accounts": {
+    "Accounts": "Akun"
+  },
+  "Actions apply to the whole selection": {
+    "Actions apply to the whole selection": "Tindakan ditetapkan ke semua seleksi"
+  },
+  "Add": {
+    "Add": "Tambah"
+  },
+  "Add a %1, local, %2, or %3 account with a task list to create tasks.": {
+    "Add a %1, local, %2, or %3 account with a task list to create tasks.": "Tambahkan akun %1, lokal, %2, atau %3 yang disertai daftar tugas untuk membuat tugas."
+  },
+  "Add a calendar": {
+    "Add a calendar": "Tambah kalender"
+  },
+  "Add account": {
+    "Add account": "Tambah akun"
+  },
+  "Add description": {
+    "Add description": "Tambahkan deskripsi"
+  },
+  "Add or remove an event from the selection": {
+    "Add or remove an event from the selection": "Tambah atau hapus acara dari seleksi"
+  },
+  "Add reminder": {
+    "Add reminder": "Tambah pengingat"
+  },
+  "Add task": {
+    "Add task": "Tambah tugas"
+  },
+  "Add title": {
+    "Add title": "Tambahkan judul"
+  },
+  "Add to calendar": {
+    "Add to calendar": "Tambah ke kalender"
+  },
+  "Adding…": {
+    "Adding…": "Menambahkan…"
+  },
+  "Adds a calendar to \"%1\".": {
+    "Adds a calendar to \"%1\".": "Tambah kalender ke \"%1\"."
+  },
+  "After": {
+    "After": "Sesudah"
+  },
+  "Agenda": {
+    "Agenda": "Agenda"
+  },
+  "Agenda view": {
+    "Agenda view": "Tampilan agenda"
+  },
+  "All credentials are stored in your system keyring when available.": {
+    "All credentials are stored in your system keyring when available.": "Semua kredensial disimpan dalam sistem keyring-mu saat tersedia."
+  },
+  "All day": {
+    "All day": "Sepanjang hari"
+  },
+  "All done": {
+    "All done": "Semuanya beres"
+  },
+  "All events": {
+    "All events": "Semua acara"
+  },
+  "All-day events": {
+    "All-day events": "Acara sepanjang hari"
+  },
+  "All-day reminder time": {
+    "All-day reminder time": "Waktu pengingat semua hari"
+  },
+  "All-day reminder timing": {
+    "All-day reminder timing": "Waktu pengingat sepanjang hari"
+  },
+  "Already in %1": {
+    "Already in %1": "Sudah ada di %1"
+  },
+  "Also in these calendars": {
+    "Also in these calendars": "Juga ada di kalender ini"
+  },
+  "Always use the dark theme.": {
+    "Always use the dark theme.": "Selalu memakai tema gelap."
+  },
+  "Always use the light theme.": {
+    "Always use the light theme.": "Selalu memakai tema terang."
+  },
+  "App": {
+    "App": "Aplikasi"
+  },
+  "App-specific password": {
+    "App-specific password": "Kata sandi khusus aplikasi"
+  },
+  "Appearance": {
+    "Appearance": "Penampilan"
+  },
+  "Apple ID": {
+    "Apple ID": "Apple ID"
+  },
+  "Apply and restart": {
+    "Apply and restart": "Terapkan dan buka lagi"
+  },
+  "Approve access in your browser. The window will return here automatically when %1 sends us back the authorization code.": {
+    "Approve access in your browser. The window will return here automatically when %1 sends us back the authorization code.": "Terima aksesnya di browser-mu. Window-nya akan otomatis balik ke sini ketika %1 mengirimkan kode otorisasi."
+  },
+  "At start": {
+    "At start": "Saat acara mulai"
+  },
+  "Attendees": {
+    "Attendees": "Peserta"
+  },
+  "Authorization failed": {
+    "Authorization failed": "Otorisasi gagal"
+  },
+  "Authorize in your browser": {
+    "Authorize in your browser": "Otorisasi di browser-mu"
+  },
+  "Auto": {
+    "Auto": "Otomatis"
+  },
+  "Auto follows your locale (%1).": {
+    "Auto follows your locale (%1).": "Otomatis mengikuti lokalisasi Anda (%1)."
+  },
+  "Back": {
+    "Back": "Kembali"
+  },
+  "Back to the calendar": {
+    "Back to the calendar": "Kembali ke kalender"
+  },
+  "Backend": {
+    "Backend": "Backend"
+  },
+  "Backend not connected.": {
+    "Backend not connected.": "Backend tidak tersambung."
+  },
+  "Background blur": {
+    "Background blur": "Blur background"
+  },
+  "Balanced": {
+    "Balanced": "Seimbang"
+  },
+  "Blurs what shows through the window. Needs an opacity below 100%.": {
+    "Blurs what shows through the window. Needs an opacity below 100%.": "Membuat sesuatu yang tampil melewati jendela menjadi nge-blur. Window perlu mempunyai opasitas di bawah 100%."
+  },
+  "Busy": {
+    "Busy": "Sibuk"
+  },
+  "Calendar": {
+    "Calendar": "Kalender"
+  },
+  "Calendar Settings": {
+    "Calendar Settings": "Setelan Kalender"
+  },
+  "Calendar file": {
+    "Calendar file": "File kalender"
+  },
+  "Calendar name": {
+    "Calendar name": "Nama kalender"
+  },
+  "Calendar options": {
+    "Calendar options": "Pengaturan kalender"
+  },
+  "Calendar preselected when creating events.": {
+    "Calendar preselected when creating events.": "Kalender yang otomatis terpilih saat membuat acara."
+  },
+  "Calendars": {
+    "Calendars": "Kalender"
+  },
+  "Calendars couldn't be loaded; tasks are still syncing.": {
+    "Calendars couldn't be loaded; tasks are still syncing.": "Kalender tidak dapat dimuat; tugasnya masih menyinkron."
+  },
+  "Cancel": {
+    "Cancel": "Batal"
+  },
+  "Capabilities": {
+    "Capabilities": "Kapabilitas"
+  },
+  "Changes apply to the whole series": {
+    "Changes apply to the whole series": "Perubahan diterapkan ke semua rangkaian"
+  },
+  "Choose a JSON color theme file.": {
+    "Choose a JSON color theme file.": "Pilih file warna tema JSON."
+  },
+  "Choose a provider": {
+    "Choose a provider": "Pilih penyedia kalender"
+  },
+  "Choose calendar directory": {
+    "Choose calendar directory": "Pilih direktori kalender"
+  },
+  "Clear": {
+    "Clear": "Bersihkan"
+  },
+  "Clear event selection": {
+    "Clear event selection": "Hapus seleksi acara"
+  },
+  "Click to zoom · Esc to close": {
+    "Click to zoom · Esc to close": "Klik untuk perbesar · Esc untuk menutup"
+  },
+  "Client ID": {
+    "Client ID": "ID Klien"
+  },
+  "Client Secret": {
+    "Client Secret": "Sandi Klien"
+  },
+  "Close": {
+    "Close": "Tutup"
+  },
+  "Close behavior": {
+    "Close behavior": "Perilaku saat ditutup"
+  },
+  "Closing hides the window; reopen it from your app launcher.": {
+    "Closing hides the window; reopen it from your app launcher.": "Saat ditutup akan menyembunyikan window; dapat dibuka lagi dari launcher aplikasi Anda."
+  },
+  "Collapse or expand a section": {
+    "Collapse or expand a section": "Lipat atau buka suatu bagian"
+  },
+  "Color": {
+    "Color": "Warna"
+  },
+  "Color source": {
+    "Color source": "Sumber warna"
+  },
+  "Coming soon": {
+    "Coming soon": "Segera hadir"
+  },
+  "Community": {
+    "Community": "Komunitas"
+  },
+  "Completed": {
+    "Completed": "Selesai"
+  },
+  "Confirm": {
+    "Confirm": "Konfirmasi"
+  },
+  "Confirm delete": {
+    "Confirm delete": "Konfirmasi hapus"
+  },
+  "Conflicts use events currently synced to %1. You can still import an overlapping event.": {
+    "Conflicts use events currently synced to %1. You can still import an overlapping event.": "Bentrokan terjadi pada acara yang saat ini sudah disinkronkan ke %1. Anda tetap bisa mengimpor acara yang bertabrakan."
+  },
+  "Connect": {
+    "Connect": "Hubungkan"
+  },
+  "Connect %1": {
+    "Connect %1": "Sambung ke %1"
+  },
+  "Connect %1 Account": {
+    "Connect %1 Account": "Sambungkan Akun %1"
+  },
+  "Connect any %1-compatible server.": {
+    "Connect any %1-compatible server.": "Sambungkan ke server apa saja yang kompatibel dgn %1."
+  },
+  "Connected": {
+    "Connected": "Tersambung"
+  },
+  "Connected calendar providers.": {
+    "Connected calendar providers.": "Penyedia kalender yang tersambung."
+  },
+  "Connected providers": {
+    "Connected providers": "Penyedia yang tersambung"
+  },
+  "Connecting…": {
+    "Connecting…": "Menghubungkan..."
+  },
+  "Continue": {
+    "Continue": "Lanjut"
+  },
+  "Copied %1 events": {
+    "Copied %1 events": "%1 acara disalin"
+  },
+  "Copied 1 event": {
+    "Copied 1 event": "1 acara disalin"
+  },
+  "Copied to clipboard": {
+    "Copied to clipboard": "Disalin ke clipboard"
+  },
+  "Copy": {
+    "Copy": "Salin"
+  },
+  "Copy %1 events": {
+    "Copy %1 events": "Salin %1 acara"
+  },
+  "Copy event": {
+    "Copy event": "Salin acara"
+  },
+  "Copy link": {
+    "Copy link": "Salin link"
+  },
+  "Copy selected events": {
+    "Copy selected events": "Salin acara yang dipilih"
+  },
+  "Core hours": {
+    "Core hours": "Jam utama"
+  },
+  "Could not read that file — expected a JSON color theme.": {
+    "Could not read that file — expected a JSON color theme.": "Tidak bisa membaca file tersebut — harusnya warna tema JSON."
+  },
+  "Could not read that file.": {
+    "Could not read that file.": "Tidak bisa membaca file."
+  },
+  "Couldn't reconnect. Add the account again to sign in.": {
+    "Couldn't reconnect. Add the account again to sign in.": "Tidak bisa menyambung lagi. Tambahkan akunnya lagi untuk sign-in."
+  },
+  "Couldn't update task": {
+    "Couldn't update task": "Tidak bisa memperbarui tugas"
+  },
+  "Create": {
+    "Create": "Buat"
+  },
+  "Create event": {
+    "Create event": "Buat acara"
+  },
+  "Created %1 events": {
+    "Created %1 events": "%1 acara dibuat"
+  },
+  "Created %1 of %2 events": {
+    "Created %1 of %2 events": "%1 dari %2 acara dibuat"
+  },
+  "Created 1 event": {
+    "Created 1 event": "1 acara dibuat"
+  },
+  "Credentials stay on this machine": {
+    "Credentials stay on this machine": "Kredensial tetap disimpan di perangkat ini"
+  },
+  "Custom": {
+    "Custom": "Khusus"
+  },
+  "Cut": {
+    "Cut": "Potong"
+  },
+  "Cut %1 events": {
+    "Cut %1 events": "Potong %1 acara"
+  },
+  "Cut 1 event": {
+    "Cut 1 event": "Potong 1 acara"
+  },
+  "Cut event": {
+    "Cut event": "Potong acara"
+  },
+  "Cut selected events": {
+    "Cut selected events": "Potong acara yang dipilih"
+  },
+  "Daemon offline": {
+    "Daemon offline": "Daemon offline"
+  },
+  "Daily": {
+    "Daily": "Harian"
+  },
+  "Dark": {
+    "Dark": "Gelap"
+  },
+  "Date": {
+    "Date": "Tanggal"
+  },
+  "Date and time locale": {
+    "Date and time locale": "Tanggal dan lokalisasi waktu"
+  },
+  "Day": {
+    "Day": "Hari"
+  },
+  "Day actions": {
+    "Day actions": "Tindakan harian"
+  },
+  "Day view": {
+    "Day view": "Tampilan harian"
+  },
+  "Decline": {
+    "Decline": "Tolak"
+  },
+  "Default": {
+    "Default": "Bawaan"
+  },
+  "Default calendar": {
+    "Default calendar": "Kalender bawaan"
+  },
+  "Default event duration": {
+    "Default event duration": "Durasi acara bawaan"
+  },
+  "Default reminder": {
+    "Default reminder": "Pengingat bawaan"
+  },
+  "Defaults follow your locale unless overridden.": {
+    "Defaults follow your locale unless overridden.": "Pengaturan bawaan mengikuti wilayahmu, kecuali jika diubah."
+  },
+  "Delete": {
+    "Delete": "Hapus"
+  },
+  "Delete \"%1\"?": {
+    "Delete \"%1\"?": "Hapus \"%1\"?"
+  },
+  "Delete %1 events": {
+    "Delete %1 events": "Hapus %1 acara"
+  },
+  "Delete %1 events?": {
+    "Delete %1 events?": "Hapus %1 acara?"
+  },
+  "Delete %1 events…": {
+    "Delete %1 events…": "Hapus %1 acara…"
+  },
+  "Delete event": {
+    "Delete event": "Hapus acara"
+  },
+  "Delete event?": {
+    "Delete event?": "Hapus acara?"
+  },
+  "Delete event…": {
+    "Delete event…": "Hapus acara…"
+  },
+  "Delete occurrence": {
+    "Delete occurrence": "Hapus kejadian"
+  },
+  "Delete selected events": {
+    "Delete selected events": "Hapus acara yang dipilih"
+  },
+  "Delete series": {
+    "Delete series": "Hapus rangkaian"
+  },
+  "Deleted %1 events": {
+    "Deleted %1 events": "%1 acara dihapus"
+  },
+  "Deleted %1 of %2 events": {
+    "Deleted %1 of %2 events": "%1 dari %2 acara dihapus"
+  },
+  "Deleted 1 event": {
+    "Deleted 1 event": "1 acara dihapus"
+  },
+  "Delete…": {
+    "Delete…": "Hapus…"
+  },
+  "Description": {
+    "Description": "Deskripsi"
+  },
+  "Desktop notifications for upcoming events.": {
+    "Desktop notifications for upcoming events.": "Notifikasi desktop untuk acara mendatang."
+  },
+  "Diagnostics": {
+    "Diagnostics": "Diagnosis"
+  },
+  "Directory": {
+    "Directory": "Direktori"
+  },
+  "Disable core hours": {
+    "Disable core hours": "Nonaktifkan jam utama"
+  },
+  "Disable sync": {
+    "Disable sync": "Matikan sinkronisasi"
+  },
+  "Dismiss": {
+    "Dismiss": "Tutup"
+  },
+  "Display ISO week numbers in month view.": {
+    "Display ISO week numbers in month view.": "Tampilkan nomor minggu ISO dalam tampilan bulanan."
+  },
+  "Display family": {
+    "Display family": "Famili huruf display"
+  },
+  "Display name (optional)": {
+    "Display name (optional)": "Nama tampilan (opsional)"
+  },
+  "Docs": {
+    "Docs": "Dokumentasi"
+  },
+  "Does not repeat": {
+    "Does not repeat": "Tidak mengulang"
+  },
+  "Done": {
+    "Done": "Selesai"
+  },
+  "Drag to pan · click to fit": {
+    "Drag to pan · click to fit": "Geser untuk menggeser · klik untuk menyesuaikan"
+  },
+  "Due date": {
+    "Due date": "Tenggat"
+  },
+  "Duplicate": {
+    "Duplicate": "Duplikat"
+  },
+  "Duplicate %1 events": {
+    "Duplicate %1 events": "Duplikat %1 acara"
+  },
+  "Duplicate selected events": {
+    "Duplicate selected events": "Duplikat acara yang dipilih"
+  },
+  "Duplicate selected events to the next day": {
+    "Duplicate selected events to the next day": "Duplikat acara yang dipilih ke hari berikutnya"
+  },
+  "Duration": {
+    "Duration": "Durasi"
+  },
+  "Edit": {
+    "Edit": "Ubah"
+  },
+  "Edit event": {
+    "Edit event": "Ubah acara"
+  },
+  "Edit task": {
+    "Edit task": "Ubah tugas"
+  },
+  "Enable core hours": {
+    "Enable core hours": "Aktifkan jam utama"
+  },
+  "Enable reminders": {
+    "Enable reminders": "Aktifkan pengingat"
+  },
+  "Enable sync": {
+    "Enable sync": "Aktifkan sinkronisasi"
+  },
+  "End": {
+    "End": "Selesai"
+  },
+  "Ends": {
+    "Ends": "Berakhir"
+  },
+  "Enlarge": {
+    "Enlarge": "Besarkan"
+  },
+  "Enter a name for the calendar.": {
+    "Enter a name for the calendar.": "Masukkan nama kalender."
+  },
+  "Enter client ID": {
+    "Enter client ID": "Masukkan ID klien"
+  },
+  "Enter your %1 server details. The connection is verified before the account is saved.": {
+    "Enter your %1 server details. The connection is verified before the account is saved.": "Masukkan rincian server %1. Koneksinya akan diverifikasi dulu sebelum akunnya bisa disimpan."
+  },
+  "Enter your client ID": {
+    "Enter your client ID": "Masukkan ID klien Anda"
+  },
+  "Event": {
+    "Event": "Acara"
+  },
+  "Event actions": {
+    "Event actions": "Tindakan acara"
+  },
+  "Event details": {
+    "Event details": "Rincian acara"
+  },
+  "Every": {
+    "Every": "Setiap"
+  },
+  "Everything in this file is already on your calendar.": {
+    "Everything in this file is already on your calendar.": "Semua yang ada dalam file ini sudah ada di kalendermu."
+  },
+  "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": {
+    "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": "Besarkan sel hari agar muat dengan semua acara yg tersedia daripada menggabung lebihannya menjadi \"+N lainnya\"."
+  },
+  "Family": {
+    "Family": "Famili huruf"
+  },
+  "Feed URL": {
+    "Feed URL": "URL feed"
+  },
+  "First calendar": {
+    "First calendar": "Kalender pertama"
+  },
+  "First day shown in week and month views.": {
+    "First day shown in week and month views.": "Hari pertama yang muncul dalam tampilan mingguan dan bulanan."
+  },
+  "Focus or leave the sidebar": {
+    "Focus or leave the sidebar": "Fokus atau keluar dari sidebar"
+  },
+  "Focus ring": {
+    "Focus ring": "Ring fokus"
+  },
+  "Follow %1 colors, falling back to a preset.": {
+    "Follow %1 colors, falling back to a preset.": "Mengikuti warna %1, atau kembali memakai preset."
+  },
+  "Follow colors generated by %1.": {
+    "Follow colors generated by %1.": "Mengikuti warna yang dihasilkan oleh %1."
+  },
+  "Follow language": {
+    "Follow language": "Mengikuti setelan bahasa"
+  },
+  "Following the system color scheme (currently %1).": {
+    "Following the system color scheme (currently %1).": "Ikuti skema warna sistem (saat ini %1)."
+  },
+  "Font source": {
+    "Font source": "Sumber font"
+  },
+  "Foreground layers": {
+    "Foreground layers": "Lapisan foreground"
+  },
+  "General": {
+    "General": "Umum"
+  },
+  "Generate app-specific password": {
+    "Generate app-specific password": "Buat kata sandi khusus aplikasi"
+  },
+  "Go to date": {
+    "Go to date": "Lihat ke tanggal"
+  },
+  "Go to today": {
+    "Go to today": "Lihat hari ini"
+  },
+  "Hide": {
+    "Hide": "Sembunyikan"
+  },
+  "High": {
+    "High": "Tinggi"
+  },
+  "Hour range shown in day and week views.": {
+    "Hour range shown in day and week views.": "Rentang jam ditampilkan dalam tampilan harian dan mingguan."
+  },
+  "How long the snooze button postpones a reminder.": {
+    "How long the snooze button postpones a reminder.": "Berapa lama tombol tunda menunda pengingat."
+  },
+  "How often accounts are polled for changes.": {
+    "How often accounts are polled for changes.": "Seberapa sering akunnya diperiksa untuk memantau perubahan."
+  },
+  "Import": {
+    "Import": "Impor"
+  },
+  "Import %1": {
+    "Import %1": "Impor %1"
+  },
+  "Import %1 events": {
+    "Import %1 events": "Impor %1 acara"
+  },
+  "Import events": {
+    "Import events": "Impor acara"
+  },
+  "Import the %1 you downloaded when creating the client, or paste the Client ID and Secret manually.": {
+    "Import the %1 you downloaded when creating the client, or paste the Client ID and Secret manually.": "Import %1 yang Anda download saat membuat klien, atau paste-kan ID Klien dan Sandinya secara manual."
+  },
+  "Importing...": {
+    "Importing...": "Mengimpor..."
+  },
+  "Initial reminder set on new events.": {
+    "Initial reminder set on new events.": "Pengingat awal ditetapkan pada acara baru."
+  },
+  "Join video call": {
+    "Join video call": "Gabung panggilan video"
+  },
+  "Keep typing": {
+    "Keep typing": "Teruslah mengetik"
+  },
+  "Keep until dismissed": {
+    "Keep until dismissed": "Tetap muncul sampai nanti ditutup"
+  },
+  "Keeps cards and panes solid when the window is see-through.": {
+    "Keeps cards and panes solid when the window is see-through.": "Buat card dan panel tetap pekat ketika window-nya tembus pandang."
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Pintasan keyboard"
+  },
+  "Keyring locked — unlock it to sync": {
+    "Keyring locked — unlock it to sync": "Keyring terkunci — bukalah dulu untuk menyinkronisasi"
+  },
+  "Language": {
+    "Language": "Bahasa"
+  },
+  "Language and time": {
+    "Language and time": "Bahasa dan waktu"
+  },
+  "Language of the interface.": {
+    "Language of the interface.": "Bahasa tampilan."
+  },
+  "Launch %1 in the background when you log in.": {
+    "Launch %1 in the background when you log in.": "Jalankan %1 di latar belakang ketika Anda baru masuk."
+  },
+  "Layer opacity": {
+    "Layer opacity": "Opasitas lapisan"
+  },
+  "Length used when creating events.": {
+    "Length used when creating events.": "Durasi yang dipakai saat membuat acara."
+  },
+  "Lets the desktop show through the window. Text and controls stay solid.": {
+    "Lets the desktop show through the window. Text and controls stay solid.": "Buat tampilan desktop dapat kelihatan dari window. Teks dan elemen kontrolnya tetap pekat."
+  },
+  "Library": {
+    "Library": "Pustaka (lib)"
+  },
+  "Light": {
+    "Light": "Terang"
+  },
+  "Limit the day and week views to a set hour range.": {
+    "Limit the day and week views to a set hour range.": "Batasi tampilan harian dan mingguan pada rentang jam yang diatur."
+  },
+  "List": {
+    "List": "Daftar"
+  },
+  "Load colors from your own theme file.": {
+    "Load colors from your own theme file.": "Muat warna dari file tema Anda sendiri."
+  },
+  "Loading setup instructions…": {
+    "Loading setup instructions…": "Memuat instruksi penyiapan…"
+  },
+  "Local": {
+    "Local": "Lokal"
+  },
+  "Local calendar": {
+    "Local calendar": "Kalender lokal"
+  },
+  "Local calendars": {
+    "Local calendars": "Kalender lokal"
+  },
+  "Locale used for day and month names, time format and week start.": {
+    "Locale used for day and month names, time format and week start.": "Wilayah dimanfaatkan untuk nama hari dan bulan, format waktu, dan awal pekan."
+  },
+  "Locale, views and defaults": {
+    "Locale, views and defaults": "Wilayah, tampilan, dan bawaan"
+  },
+  "Location": {
+    "Location": "Lokasi"
+  },
+  "Long": {
+    "Long": "Lama"
+  },
+  "Longer": {
+    "Longer": "Lebih lama"
+  },
+  "Low": {
+    "Low": "Rendah"
+  },
+  "Marked as not done": {
+    "Marked as not done": "Ditandai sebagai tidak selesai"
+  },
+  "Maximum title lines per event in month view.": {
+    "Maximum title lines per event in month view.": "Jumlah baris judul maksimal per acara dalam tampilan bulanan."
+  },
+  "Maximum title lines per event in week view.": {
+    "Maximum title lines per event in week view.": "Jumlah baris judul maksimal per acara dalam tampilan mingguan."
+  },
+  "Maybe": {
+    "Maybe": "Mungkin"
+  },
+  "Medium": {
+    "Medium": "Menengah"
+  },
+  "Meeting cancellation": {
+    "Meeting cancellation": "Pembatalan pertemuan"
+  },
+  "Meeting invitation": {
+    "Meeting invitation": "Undangan pertemuan"
+  },
+  "Meeting reply": {
+    "Meeting reply": "Balasan pertemuan"
+  },
+  "Menu": {
+    "Menu": "Menu"
+  },
+  "Merge duplicate events": {
+    "Merge duplicate events": "Gabung acara yang duplikat"
+  },
+  "Minimize": {
+    "Minimize": "Minimize"
+  },
+  "Monospace family": {
+    "Monospace family": "Famili huruf monospace"
+  },
+  "Month": {
+    "Month": "Bulan"
+  },
+  "Month event title lines": {
+    "Month event title lines": "Jumlah baris judul acara dlm tampilan bulanan"
+  },
+  "Month view": {
+    "Month view": "Tampilan bulanan"
+  },
+  "Monthly": {
+    "Monthly": "Bulanan"
+  },
+  "Motion": {
+    "Motion": "Pergerakan"
+  },
+  "Move": {
+    "Move": "Pindahkan"
+  },
+  "Move %1 events": {
+    "Move %1 events": "Pindahkan %1 acara"
+  },
+  "Move %1 events here": {
+    "Move %1 events here": "Pindahkan %1 acara di sini"
+  },
+  "Move 1 event here": {
+    "Move 1 event here": "Pindahkan 1 acara di sini"
+  },
+  "Move recurring events?": {
+    "Move recurring events?": "Pindahkan acara berulang?"
+  },
+  "Move through sidebar items": {
+    "Move through sidebar items": "Pindah-pindah item di sidebar"
+  },
+  "Move to selected day": {
+    "Move to selected day": "Pindahkan ke hari yang dipilih"
+  },
+  "Moved %1 events": {
+    "Moved %1 events": "%1 acara dipindahkan"
+  },
+  "Moved %1 of %2 events": {
+    "Moved %1 of %2 events": "%1 dari %2 acara dipindahkan"
+  },
+  "Moved 1 event": {
+    "Moved 1 event": "1 acara dipindahkan"
+  },
+  "Moving a recurring event moves its entire series.": {
+    "Moving a recurring event moves its entire series.": "Memindah acara berulang akan memindahkan seluruh rangkaian acaranya."
+  },
+  "My calendars": {
+    "My calendars": "Kalender saya"
+  },
+  "My server": {
+    "My server": "Server saya"
+  },
+  "Names, visibility, removal": {
+    "Names, visibility, removal": "Nama, visibilitas, penghapusan"
+  },
+  "Navigation": {
+    "Navigation": "Navigasi"
+  },
+  "Never": {
+    "Never": "Tidak pernah"
+  },
+  "New calendar": {
+    "New calendar": "Kalender baru"
+  },
+  "New calendar…": {
+    "New calendar…": "Kalender baru…"
+  },
+  "New event": {
+    "New event": "Acara baru"
+  },
+  "New events": {
+    "New events": "Acara baru"
+  },
+  "New task": {
+    "New task": "Tugas baru"
+  },
+  "Next": {
+    "Next": "Berikutnya"
+  },
+  "Next day": {
+    "Next day": "Hari berikutnya"
+  },
+  "Next day with events": {
+    "Next day with events": "Hari berikutnya dengan acara"
+  },
+  "Next day, week or month": {
+    "Next day, week or month": "Hari, minggu, atau bulan berikutnya"
+  },
+  "Next event (next week in month view)": {
+    "Next event (next week in month view)": "Acara berikutnya (menjadi minggu berikutnya dalam tampilan bulanan)"
+  },
+  "Next month": {
+    "Next month": "Bulan berikutnya"
+  },
+  "Next year": {
+    "Next year": "Tahun berikutnya"
+  },
+  "No OAuth client found in that file — expected the %1 downloaded from %2.": {
+    "No OAuth client found in that file — expected the %1 downloaded from %2.": "Klien OAuth tidak ditemukan di file tersebut — harusnya %1 di-download dari %2."
+  },
+  "No accounts yet. Click \"Add account\" to connect one.": {
+    "No accounts yet. Click \"Add account\" to connect one.": "Tidak ada akun. Klik \"Tambah akun\" untuk menyambungkan akun."
+  },
+  "No calendars yet": {
+    "No calendars yet": "Tidak ada kalender"
+  },
+  "No calendars yet. Add an account first.": {
+    "No calendars yet. Add an account first.": "Tidak ada kalender. Tambahkan akun terlebih dulu."
+  },
+  "No calendars yet. Add one to start creating events.": {
+    "No calendars yet. Add one to start creating events.": "Tidak ada kalender. Tambahkan satu agar bisa membuat acara."
+  },
+  "No due date": {
+    "No due date": "Tanpa tenggat"
+  },
+  "No matching events": {
+    "No matching events": "Acara tidak ditemukan"
+  },
+  "No overlapping busy events": {
+    "No overlapping busy events": "Tidak ada acara sibuk yang bertabrakan"
+  },
+  "No task list available": {
+    "No task list available": "Daftar tugas tidak tersedia"
+  },
+  "No tasks yet": {
+    "No tasks yet": "Tidak ada tugas"
+  },
+  "No theme file selected": {
+    "No theme file selected": "Tidak ada file tema yang dipilih"
+  },
+  "No writable calendar available": {
+    "No writable calendar available": "Tidak ada kalender yang bisa ditulis"
+  },
+  "None": {
+    "None": "Tidak ada"
+  },
+  "Not authorized — remove this account and add it again": {
+    "Not authorized — remove this account and add it again": "Tidak terotorisasi — hapus akun ini dan tambahkan lagi"
+  },
+  "Not signed in — click to reconnect or re-add this account": {
+    "Not signed in — click to reconnect or re-add this account": "Tidak ter-sign-in — klik untuk menyambung lagi atau menambahkan lagi akun ini"
+  },
+  "Notes": {
+    "Notes": "Catatan"
+  },
+  "Nothing scheduled in the next %1 days": {
+    "Nothing scheduled in the next %1 days": "Tidak ada jadwal di %1 hari berikutnya"
+  },
+  "Notification sound": {
+    "Notification sound": "Suara notifikasi"
+  },
+  "Notifications": {
+    "Notifications": "Notifikasi"
+  },
+  "Notify for all-day events without their own reminders.": {
+    "Notify for all-day events without their own reminders.": "Beri tahu untuk acara sepanjang hari yang tidak memiliki pengingat tersendiri."
+  },
+  "Off": {
+    "Off": "Mati"
+  },
+  "Off lets the compositor decorate windows. Open windows update when reopened.": {
+    "Off lets the compositor decorate windows. Open windows update when reopened.": "Pilihan mati akan membuat kompositor mendekor window. Window yang terbuka akan diperbarui saat dibuka lagi."
+  },
+  "Offline": {
+    "Offline": "Mati"
+  },
+  "On date": {
+    "On date": "Pada tanggal"
+  },
+  "On the day": {
+    "On the day": "Pada harinya"
+  },
+  "Opacity": {
+    "Opacity": "Opasitas"
+  },
+  "Open": {
+    "Open": "Buka"
+  },
+  "Open Calendar": {
+    "Open Calendar": "Buka Kalender"
+  },
+  "Open browser again": {
+    "Open browser again": "Buka browser lagi"
+  },
+  "Open event": {
+    "Open event": "Buka acara"
+  },
+  "Open event actions": {
+    "Open event actions": "Buka tindakan acara"
+  },
+  "Open or create event": {
+    "Open or create event": "Buka atau buat acara"
+  },
+  "Open the existing meeting to handle this reply or cancellation.": {
+    "Open the existing meeting to handle this reply or cancellation.": "Buka pertemuan yang sudah ada untuk menangani balasan atau pembatalan ini."
+  },
+  "Organized by %1": {
+    "Organized by %1": "Diselenggarakan oleh %1"
+  },
+  "Outline": {
+    "Outline": "Garis luar"
+  },
+  "Outline the control that has keyboard focus.": {
+    "Outline the control that has keyboard focus.": "Beri garis luar pada elemen kontrol yang sedang difokuskan dengan keyboard."
+  },
+  "Overdue": {
+    "Overdue": "Telat"
+  },
+  "Override": {
+    "Override": "Gantikan"
+  },
+  "Override the global reminder settings for this calendar. Unchanged options follow the global defaults.": {
+    "Override the global reminder settings for this calendar. Unchanged options follow the global defaults.": "Gantikan pengaturan pengingat yg global untuk kalender ini. Pengaturan yg tidak diubah akan mengikuti setelan bawaan global."
+  },
+  "Palette: %1": {
+    "Palette: %1": "Palet: %1"
+  },
+  "Password": {
+    "Password": "Kata sandi"
+  },
+  "Password (optional)": {
+    "Password (optional)": "Kata sandi (opsional)"
+  },
+  "Paste %1 events": {
+    "Paste %1 events": "Paste %1 acara"
+  },
+  "Paste %1 events here": {
+    "Paste %1 events here": "Paste %1 acara di sini"
+  },
+  "Paste 1 event": {
+    "Paste 1 event": "Paste 1 acara"
+  },
+  "Paste 1 event here": {
+    "Paste 1 event here": "Paste 1 acara di sini"
+  },
+  "Paste credentials": {
+    "Paste credentials": "Paste-kan kredensial"
+  },
+  "Paste events on the selected day": {
+    "Paste events on the selected day": "Paste acara pada hari yang dipilih"
+  },
+  "Paste the Application (client) ID from your app registration's Overview page.": {
+    "Paste the Application (client) ID from your app registration's Overview page.": "Paste-kan ID Aplikasi (klien) dari registrasi aplikasi Anda di halaman Overview."
+  },
+  "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": {
+    "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": "Paste-kan URL feed kalender eksternal untuk berlangganan kepada feed itu. Kalendernya bersifat hanya boleh dibaca (read-only) dan diperbarui di latar belakang. Link %1 dibolehkan."
+  },
+  "Paste your credentials": {
+    "Paste your credentials": "Paste-kan kredensialmu"
+  },
+  "Pasted %1 events": {
+    "Pasted %1 events": "%1 acara di-paste"
+  },
+  "Pasted %1 of %2 events": {
+    "Pasted %1 of %2 events": "%1 dari %2 acara di-paste"
+  },
+  "Pasted 1 event": {
+    "Pasted 1 event": "1 acara di-paste"
+  },
+  "Pick a color source, palette, or your own theme file.": {
+    "Pick a color source, palette, or your own theme file.": "Pilih sumber warna, palet, atau file tema Anda sendiri."
+  },
+  "Pick time": {
+    "Pick time": "Pilih waktu"
+  },
+  "Play a sound when a reminder fires.": {
+    "Play a sound when a reminder fires.": "Putar suara ketika pengingat berbunyi."
+  },
+  "Playful": {
+    "Playful": "Lucu-lucuan"
+  },
+  "Point at a directory of %1 files. Each subdirectory or %1 file becomes a calendar — compatible with %2 layouts. The directory is created if it doesn't exist.": {
+    "Point at a directory of %1 files. Each subdirectory or %1 file becomes a calendar — compatible with %2 layouts. The directory is created if it doesn't exist.": "Tunjukkan ke direktori file %1. Setiap subdirektori atau file %1 menjadi kalender — kompatibel dengan layout %2. Direktorinya akan dibuat jika tidak ada.\n"
+  },
+  "Preset": {
+    "Preset": "Preset"
+  },
+  "Previous": {
+    "Previous": "Sebelumnya"
+  },
+  "Previous day": {
+    "Previous day": "Hari sebelumnya"
+  },
+  "Previous day with events": {
+    "Previous day with events": "Hari sebelumnya dengan acara"
+  },
+  "Previous day, week or month": {
+    "Previous day, week or month": "Hari, minggu, atau bulan sebelumnya"
+  },
+  "Previous event (previous week in month view)": {
+    "Previous event (previous week in month view)": "Acara sebelumnya (dalam tampilan bulanan menjadi minggu sebelumnya)"
+  },
+  "Previous month": {
+    "Previous month": "Bulan sebelumnya"
+  },
+  "Previous year": {
+    "Previous year": "Tahun sebelumnya"
+  },
+  "Primary": {
+    "Primary": "Primer"
+  },
+  "Priority": {
+    "Priority": "Prioritas"
+  },
+  "Quit": {
+    "Quit": "Keluar"
+  },
+  "Radius strength": {
+    "Radius strength": "Kekuatan ngebulat"
+  },
+  "Read-only events can't be cut": {
+    "Read-only events can't be cut": "Acara yang hanya boleh dibaca tidak bisa dipotong"
+  },
+  "Read-only events can't be deleted": {
+    "Read-only events can't be deleted": "Acara yang hanya boleh dibaca tidak bisa dihapus"
+  },
+  "Read-only events can't be moved": {
+    "Read-only events can't be moved": "Acara yang hanya boleh dibaca tidak bisa dipindah"
+  },
+  "Reading file...": {
+    "Reading file...": "Membaca file..."
+  },
+  "Reconnect": {
+    "Reconnect": "Sambung kembali"
+  },
+  "Recurring event · conflicts checked through %1": {
+    "Recurring event · conflicts checked through %1": "Acara berulang · bentrokan sudah diperiksa melalui %1"
+  },
+  "Recurring tasks are managed in %1.": {
+    "Recurring tasks are managed in %1.": "Tugas berulang dikelola di dalam %1."
+  },
+  "Reduce motion": {
+    "Reduce motion": "Kurangi pergerakan"
+  },
+  "Reminders": {
+    "Reminders": "Pengingat"
+  },
+  "Reminders and alerts": {
+    "Reminders and alerts": "Pengingat dan peringatan"
+  },
+  "Reminders and desktop alerts.": {
+    "Reminders and desktop alerts.": "Pengingat dan peringatan desktop."
+  },
+  "Reminders are disabled globally, so nothing fires until you re-enable them.": {
+    "Reminders are disabled globally, so nothing fires until you re-enable them.": "Pengingat dimatikan dengan menyeluruh, jadi tidak akan berbunyi sampai Anda mengaktifkannya kembali."
+  },
+  "Reminders for \"%1": {
+    "Reminders for \"%1\"": "Pengingat untuk \"%1\""
+  },
+  "Reminders stay on screen until you act on them.": {
+    "Reminders stay on screen until you act on them.": "Pengingat tetap berada di layar sampai Anda mengurusinya."
+  },
+  "Remove": {
+    "Remove": "Hapus"
+  },
+  "Remove \"%1\"?": {
+    "Remove \"%1\"?": "Hapus \"%1\"?"
+  },
+  "Remove calendar or account": {
+    "Remove calendar or account": "Hapus kalender atau akun"
+  },
+  "Remove reminder": {
+    "Remove reminder": "Hapus pengingat"
+  },
+  "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.": {
+    "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.": "Hapus akun ini beserta kalender dan acaranya dari %1. Tidak bakal ada yang dihapus dari penyedia kalendernya."
+  },
+  "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": {
+    "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": "Hapus kalender ini dan acaranya dari %1. Jika penyedia kalendernya masih memberi info acara, kalender akan muncul lagi pada sinkronisasi berikutnya."
+  },
+  "Remove…": {
+    "Remove…": "Hapus…"
+  },
+  "Rename": {
+    "Rename": "Ganti nama"
+  },
+  "Rename calendar": {
+    "Rename calendar": "Ganti nama kalender"
+  },
+  "Rename…": {
+    "Rename…": "Ganti nama…"
+  },
+  "Repeat": {
+    "Repeat": "Ulang"
+  },
+  "Repeat %1 events next week": {
+    "Repeat %1 events next week": "Ulangi %1 acara pada minggu berikutnya"
+  },
+  "Repeat %1 events tomorrow": {
+    "Repeat %1 events tomorrow": "Ulangi %1 acara besok"
+  },
+  "Repeat next week": {
+    "Repeat next week": "Ulangi di minggu brktnya"
+  },
+  "Repeat tomorrow": {
+    "Repeat tomorrow": "Ulangi besok"
+  },
+  "Repeats": {
+    "Repeats": "Ulang"
+  },
+  "Repeats every %1": {
+    "Repeats every %1": "Ulang setiap %1"
+  },
+  "Repeats every %1 %2": {
+    "Repeats every %1 %2": "Ulang setiap %1 %2"
+  },
+  "Reset to global": {
+    "Reset to global": "Reset ke setelan global"
+  },
+  "Restart required": {
+    "Restart required": "Perlu dibuka kembali"
+  },
+  "Revision": {
+    "Revision": "Revisi"
+  },
+  "Ripple effects": {
+    "Ripple effects": "Efek riak"
+  },
+  "Runtime": {
+    "Runtime": "Runtime"
+  },
+  "Save": {
+    "Save": "Simpan"
+  },
+  "Saving...": {
+    "Saving...": "Menyimpan..."
+  },
+  "Scale": {
+    "Scale": "Skala ukuran"
+  },
+  "Scales the whole app. Takes effect after a restart.": {
+    "Scales the whole app. Takes effect after a restart.": "Menyesuaikan skala ukuran seluruh aplikasi. Dapat berubah setelah aplikasi dibuka kembali."
+  },
+  "Search": {
+    "Search": "Cari"
+  },
+  "Search events": {
+    "Search events": "Cari acara"
+  },
+  "Search failed": {
+    "Search failed": "Pencarian gagal"
+  },
+  "Searching": {
+    "Searching": "Sedang mencari"
+  },
+  "Secondary": {
+    "Secondary": "Sekunder"
+  },
+  "Select %1": {
+    "Select %1": "Pilih %1"
+  },
+  "Select a range of events": {
+    "Select a range of events": "Pilih rentang acara"
+  },
+  "Select all %1 events": {
+    "Select all %1 events": "Pilih semua %1 acara"
+  },
+  "Select all events on the selected day": {
+    "Select all events on the selected day": "Pilih semua acara pada hari yang dipilih"
+  },
+  "Select days for a new event (month view)": {
+    "Select days for a new event (month view)": "Pilih hari untuk acara baru (tampilan bulanan)"
+  },
+  "Select event": {
+    "Select event": "Pilih acara"
+  },
+  "Select file": {
+    "Select file": "Pilih file"
+  },
+  "Select theme file": {
+    "Select theme file": "Pilih file tema"
+  },
+  "Send test": {
+    "Send test": "Kirimkan tes"
+  },
+  "Server URL": {
+    "Server URL": "URL server"
+  },
+  "Set by %1.": {
+    "Set by %1.": "Diatur oleh %1."
+  },
+  "Settings": {
+    "Settings": "Setelan"
+  },
+  "Shape": {
+    "Shape": "Bentuk"
+  },
+  "Short": {
+    "Short": "Bentar"
+  },
+  "Shorter": {
+    "Shorter": "Lebih bentar"
+  },
+  "Show": {
+    "Show": "Tampilkan"
+  },
+  "Show %1 in the system tray.": {
+    "Show %1 in the system tray.": "Tampilkan %1 di tray sistem."
+  },
+  "Show all events in month view": {
+    "Show all events in month view": "Tampilkan semua acara dalam tampilan bulanan"
+  },
+  "Show all-day reminders": {
+    "Show all-day reminders": "Tampilkan pengingat sepanjang hari"
+  },
+  "Show an event that appears in several calendars once, with dots for the other calendars.": {
+    "Show an event that appears in several calendars once, with dots for the other calendars.": "Tampilkan acara yang muncul di beberapa kalender sekali, dengan titik untuk kalender lain."
+  },
+  "Show calendar": {
+    "Show calendar": "Tampilkan kalender"
+  },
+  "Show task lists and the Tasks view when an account provides them.": {
+    "Show task lists and the Tasks view when an account provides them.": "Tampilkan daftar tugas dan Tampilan tugas ketika disediakan oleh akunnya."
+  },
+  "Show tasks": {
+    "Show tasks": "Tampilkan tugas"
+  },
+  "Show tray icon": {
+    "Show tray icon": "Tampilkan ikon tray"
+  },
+  "Show week numbers": {
+    "Show week numbers": "Tampilkan nomor minggu"
+  },
+  "Showing the first 20 overlaps.": {
+    "Showing the first 20 overlaps.": "Menampilkan 20 teratas yang bertabrakan."
+  },
+  "Sidebar": {
+    "Sidebar": "Sidebar"
+  },
+  "Sign in with %1": {
+    "Sign in with %1": "Sign-in dengan %1"
+  },
+  "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your %3 calendars, events, and tasks.": {
+    "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your %3 calendars, events, and tasks.": "Sign-in dengan %1 di browser Anda dan langsung beres — tidak perlu pengaturan. %2 menyinkronkan kalender, acara, dan tugas %3 Anda."
+  },
+  "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your calendars, events, and tasks.": {
+    "Sign in with %1 in your browser and you're done — no setup needed. %2 syncs your calendars, events, and tasks.": "Sign-in dengan %1 di browser Anda dan langsung beres — tidak perlu pengaturan. %2 menyinkronkan kalender, acara, dan tugas Anda."
+  },
+  "Sign in with your %1 account.": {
+    "Sign in with your %1 account.": "Sign-in dengan akun %1."
+  },
+  "Sign in with your Apple ID and an app-specific password. Regular Apple ID passwords will not work.": {
+    "Sign in with your Apple ID and an app-specific password. Regular Apple ID passwords will not work.": "Sign-in dengan Apple ID dan kata sandi khusus aplikasi Anda. Kalau hanya memakai kata sandi Apple ID biasanya tidak bisa."
+  },
+  "Sign-in expired — click to reconnect": {
+    "Sign-in expired — click to reconnect": "Sign-in kedaluarsa — klik untuk menyambungkan lagi"
+  },
+  "Sign-in expired — reconnect to keep syncing": {
+    "Sign-in expired — reconnect to keep syncing": "Sign-in kedaluarsa — sambungkan lagi agar tetap tersinkron"
+  },
+  "Skip certificate verification": {
+    "Skip certificate verification": "Lewati verifikasi sertifikat"
+  },
+  "Smooth": {
+    "Smooth": "Halus"
+  },
+  "Snooze duration": {
+    "Snooze duration": "Durasi penundaan"
+  },
+  "Some calendars couldn't be synced; their events may be missing or out of date.": {
+    "Some calendars couldn't be synced; their events may be missing or out of date.": "Beberapa kalender tidak bisa disinkronkan; acara yang ada di dalamnya mungkin bisa hilang atau ketinggalan."
+  },
+  "Spring": {
+    "Spring": "Pegas"
+  },
+  "Square": {
+    "Square": "Kotak"
+  },
+  "Start": {
+    "Start": "Mulai"
+  },
+  "Start at login": {
+    "Start at login": "Jalankan saat baru masuk"
+  },
+  "Start week on": {
+    "Start week on": "Awal pekan pada"
+  },
+  "Starting…": {
+    "Starting…": "Memulai..."
+  },
+  "Status": {
+    "Status": "Status"
+  },
+  "Step %1": {
+    "Step %1": "Langkah %1"
+  },
+  "Step %1: %2": {
+    "Step %1: %2": "Langkah %1: %2"
+  },
+  "Subscribe": {
+    "Subscribe": "Langganan"
+  },
+  "Subscribe to an external calendar by URL (%1).": {
+    "Subscribe to an external calendar by URL (%1).": "Langganan ke kalender eksternal melalui URL (%1)."
+  },
+  "Subscribing…": {
+    "Subscribing…": "Berlangganan…"
+  },
+  "Support %1": {
+    "Support %1": "Kasih dukungan utk %1"
+  },
+  "Sync interval": {
+    "Sync interval": "Interval sinkronisasi"
+  },
+  "Sync is off — click to re-enable": {
+    "Sync is off — click to re-enable": "Sinkronisasi mati — klik untuk menyalakannya lagi"
+  },
+  "Sync now": {
+    "Sync now": "Sinkronkan sekarang"
+  },
+  "Synced as \"%2\". The name only changes in %1.": {
+    "Synced as \"%2\". The name only changes in %1.": "Disinkronkan sebagai \"%2\". Namanya hanya berubah dalam %1."
+  },
+  "System": {
+    "System": "Sistem"
+  },
+  "System default": {
+    "System default": "Bawaan sistem"
+  },
+  "System default (%1)": {
+    "System default (%1)": "Bawaan sistem (%1)"
+  },
+  "System preference unavailable — using dark.": {
+    "System preference unavailable — using dark.": "Preferensi sistem tidak tersedia — memakai tema gelap."
+  },
+  "Task": {
+    "Task": "Tugas"
+  },
+  "Task completed": {
+    "Task completed": "Tugas selesai"
+  },
+  "Task lists couldn't be loaded; calendars are still syncing.": {
+    "Task lists couldn't be loaded; calendars are still syncing.": "Daftar tugas tidak bisa dimuat; kalender masih memproses sinkronisasi."
+  },
+  "Tasks": {
+    "Tasks": "Tugas"
+  },
+  "Tasks view": {
+    "Tasks view": "Tampilan tugas"
+  },
+  "Test notification": {
+    "Test notification": "Tes notifikasi"
+  },
+  "Text color": {
+    "Text color": "Warna teks"
+  },
+  "That file is not valid JSON.": {
+    "That file is not valid JSON.": "File tersebut bukan JSON yang valid."
+  },
+  "The server refused to return some events or tasks, so they were skipped; the rest of the calendar is syncing.": {
+    "The server refused to return some events or tasks, so they were skipped; the rest of the calendar is syncing.": "Server menolak memberi beberapa acara atau tugas sehingga dilewati; kalender lainnya tetap bersinkronisasi."
+  },
+  "Theme": {
+    "Theme": "Tema"
+  },
+  "Theme, shape and motion": {
+    "Theme, shape and motion": "Tema, bentuk, dan perpindahan"
+  },
+  "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": {
+    "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": "Acara ini akan dihapus dari kalendernya. Seleksi acara berulang hanya akan menghapus kejadian-kejadian yang dipilih."
+  },
+  "Thickness": {
+    "Thickness": "Ketebalan"
+  },
+  "This account cannot be reconnected — remove it and add it again.": {
+    "This account cannot be reconnected — remove it and add it again.": "Akun ini tidak bisa tersambung lagi — hapuslah dan tambahkan lagi."
+  },
+  "This event": {
+    "This event": "Acara ini"
+  },
+  "This event will be deleted from its calendar.": {
+    "This event will be deleted from its calendar.": "Acara ini akan dihapus dari kalendernya."
+  },
+  "Time format": {
+    "Time format": "Format waktu"
+  },
+  "Title bars": {
+    "Title bars": "Title bar"
+  },
+  "Title is required": {
+    "Title is required": "Judul harus ada"
+  },
+  "Today": {
+    "Today": "Hari ini"
+  },
+  "Toggle calendar, switch view or sync account": {
+    "Toggle calendar, switch view or sync account": "Atur kalender, ganti tampilan, atau sinkronisasi akun"
+  },
+  "Toggle sidebar": {
+    "Toggle sidebar": "Buka/tutup sidebar"
+  },
+  "Toggle this help": {
+    "Toggle this help": "Lihat/tutup bantuan ini"
+  },
+  "Tomorrow": {
+    "Tomorrow": "Besok"
+  },
+  "Trust self-signed certificates. Only enable this for servers you control.": {
+    "Trust self-signed certificates. Only enable this for servers you control.": "Percayai sertifikat yang ditandai sendiri. Aktifkan hanya untuk server yang Anda kontrol."
+  },
+  "Try a different search.": {
+    "Try a different search.": "Coba dengan pencarian lain."
+  },
+  "Try again": {
+    "Try again": "Coba lagi"
+  },
+  "Type at least 2 characters to search events.": {
+    "Type at least 2 characters to search events.": "Ketik setidaknya 2 karakter untuk mencari acara."
+  },
+  "Typography": {
+    "Typography": "Tipografi"
+  },
+  "Undo": {
+    "Undo": "Urung"
+  },
+  "University timetable": {
+    "University timetable": "Jadwal kuliah"
+  },
+  "Upcoming": {
+    "Upcoming": "Mendatang"
+  },
+  "Use a bundled color palette.": {
+    "Use a bundled color palette.": "Gunakan tema warna bawaan."
+  },
+  "Use synced name": {
+    "Use synced name": "Gunakan nama dari yg disinkronkan"
+  },
+  "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": {
+    "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": "Gunakan kalender yang sudah dikelola oleh %1 di perangkat ini (%2, %3, dan lainnya). Tidak perlu sign-in — %2 yang menangani kredensial dan sinkronisasi."
+  },
+  "Use your own OAuth client": {
+    "Use your own OAuth client": "Gunakan klien OAuth Anda sendiri"
+  },
+  "Username": {
+    "Username": "Nama user"
+  },
+  "Username (optional)": {
+    "Username (optional)": "Nama user (optional)"
+  },
+  "Using %1 colors.": {
+    "Using %1 colors.": "Memakai warna %1."
+  },
+  "Using %1 dynamic colors.": {
+    "Using %1 dynamic colors.": "Memakai warna dinamis %1."
+  },
+  "Verify desktop notifications are working.": {
+    "Verify desktop notifications are working.": "Periksa bahwa notifikasi desktop-nya bekerja."
+  },
+  "Version": {
+    "Version": "Versi"
+  },
+  "Version and links": {
+    "Version and links": "Versi dan link"
+  },
+  "View": {
+    "View": "Lihat"
+  },
+  "Views": {
+    "Views": "Tampilan"
+  },
+  "Visibility, names, and removal per calendar.": {
+    "Visibility, names, and removal per calendar.": "Visibilitas, nama, dan penghapusan per kalender."
+  },
+  "Waiting for browser…": {
+    "Waiting for browser…": "Menunggu browser…"
+  },
+  "Waiting for the %1 daemon...": {
+    "Waiting for the %1 daemon...": "Menunggu daemon %1..."
+  },
+  "Week": {
+    "Week": "Minggu"
+  },
+  "Week event title lines": {
+    "Week event title lines": "Jumlah baris judul acara dlm tampilan mingguan"
+  },
+  "Week view": {
+    "Week view": "Tampilan mingguan"
+  },
+  "Weekly": {
+    "Weekly": "Mingguan"
+  },
+  "Weight": {
+    "Weight": "Bobot"
+  },
+  "What the window's close button does.": {
+    "What the window's close button does.": "Tindakan yang dilakukan oleh tombol close window."
+  },
+  "When all-day event reminders fire.": {
+    "When all-day event reminders fire.": "Ketika pengingat acara semua hari berbunyi."
+  },
+  "Windows": {
+    "Windows": "Window"
+  },
+  "Yearly": {
+    "Yearly": "Tahunan"
+  },
+  "Yesterday": {
+    "Yesterday": "Kemarin"
+  },
+  "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": {
+    "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": "Kalendermu akan bersinkronisasi di latar belakang. Anda bisa mengatur akun ini dari Setelan → Akun."
+  },
+  "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": {
+    "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": "ID klien, sandi, dan pembaruan token Anda disimpan di sistem keyring (%1) saat tersedia, atau disimpan sebagai file lokal terenkripsi."
+  },
+  "Your compositor does not support background blur.": {
+    "Your compositor does not support background blur.": "Kompositormu tidak mendukung blur background."
+  },
+  "Your response": {
+    "Your response": "Tanggapan Anda"
+  },
+  "Zoom": {
+    "Zoom": "Pembesaran"
+  },
+  "all day": {
+    "all day": "sepanjang hari"
+  },
+  "dark": {
+    "dark": "gelap"
+  },
+  "day": {
+    "day": "hari"
+  },
+  "days": {
+    "days": "hari"
+  },
+  "e.g. 2022-01-01": {
+    "e.g. 2022-01-01": "misalnya 2022-01-01"
+  },
+  "iCalendar subscription": {
+    "iCalendar subscription": "Langganan iCalendar"
+  },
+  "light": {
+    "light": "terang"
+  },
+  "month": {
+    "month": "bulan"
+  },
+  "months": {
+    "months": "bulan"
+  },
+  "on %1": {
+    "on %1": "pada hari %1"
+  },
+  "only if the feed requires sign-in": {
+    "only if the feed requires sign-in": "hanya jika feed-nya memerlukan sign-in"
+  },
+  "password": {
+    "password": "kata sandi"
+  },
+  "read-only": {
+    "read-only": "hanya boleh dibaca"
+  },
+  "sync off": {
+    "sync off": "sinkronisasi mati"
+  },
+  "synced as \"%1": {
+    "synced as \"%1\"": "disinkronkan sebagai \"%1\""
+  },
+  "times": {
+    "times": "kali"
+  },
+  "to": {
+    "to": "sampai"
+  },
+  "until %1": {
+    "until %1": "sampai %1"
+  },
+  "username": {
+    "username": "nama user"
+  },
+  "week": {
+    "week": "minggu"
+  },
+  "weeks": {
+    "weeks": "minggu"
+  },
+  "year": {
+    "year": "tahun"
+  },
+  "years": {
+    "years": "tahun"
+  },
+  "· %1 invited · %2 accepted": {
+    "· %1 invited · %2 accepted": "· %1 diundang · %2 diterima"
+  }
+}

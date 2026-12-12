@@ -358,7 +358,7 @@ Item {
         const label = DankCalService.accountLabel(acc);
         if (!label || label === provider)
             return provider;
-        return provider + " · " + label;
+        return label + " · " + provider;
     }
 
     component NavRing: Rectangle {
@@ -985,12 +985,15 @@ Item {
                                 }
 
                                 Column {
+                                    readonly property string accountTitle: DankCalService.accountLabel(accRow.modelData)
+                                    readonly property string providerName: root.providerLabel(accRow.flavor)
+
                                     anchors.verticalCenter: parent.verticalCenter
                                     spacing: 0
                                     width: parent.width - Theme.iconSizeMedium - Theme.spacingM
 
                                     StyledText {
-                                        text: root.providerLabel(accRow.flavor)
+                                        text: parent.accountTitle || parent.providerName
                                         font.pixelSize: Theme.fontSizeSmall
                                         font.weight: Theme.fontWeightMedium
                                         color: Theme.surfaceText
@@ -1002,7 +1005,8 @@ Item {
                                     }
 
                                     StyledText {
-                                        text: DankCalService.accountLabel(accRow.modelData)
+                                        visible: parent.accountTitle !== "" && parent.accountTitle !== parent.providerName
+                                        text: parent.providerName
                                         font.pixelSize: Theme.fontSizeSmall
                                         color: Theme.surfaceVariantText
                                         width: parent.width

@@ -4,6 +4,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.DCommon.Widgets
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: taskModal
@@ -264,7 +265,7 @@ FloatingWindow {
     readonly property real formLabelWidth: Theme.iconButtonSize * 2
     readonly property real contentNaturalHeight: formColumn.implicitHeight + header.height + footer.height + Theme.spacingL * 2
 
-    minimumSize: Qt.size(440, 400)
+    minimumSize: WindowFit.minimumSize(taskModal, 440, 400)
     implicitWidth: Math.max(minimumSize.width, Theme.modalWidth(parentWindow, screen, 520))
     implicitHeight: Math.max(minimumSize.height, Theme.modalHeight(parentWindow, screen, contentNaturalHeight))
     visible: false

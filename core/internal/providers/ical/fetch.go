@@ -25,9 +25,8 @@ const (
 	maxBodyBytes   = 25 << 20
 	requestTimeout = 30 * time.Second
 
-	defaultTTL = time.Hour
-	minTTL     = 15 * time.Minute
-	maxTTL     = 24 * time.Hour
+	minTTL = 15 * time.Minute
+	maxTTL = 24 * time.Hour
 )
 
 var httpClient = &http.Client{Timeout: requestTimeout}
@@ -70,9 +69,9 @@ func normalizeURL(raw string) (string, error) {
 // cursor persists between syncs in the calendar sync_token so the next fetch can
 // be conditional and reuse the feed's published TTL.
 type cursor struct {
-	ETag         string `json:"etag,omitempty"`
-	LastModified string `json:"lastModified,omitempty"`
-	TTLSeconds   int64  `json:"ttlSeconds,omitempty"`
+	ETag                string `json:"etag,omitempty"`
+	LastModified        string `json:"lastModified,omitempty"`
+	PublishedTTLSeconds int64  `json:"publishedTtlSeconds,omitempty"`
 }
 
 func decodeCursor(token string) cursor {
@@ -92,12 +91,14 @@ func (c cursor) encode() string {
 	return string(data)
 }
 
-func (c cursor) ttl() time.Duration { return clampTTL(time.Duration(c.TTLSeconds) * time.Second) }
+func (c cursor) ttl() time.Duration {
+	return clampTTL(time.Duration(c.PublishedTTLSeconds) * time.Second)
+}
 
 func clampTTL(d time.Duration) time.Duration {
 	switch {
 	case d <= 0:
-		return defaultTTL
+		return 0
 	case d < minTTL:
 		return minTTL
 	case d > maxTTL:
@@ -153,9 +154,9 @@ func fetch(ctx context.Context, feedURL, username string, password []byte, prev 
 		name:  calendarName(doc),
 		color: icalconv.CalendarColor(doc),
 		cursor: cursor{
-			ETag:         resp.Header.Get("ETag"),
-			LastModified: resp.Header.Get("Last-Modified"),
-			TTLSeconds:   int64(feedTTL(doc).Seconds()),
+			ETag:                resp.Header.Get("ETag"),
+			LastModified:        resp.Header.Get("Last-Modified"),
+			PublishedTTLSeconds: int64(feedTTL(doc).Seconds()),
 		},
 	}, nil
 }
@@ -231,7 +232,7 @@ func feedTTL(doc *ical.Calendar) time.Duration {
 			return d
 		}
 	}
-	return defaultTTL
+	return 0
 }
 
 // parseISO8601Duration handles the iCalendar duration subset (PnW / PnDTnHnMnS).

@@ -6,6 +6,7 @@ import qs.DCommon.FileBrowser
 import qs.Services
 import qs.Widgets
 import qs.DCommon.Widgets
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: accountModal
@@ -218,7 +219,7 @@ FloatingWindow {
     readonly property real contentNaturalHeight: stepLoader.item ? stepLoader.item.contentHeight : 0
 
     title: I18n.tr("Add account", "account add modal window title")
-    minimumSize: Qt.size(560, 540)
+    minimumSize: WindowFit.minimumSize(accountModal, 560, 540)
     implicitWidth: Math.max(minimumSize.width, Theme.modalWidth(parentWindow, screen, 640))
     implicitHeight: Math.max(minimumSize.height, Theme.modalHeight(parentWindow, screen, Math.max(620, headerRow.height + Theme.spacingL * 2 + contentNaturalHeight)))
     color: Theme.windowSurface
