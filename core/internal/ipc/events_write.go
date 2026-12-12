@@ -10,6 +10,7 @@ import (
 	"github.com/duxlabs-dev/dux-calendar/core/ent"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/calendar"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/eventconv"
+	"github.com/duxlabs-dev/dux-calendar/core/internal/recurrence"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/rsvp"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/settings"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/tzcache"
@@ -707,9 +708,18 @@ func parseOccurrenceStart(raw string, allDay bool) (time.Time, error) {
 }
 
 func shiftSeriesTimes(ev calendar.Event, masterStart, occurrenceStart time.Time) calendar.Event {
+	delta := ev.Start.Sub(occurrenceStart)
 	duration := ev.End.Sub(ev.Start)
-	ev.Start = masterStart.Add(ev.Start.Sub(occurrenceStart))
+	ev.Start = masterStart.Add(delta)
 	ev.End = ev.Start.Add(duration)
+	if rec := ev.Recurrence; rec != nil && delta != 0 {
+		loc := recurrence.Location(ev.AllDay, ev.StartTimeZone, ev.Start)
+		rec.ExDate = recurrence.ShiftValues(rec.ExDate, delta, loc)
+		rec.RDate = recurrence.ShiftValues(rec.RDate, delta, loc)
+		for i, rule := range rec.RRule {
+			rec.RRule[i] = recurrence.ShiftRule(rule, delta, loc)
+		}
+	}
 	return ev
 }
 
