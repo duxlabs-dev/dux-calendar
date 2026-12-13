@@ -120,9 +120,10 @@ function moveFields(event, dayOffset, minuteOffset, accountKind) {
         "end": wireTime(shiftDateTime(event.end, dayOffset, minutes), event.allDay)
     }
     const recurring = (event.recurringId || "") !== "" || (event.recurrence || []).length > 0
-    if (recurring && supportsOccurrenceEdit(accountKind)) {
-        fields.scope = (event.recurrence || []).length > 0 ? "series" : "occurrence"
+    if (recurring) {
         fields.occurrenceStart = wireTime(event.originalStart || event.start, event.allDay)
+        if (supportsOccurrenceEdit(accountKind))
+            fields.scope = (event.recurrence || []).length > 0 ? "series" : "occurrence"
     }
     return fields
 }

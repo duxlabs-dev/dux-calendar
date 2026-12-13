@@ -36,18 +36,20 @@ const exception = {
     originalStart: '2026-06-08T09:00:00Z'
 };
 
-let fields = context.moveFields(master, 1, 0, 'google');
-assert.equal('scope' in fields, false, 'google master must not send scope');
-assert.equal('occurrenceStart' in fields, false, 'google master must not send occurrenceStart');
+for (const kind of ['google', 'microsoft', 'evolution']) {
+    let fields = context.moveFields(master, 1, 0, kind);
+    assert.equal('scope' in fields, false, kind + ' master must not send scope');
+    assert.equal(fields.occurrenceStart, '2026-06-01T09:00:00.000Z', kind + ' master keeps the occurrence anchor');
 
-fields = context.moveFields(master, 1, 0, 'local');
+    fields = context.moveFields(exception, 1, 0, kind);
+    assert.equal('scope' in fields, false, kind + ' exception must not send scope');
+    assert.equal(fields.occurrenceStart, '2026-06-08T09:00:00.000Z', kind + ' exception keeps the occurrence anchor');
+}
+
+let fields = context.moveFields(master, 1, 0, 'local');
 assert.equal(fields.scope, 'series', 'local master is a series edit');
 assert.equal(fields.occurrenceStart, '2026-06-01T09:00:00.000Z');
 
 fields = context.moveFields(exception, 1, 0, 'caldav');
 assert.equal(fields.scope, 'occurrence', 'caldav exception is an occurrence edit');
 assert.equal(fields.occurrenceStart, '2026-06-08T09:00:00.000Z', 'occurrenceStart uses originalStart');
-
-fields = context.moveFields(exception, 1, 0, 'google');
-assert.equal('scope' in fields, false, 'google exception must not send scope');
-assert.equal('occurrenceStart' in fields, false, 'google exception must not send occurrenceStart');
