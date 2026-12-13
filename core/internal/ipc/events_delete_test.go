@@ -233,6 +233,53 @@ func TestEventDeleteExceptionNonRemoverCancelsRow(t *testing.T) {
 	}
 }
 
+func TestEventDeleteExceptionNonRemoverWithoutMaster(t *testing.T) {
+	ctx := context.Background()
+	f := newIcsFixture(t, account.KindMicrosoft, false)
+
+	occ := time.Date(2026, 6, 8, 9, 0, 0, 0, time.UTC)
+	target, err := f.repo.UpsertEvent(ctx, repo.UpsertEventInput{
+		CalendarID: "cal", UID: "missing/" + exDateValue(occ, false), RecurringID: "missing",
+		OriginalStart: occ, Summary: "Orphan occurrence",
+		Start: occ.Add(time.Hour), End: occ.Add(2 * time.Hour),
+	})
+	require.NoError(t, err)
+	_, err = f.repo.FindEventByUID(ctx, "cal", "missing")
+	assert.True(t, repo.IsNotFound(err), "the fixture must not create a master")
+
+	provider := mocks.NewMockProvider(t)
+	provider.EXPECT().Close().Return(nil).Maybe()
+
+	var deleted []calendar.Event
+	provider.EXPECT().DeleteEvent(mock.Anything, mock.Anything, mock.Anything).
+		RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev calendar.Event) error {
+			deleted = append(deleted, ev)
+			return nil
+		}).Once()
+
+	f.register(t, calendar.AccountMicrosoft, provider)
+
+	resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
+		"id": target.ID,
+	}}, f.deps))
+
+	require.Len(t, deleted, 1, "the remote instance must be cancelled exactly once")
+	assert.Equal(t, target.UID, deleted[0].UID)
+
+	stored, err := f.repo.GetEvent(ctx, target.ID)
+	require.NoError(t, err, "the row stays as the cancellation marker")
+	assert.Equal(t, event.StatusCancelled, stored.Status)
+	assert.Equal(t, "missing", stored.RecurringID)
+
+	from := occ.Add(-time.Hour)
+	to := occ.Add(24 * time.Hour)
+	events, _, err := f.repo.ListEvents(ctx, repo.ListEventsParams{
+		Filter: repo.EventFilter{CalendarIDs: []string{"cal"}, From: &from, To: &to, IncludeRecurring: true},
+	})
+	require.NoError(t, err)
+	assert.Empty(t, events, "an orphan occurrence must not be listed")
+}
+
 func TestEventDeleteSeriesPromotesOverrides(t *testing.T) {
 	for _, tc := range []struct {
 		name        string
