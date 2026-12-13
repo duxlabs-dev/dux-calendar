@@ -12,6 +12,7 @@ import (
 
 	"github.com/duxlabs-dev/dux-calendar/core/ent"
 	"github.com/duxlabs-dev/dux-calendar/core/ent/account"
+	"github.com/duxlabs-dev/dux-calendar/core/ent/event"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/calendar"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/mocks"
 	"github.com/duxlabs-dev/dux-calendar/core/repo"
@@ -165,7 +166,7 @@ func TestEventDeleteExceptionIgnoresEditedStart(t *testing.T) {
 	require.NoError(t, err)
 }
 
-func TestEventDeleteExceptionNonRemoverDeletesRow(t *testing.T) {
+func TestEventDeleteExceptionNonRemoverCancelsRow(t *testing.T) {
 	for _, tc := range []struct {
 		name        string
 		accountKind account.Kind
@@ -190,6 +191,13 @@ func TestEventDeleteExceptionNonRemoverDeletesRow(t *testing.T) {
 					return nil
 				}).Once()
 
+			updated := false
+			provider.EXPECT().UpdateEvent(mock.Anything, mock.Anything, mock.Anything).
+				RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
+					updated = true
+					return ev, nil
+				}).Maybe()
+
 			f.register(t, tc.calKind, provider)
 
 			resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
@@ -198,13 +206,29 @@ func TestEventDeleteExceptionNonRemoverDeletesRow(t *testing.T) {
 
 			require.Len(t, deleted, 1, "the remote instance must be cancelled exactly once")
 			assert.Equal(t, series.target.UID, deleted[0].UID)
+			assert.False(t, updated, "the non-remover path must not rewrite the master")
 
-			_, err := f.repo.GetEvent(ctx, series.master.ID)
+			stored, err := f.repo.GetEvent(ctx, series.target.ID)
+			require.NoError(t, err, "the cancelled row stays as the suppression marker")
+			assert.Equal(t, event.StatusCancelled, stored.Status)
+			assert.Equal(t, "weekly", stored.RecurringID)
+			require.NotNil(t, stored.OriginalStart)
+			assert.True(t, stored.OriginalStart.Equal(series.occ))
+
+			_, err = f.repo.GetEvent(ctx, series.master.ID)
 			require.NoError(t, err, "the master must remain")
 			_, err = f.repo.GetEvent(ctx, series.other.ID)
 			require.NoError(t, err, "other exceptions must remain")
-			_, err = f.repo.GetEvent(ctx, series.target.ID)
-			assert.Error(t, err, "the deleted exception row must be gone")
+
+			from := series.occ.Add(-time.Hour)
+			to := series.occ.Add(24 * time.Hour)
+			events, _, err := f.repo.ListEvents(ctx, repo.ListEventsParams{
+				Filter: repo.EventFilter{CalendarIDs: []string{"cal"}, From: &from, To: &to, IncludeRecurring: true},
+			})
+			require.NoError(t, err)
+			for _, e := range events {
+				assert.False(t, e.Start.UTC().Equal(series.occ), "the cancelled occurrence must not be expanded: %s", e.Summary)
+			}
 		})
 	}
 }

@@ -440,13 +440,15 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 }
 
 // deleteEventInstance cancels one remote instance on a provider without
-// RECURRENCE-ID overrides and drops its local row.
+// RECURRENCE-ID overrides and keeps its row as a cancelled suppression marker.
 func deleteEventInstance(ctx context.Context, w *ConnWriter, req Request, deps Deps, provider calendar.Provider, domCal calendar.Calendar, entEv *ent.Event) {
 	if err := provider.DeleteEvent(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
 		w.RespondError(req.ID, fmt.Sprintf("delete event: %v", err))
 		return
 	}
-	if err := deps.Repo.DeleteEvent(ctx, entEv.ID); err != nil {
+	ev := eventconv.FromEnt(entEv)
+	ev.Status = calendar.EventCancelled
+	if _, err := persistEvent(ctx, deps, domCal.ID, &ev); err != nil {
 		w.RespondError(req.ID, err.Error())
 		return
 	}
