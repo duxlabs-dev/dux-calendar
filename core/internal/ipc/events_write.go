@@ -298,7 +298,17 @@ func handleEventDelete(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	calendarID := entEv.Edges.Calendar.ID
 
 	if entEv.RecurringID != "" {
-		deleteEventException(ctx, w, req, deps, entEv, calendarID)
+		provider, domCal, err := providerForCalendar(ctx, deps, calendarID)
+		if err != nil {
+			w.RespondError(req.ID, err.Error())
+			return
+		}
+		defer provider.Close()
+		if remover, ok := provider.(calendar.OccurrenceRemover); ok {
+			deleteEventException(ctx, w, req, deps, provider, domCal, entEv, remover)
+		} else {
+			deleteEventInstance(ctx, w, req, deps, provider, domCal, entEv)
+		}
 		return
 	}
 
@@ -388,8 +398,8 @@ func supportsOverrides(provider calendar.Provider) bool {
 }
 
 // deleteEventException drops one override, adds its EXDATE to the master, and deletes only that row.
-func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps Deps, entEv *ent.Event, calendarID string) {
-	master, err := deps.Repo.FindEventByUID(ctx, calendarID, entEv.RecurringID)
+func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps Deps, provider calendar.Provider, domCal calendar.Calendar, entEv *ent.Event, remover calendar.OccurrenceRemover) {
+	master, err := deps.Repo.FindEventByUID(ctx, domCal.ID, entEv.RecurringID)
 	if err != nil {
 		w.RespondError(req.ID, err.Error())
 		return
@@ -399,21 +409,14 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 		occStart = *entEv.OriginalStart
 	}
 
-	provider, domCal, err := providerForCalendar(ctx, deps, calendarID)
-	if err != nil {
-		w.RespondError(req.ID, err.Error())
-		return
-	}
-	defer provider.Close()
-
 	ev := eventconv.FromEnt(master)
 	if ev.Recurrence == nil || len(ev.Recurrence.RRule)+len(ev.Recurrence.RDate) == 0 {
 		w.RespondError(req.ID, "event is not recurring")
 		return
 	}
 
-	if err := removeExceptionInstance(ctx, provider, domCal, entEv); err != nil {
-		w.RespondError(req.ID, err.Error())
+	if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
+		w.RespondError(req.ID, fmt.Sprintf("remove occurrence override: %v", err))
 		return
 	}
 
@@ -432,22 +435,24 @@ func deleteEventException(ctx context.Context, w *ConnWriter, req Request, deps 
 		return
 	}
 
-	publishEventsChanged(deps, calendarID)
+	publishEventsChanged(deps, domCal.ID)
 	w.Respond(req.ID, map[string]any{"deleted": true})
 }
 
-// removeExceptionInstance drops the remote copy of one exception.
-func removeExceptionInstance(ctx context.Context, provider calendar.Provider, domCal calendar.Calendar, entEv *ent.Event) error {
-	if remover, ok := provider.(calendar.OccurrenceRemover); ok {
-		if err := remover.RemoveEventOccurrence(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
-			return fmt.Errorf("remove occurrence override: %v", err)
-		}
-		return nil
-	}
+// deleteEventInstance cancels one remote instance on a provider without
+// RECURRENCE-ID overrides and drops its local row.
+func deleteEventInstance(ctx context.Context, w *ConnWriter, req Request, deps Deps, provider calendar.Provider, domCal calendar.Calendar, entEv *ent.Event) {
 	if err := provider.DeleteEvent(ctx, domCal, eventconv.FromEnt(entEv)); err != nil {
-		return fmt.Errorf("delete occurrence: %v", err)
+		w.RespondError(req.ID, fmt.Sprintf("delete event: %v", err))
+		return
 	}
-	return nil
+	if err := deps.Repo.DeleteEvent(ctx, entEv.ID); err != nil {
+		w.RespondError(req.ID, err.Error())
+		return
+	}
+
+	publishEventsChanged(deps, domCal.ID)
+	w.Respond(req.ID, map[string]any{"deleted": true})
 }
 
 // deleteEventOccurrence adds an EXDATE to the master for one occurrence and updates it.

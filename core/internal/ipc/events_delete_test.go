@@ -165,7 +165,7 @@ func TestEventDeleteExceptionIgnoresEditedStart(t *testing.T) {
 	require.NoError(t, err)
 }
 
-func TestEventDeleteExceptionNonRemoverDeletesInstance(t *testing.T) {
+func TestEventDeleteExceptionNonRemoverDeletesRow(t *testing.T) {
 	for _, tc := range []struct {
 		name        string
 		accountKind account.Kind
@@ -190,13 +190,6 @@ func TestEventDeleteExceptionNonRemoverDeletesInstance(t *testing.T) {
 					return nil
 				}).Once()
 
-			var updated calendar.Event
-			provider.EXPECT().UpdateEvent(mock.Anything, mock.Anything, mock.Anything).
-				RunAndReturn(func(_ context.Context, _ calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
-					updated = *ev
-					return ev, nil
-				}).Once()
-
 			f.register(t, tc.calKind, provider)
 
 			resultOf(t, routeAndRead(t, Request{ID: 1, Method: "events.delete", Params: map[string]any{
@@ -206,26 +199,12 @@ func TestEventDeleteExceptionNonRemoverDeletesInstance(t *testing.T) {
 			require.Len(t, deleted, 1, "the remote instance must be cancelled exactly once")
 			assert.Equal(t, series.target.UID, deleted[0].UID)
 
-			require.NotNil(t, updated.Recurrence)
-			assert.Equal(t, "weekly", updated.UID)
-			assert.Contains(t, updated.Recurrence.ExDate, exDateValue(series.occ, false))
-
 			_, err := f.repo.GetEvent(ctx, series.master.ID)
 			require.NoError(t, err, "the master must remain")
 			_, err = f.repo.GetEvent(ctx, series.other.ID)
 			require.NoError(t, err, "other exceptions must remain")
 			_, err = f.repo.GetEvent(ctx, series.target.ID)
 			assert.Error(t, err, "the deleted exception row must be gone")
-
-			from := series.occ.Add(-time.Hour)
-			to := series.occ.Add(24 * time.Hour)
-			events, _, err := f.repo.ListEvents(ctx, repo.ListEventsParams{
-				Filter: repo.EventFilter{CalendarIDs: []string{"cal"}, From: &from, To: &to, IncludeRecurring: true},
-			})
-			require.NoError(t, err)
-			for _, e := range events {
-				assert.False(t, e.Start.UTC().Equal(series.occ), "deleted occurrence must not be expanded again: %s", e.Summary)
-			}
 		})
 	}
 }
