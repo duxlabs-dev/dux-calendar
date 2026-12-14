@@ -86,6 +86,7 @@ modules:
       - -DSERVICE_NOTIFICATIONS=OFF
       - -DBLUETOOTH=OFF
       - -DNETWORK=OFF
+      - -DCRASH_HANDLER=OFF
     sources:
       - type: git
         url: https://github.com/duxlabs-dev/dux-qt-base.git

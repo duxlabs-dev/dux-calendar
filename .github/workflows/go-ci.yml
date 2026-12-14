@@ -102,4 +102,4 @@ jobs:
           cache-dependency-path: core/go.sum
 
       - name: Build
-        run: make build
+        run: make build QTBASE=0

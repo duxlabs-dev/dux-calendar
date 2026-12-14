@@ -33,6 +33,11 @@ ASSETS_DIR=assets
 DESKTOP_ID=dev.duxlabs.calendar
 ASSET_INSTALL=PREFIX="$(PREFIX)" DESTDIR="$(DESTDIR)" DATA_DIR="$(DATA_DIR)" APPLICATIONS_DIR="$(APPLICATIONS_DIR)" ICON_DIR="$(ICON_DIR)" METAINFO_DIR="$(METAINFO_DIR)" sh scripts/install-assets.sh
 
+# Embed the dux-qt-base runtime when none is installed, so a plain `make` always starts.
+# QTBASE=0 or QTBASE=1 forces either way.
+QTBASE ?= $(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -F libdux-qt-base.so.0),0,1)
+export QTBASE
+
 .PHONY: all build dev run clean test fmt vet migrate migrate-checksum update-common update-qtbase i18n-extract i18n-local i18n-test i18n-push i18n-sync i18n-check install install-bin install-icon install-desktop install-systemd uninstall uninstall-bin uninstall-shell uninstall-icon uninstall-desktop uninstall-systemd flatpak-build flatpak-run flatpak-lint flatpak-modules help
 
 FLATPAK_ID=com.danklinux.dankcalendar
@@ -174,6 +179,7 @@ uninstall: uninstall-desktop uninstall-icon uninstall-shell uninstall-bin uninst
 help:
 	@echo "Build:"
 	@echo "  build              - Build the dcal binary (release flags)"
+	@echo "                       embeds the dux-qt-base runtime when none is installed (QTBASE=0/1 to force)"
 	@echo "  dev                - Fast development build"
 	@echo "  run                - Build and run against the in-repo quickshell config"
 	@echo "  clean / test / fmt / vet"
