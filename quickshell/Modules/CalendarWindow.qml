@@ -671,8 +671,10 @@ FloatingWindow {
                 }
                 {
                     const selected = eventSelection.events();
-                    if (selected.length > 0)
+                    if (selected.length > 0) {
                         eventMenu.showForEvent(selected[0], focusScope, focusScope.width / 2, focusScope.height / 2);
+                        eventMenu.highlightEdge(false);
+                    }
                 }
                 break;
             case Qt.Key_Slash:
