@@ -642,7 +642,8 @@ Item {
 
                                     function openMenu(x, y) {
                                         root.actionCalendar = modelData;
-                                        calendarMenu.show(calRow, x, y);
+                                        const point = calRow.mapToItem(root, x, y);
+                                        calendarMenu.openAt(point.x, point.y);
                                     }
 
                                     Row {
@@ -907,7 +908,8 @@ Item {
 
                             function openMenu(x, y) {
                                 root.actionAccount = modelData;
-                                accountMenu.show(accRow, x, y);
+                                const point = accRow.mapToItem(root, x, y);
+                                accountMenu.openAt(point.x, point.y);
                             }
 
                             MouseArea {
@@ -1035,57 +1037,44 @@ Item {
         }
     }
 
-    DankPopupMenu {
+    DMenu {
         id: calendarMenu
-        items: {
-            const cal = root.actionCalendar;
-            if (!cal)
-                return [];
-            const entries = [
-                {
-                    id: "toggle",
-                    label: cal.hidden ? I18n.tr("Show", "calendar context menu action to show a hidden calendar") : I18n.tr("Hide", "calendar context menu action to hide a calendar"),
-                    icon: cal.hidden ? "visibility" : "visibility_off"
-                },
-                {
-                    id: "rename",
-                    label: I18n.tr("Rename…", "calendar context menu action to rename a calendar"),
-                    icon: "edit"
-                }
-            ];
-            if (cal.accountKind !== "local") {
-                entries.push({
-                    id: "sync",
-                    label: cal.syncDisabled ? I18n.tr("Enable sync", "calendar context menu action to resume syncing a calendar") : I18n.tr("Disable sync", "calendar context menu action to stop syncing a calendar"),
-                    icon: cal.syncDisabled ? "cloud" : "cloud_off"
-                });
-            }
-            entries.push({
-                id: "delete",
-                label: I18n.tr("Delete…", "calendar context menu action to delete a calendar"),
-                icon: "delete_outline",
-                danger: true
-            });
-            return entries;
-        }
-        onTriggered: itemId => {
-            const cal = root.actionCalendar;
-            if (!cal)
+
+        readonly property var calendar: root.actionCalendar
+        readonly property bool calendarHidden: !!calendar && calendar.hidden
+        readonly property bool syncDisabled: !!calendar && calendar.syncDisabled
+
+        function pick(action) {
+            close();
+            if (!calendar)
                 return;
-            switch (itemId) {
-            case "toggle":
-                DankCalService.setCalendarHidden(cal.id, !cal.hidden);
-                break;
-            case "sync":
-                DankCalService.setCalendarSyncDisabled(cal.id, !cal.syncDisabled);
-                break;
-            case "rename":
-                root.openRenameCalendar(cal);
-                break;
-            case "delete":
-                root.confirmDeleteCalendar(cal);
-                break;
-            }
+            action(calendar);
+        }
+
+        DMenuItem {
+            text: calendarMenu.calendarHidden ? I18n.tr("Show", "calendar context menu action to show a hidden calendar") : I18n.tr("Hide", "calendar context menu action to hide a calendar")
+            iconName: calendarMenu.calendarHidden ? "visibility" : "visibility_off"
+            onClicked: calendarMenu.pick(cal => DankCalService.setCalendarHidden(cal.id, !cal.hidden))
+        }
+
+        DMenuItem {
+            text: I18n.tr("Rename…", "calendar context menu action to rename a calendar")
+            iconName: "edit"
+            onClicked: calendarMenu.pick(cal => root.openRenameCalendar(cal))
+        }
+
+        DMenuItem {
+            visible: !!calendarMenu.calendar && calendarMenu.calendar.accountKind !== "local"
+            text: calendarMenu.syncDisabled ? I18n.tr("Enable sync", "calendar context menu action to resume syncing a calendar") : I18n.tr("Disable sync", "calendar context menu action to stop syncing a calendar")
+            iconName: calendarMenu.syncDisabled ? "cloud" : "cloud_off"
+            onClicked: calendarMenu.pick(cal => DankCalService.setCalendarSyncDisabled(cal.id, !cal.syncDisabled))
+        }
+
+        DMenuItem {
+            text: I18n.tr("Delete…", "calendar context menu action to delete a calendar")
+            iconName: "delete_outline"
+            danger: true
+            onClicked: calendarMenu.pick(cal => root.confirmDeleteCalendar(cal))
         }
     }
 
@@ -1117,54 +1106,46 @@ Item {
         }
     }
 
-    DankPopupMenu {
+    DMenu {
         id: accountMenu
-        items: {
-            const entries = [];
-            if (root.actionAccount && root.actionAccount.needsReauth === true)
-                entries.push({
-                    id: "reauth",
-                    label: I18n.tr("Reconnect", "account context menu action to re-authorize the account"),
-                    icon: "login"
-                });
-            if (root.actionAccount && root.actionAccount.kind === "local")
-                entries.push({
-                    id: "newCalendar",
-                    label: I18n.tr("New calendar…", "account context menu action to create a calendar in a local folder"),
-                    icon: "create_new_folder"
-                });
-            entries.push({
-                id: "sync",
-                label: I18n.tr("Sync now", "account context menu action to sync the account"),
-                icon: "refresh"
-            });
-            entries.push({
-                id: "remove",
-                label: I18n.tr("Remove…", "account context menu action to remove the account"),
-                icon: "delete_outline",
-                danger: true
-            });
-            return entries;
-        }
-        onTriggered: itemId => {
-            const acc = root.actionAccount;
-            if (!acc)
+
+        readonly property var account: root.actionAccount
+
+        function pick(action) {
+            close();
+            if (!account)
                 return;
-            switch (itemId) {
-            case "reauth":
-                DankCalService.reconnectAccount(acc);
-                break;
-            case "newCalendar":
+            action(account);
+        }
+
+        DMenuItem {
+            visible: !!accountMenu.account && accountMenu.account.needsReauth === true
+            text: I18n.tr("Reconnect", "account context menu action to re-authorize the account")
+            iconName: "login"
+            onClicked: accountMenu.pick(acc => DankCalService.reconnectAccount(acc))
+        }
+
+        DMenuItem {
+            visible: !!accountMenu.account && accountMenu.account.kind === "local"
+            text: I18n.tr("New calendar…", "account context menu action to create a calendar in a local folder")
+            iconName: "create_new_folder"
+            onClicked: accountMenu.pick(acc => {
                 newCalendarLoader.active = true;
                 newCalendarLoader.item.show(acc);
-                break;
-            case "sync":
-                DankCalService.refreshAccount(acc.id);
-                break;
-            case "remove":
-                root.confirmRemoveAccount(acc);
-                break;
-            }
+            })
+        }
+
+        DMenuItem {
+            text: I18n.tr("Sync now", "account context menu action to sync the account")
+            iconName: "refresh"
+            onClicked: accountMenu.pick(acc => DankCalService.refreshAccount(acc.id))
+        }
+
+        DMenuItem {
+            text: I18n.tr("Remove…", "account context menu action to remove the account")
+            iconName: "delete_outline"
+            danger: true
+            onClicked: accountMenu.pick(acc => root.confirmRemoveAccount(acc))
         }
     }
 
