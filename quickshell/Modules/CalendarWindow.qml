@@ -14,6 +14,17 @@ FloatingWindow {
     signal hideRequested
 
     property bool isCompactMode: width < 760
+    readonly property string windowLayout: SettingsData.effectiveWindowLayout
+    readonly property real chromeHeight: {
+        switch (windowLayout) {
+        case "handle":
+            return handleLoader.height;
+        case "hidden":
+            return Theme.windowInset;
+        default:
+            return header.height;
+        }
+    }
     property bool menuVisible: false
     property string currentView: SettingsData.lastView
     onMaximizedChanged: focusScope.forceActiveFocus()
@@ -287,6 +298,13 @@ FloatingWindow {
         openCreateEvent();
     }
 
+    function openWindowMenu(item, x, y) {
+        windowMenuLoader.active = true;
+        const menu = windowMenuLoader.item as DMenu;
+        const at = item.mapToItem(focusScope, x, y);
+        menu.openAt(I18n.isRtl ? at.x - menu.width : at.x, at.y);
+    }
+
     function requestClose() {
         switch (SettingsData.closeBehavior) {
         case "quit":
@@ -464,7 +482,13 @@ FloatingWindow {
             onActivated: window.openSearch()
         }
 
+        // Keys, not a Shortcut: the settings window's Ctrl+Q would make it ambiguous.
         Keys.onPressed: event => {
+            if (event.key === Qt.Key_Q && event.modifiers === Qt.ControlModifier) {
+                window.requestClose();
+                event.accepted = true;
+                return;
+            }
             if (helpOverlay.visible) {
                 switch (event.key) {
                 case Qt.Key_Escape:
@@ -708,23 +732,37 @@ FloatingWindow {
             event.accepted = true;
         }
 
-        Column {
+        Item {
             anchors.fill: parent
-            spacing: 0
 
             DWindowHeader {
                 id: header
-                width: parent.width
+                anchors.left: parent.left
+                anchors.right: parent.right
                 z: 10
+                visible: window.windowLayout === "integrated"
                 controls: windowControls
                 title: I18n.tr("Calendar", "main window title bar text")
                 onCloseRequested: window.requestClose()
             }
 
+            // Under a handle too: the band beside its grip still moves the window.
+            Loader {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: window.chromeHeight
+                active: window.windowLayout !== "integrated"
+                sourceComponent: DWindowDragArea {
+                    id: insetDrag
+                    controls: windowControls
+                    onMenuRequested: at => window.openWindowMenu(insetDrag, at.x, at.y)
+                }
+            }
+
             Item {
                 id: bodyArea
-                width: parent.width
-                height: parent.height - header.height
+                anchors.fill: parent
+                anchors.topMargin: window.chromeHeight
                 clip: true
 
                 readonly property real minSidebarWidth: 200
@@ -879,6 +917,8 @@ FloatingWindow {
                         onEventRescheduleRequested: (ev, dayOffset, minuteOffset) => window.requestEventShift(ev, dayOffset, minuteOffset)
                         onTaskClicked: task => window.openTaskDetails(task)
                         onCreateTaskRequested: window.openCreateTask()
+                        windowDragControls: window.windowLayout === "integrated" ? null : windowControls
+                        onWindowMenuRequested: (item, x, y) => window.openWindowMenu(item, x, y)
                     }
                 }
             }
@@ -910,6 +950,48 @@ FloatingWindow {
     FloatingWindowControls {
         id: windowControls
         targetWindow: window
+    }
+
+    // After the resize edges, so the top edge under the grip moves the window instead.
+    Loader {
+        id: handleLoader
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        active: window.windowLayout === "handle"
+        height: active ? implicitHeight : 0
+        sourceComponent: DWindowHandle {
+            controls: windowControls
+            onCloseRequested: window.requestClose()
+        }
+    }
+
+    // The window menu of the inset band and toolbar, built on first right-click.
+    Loader {
+        id: windowMenuLoader
+        active: false
+        sourceComponent: DMenu {
+            id: windowMenu
+            parent: focusScope
+
+            DMenuItem {
+                visible: windowControls.canMaximize
+                iconName: window.maximized ? "fullscreen_exit" : "fullscreen"
+                text: window.maximized ? I18n.tr("Restore", "window handle menu item") : I18n.tr("Maximize", "window handle menu item")
+                onClicked: {
+                    windowMenu.close();
+                    windowControls.tryToggleMaximize();
+                }
+            }
+
+            DMenuItem {
+                iconName: "close"
+                text: I18n.tr("Close", "window handle menu item that closes the window")
+                onClicked: {
+                    windowMenu.close();
+                    window.requestClose();
+                }
+            }
+        }
     }
 
     Loader {

@@ -554,7 +554,8 @@ FloatingWindow {
             DActionButton {
                 visible: !eventModal.editMode && !eventModal.event.readOnly && !!eventModal.event.id
                 iconName: "edit"
-                buttonSize: Theme.buttonHeightXXS
+                buttonSize: Theme.buttonHeightXS
+                iconSize: Theme.iconSizeSmall
                 Accessible.name: I18n.tr("Edit", "event details button to start editing")
                 onClicked: eventModal.beginEdit()
             }
@@ -580,7 +581,8 @@ FloatingWindow {
             DActionButton {
                 visible: !eventModal.editMode && !eventModal.event.readOnly && !!eventModal.event.id && !eventModal.confirmDelete
                 iconName: "delete_outline"
-                buttonSize: Theme.buttonHeightXXS
+                buttonSize: Theme.buttonHeightXS
+                iconSize: Theme.iconSizeSmall
                 iconColor: Theme.error
                 Accessible.name: I18n.tr("Delete", "event details button to delete the event")
                 onClicked: eventModal.removeEvent()

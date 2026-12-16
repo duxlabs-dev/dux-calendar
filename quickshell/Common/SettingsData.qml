@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Common
+import "../DCommon/Common/WindowLayout.js" as WindowLayout
 
 Singleton {
     id: root
@@ -75,6 +76,9 @@ Singleton {
     // "primary" | "secondary" | "outline" | "surfaceText"
     property alias focusRingColor: adapter.focusRingColor
     property alias windowTitleBars: adapter.windowTitleBars
+    // "integrated" | "handle" | "hidden"
+    property alias windowLayout: adapter.windowLayout
+    readonly property string effectiveWindowLayout: WindowLayout.effective(windowLayout, windowTitleBars)
     property alias floatingWindowTransparency: adapter.floatingWindowTransparency
     property alias floatingWindowForegroundLayers: adapter.floatingWindowForegroundLayers
     property alias floatingWindowForegroundTransparency: adapter.floatingWindowForegroundTransparency
@@ -269,6 +273,7 @@ Singleton {
             property real focusRingWidth: 1.5
             property string focusRingColor: "primary"
             property bool windowTitleBars: true
+            property string windowLayout: "integrated"
             property real floatingWindowTransparency: 1.0
             property bool floatingWindowForegroundLayers: true
             property real floatingWindowForegroundTransparency: 1.0

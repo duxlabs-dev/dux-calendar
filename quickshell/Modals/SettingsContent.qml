@@ -6,6 +6,7 @@ import qs.Services
 import qs.Widgets
 import qs.DCommon.Widgets
 import qs.DCommon.Common as DC
+import qs.DCommon.Settings as DSettings
 
 Item {
     id: root
@@ -14,6 +15,7 @@ Item {
     property var hostWindow: null
     property real windowButtonsReserve: 0
     property FloatingWindowControls windowDragControls: null
+    readonly property real headerHeight: pageHeader.height
 
     readonly property var colorSourceOptions: [
         {
@@ -934,10 +936,24 @@ Item {
 
                 title: I18n.tr("Windows", "appearance settings section label")
                 SettingsToggleRow {
-                    text: I18n.tr("Title bars", "window title bars toggle label")
-                    description: I18n.tr("Off lets the compositor decorate windows. Open windows update when reopened.", "window title bars toggle description")
-                    checked: SettingsData.windowTitleBars
-                    onToggled: checked => SettingsData.windowTitleBars = checked
+                    text: I18n.tr("Compositor title bars", "toggle: the compositor decorates the app's windows instead of the app")
+                    description: I18n.tr("Applies once the window is reopened.", "compositor title bars toggle description")
+                    checked: !SettingsData.windowTitleBars
+                    onToggled: checked => SettingsData.windowTitleBars = !checked
+                }
+
+                SettingsRow {
+                    title: I18n.tr("Layout", "noun, settings section title for arrangement options")
+                    subtitle: SettingsData.windowTitleBars ? "" : I18n.tr("Unavailable while compositor title bars are on.", "window layout picker, disabled reason")
+                    enabled: SettingsData.windowTitleBars
+
+                    body: DSettings.SettingsWindowLayoutPicker {
+                        value: SettingsData.windowLayout
+                        hiddenDescription: I18n.tr("No title area, close with Ctrl+Q", "window layout description")
+                        paneColor: Theme.floatingWindowPaneSurface
+                        sidebarColor: "transparent"
+                        onChosen: value => SettingsData.windowLayout = value
+                    }
                 }
 
                 SettingsSliderRow {

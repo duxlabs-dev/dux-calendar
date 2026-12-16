@@ -9,7 +9,9 @@ FloatingWindow {
     id: settingsModal
 
     property int currentTabIndex: 0
-    property bool isCompactMode: width < 640
+    property bool isCompactMode: width < SettingsMetrics.compactBreakpoint
+    // Narrow windows keep the full header for the menu button.
+    readonly property string windowLayout: isCompactMode ? "integrated" : SettingsData.effectiveWindowLayout
     property bool menuVisible: false
 
     signal addAccountRequested
@@ -49,6 +51,11 @@ FloatingWindow {
         LayoutMirroring.childrenInherit: true
 
         Keys.onPressed: event => {
+            if (event.key === Qt.Key_Q && event.modifiers === Qt.ControlModifier) {
+                settingsModal.hide();
+                event.accepted = true;
+                return;
+            }
             if (event.key === Qt.Key_Escape) {
                 if (!sidebar.clearHighlight())
                     settingsModal.hide();
@@ -79,7 +86,11 @@ FloatingWindow {
 
         Column {
             anchors.fill: parent
-            topPadding: header.integrated ? 0 : header.height
+            topPadding: {
+                if (settingsModal.isCompactMode)
+                    return header.height;
+                return handleLoader.height;
+            }
             spacing: 0
 
             Item {
@@ -130,36 +141,47 @@ FloatingWindow {
                     }
 
                     SettingsContent {
+                        id: content
                         anchors.fill: parent
                         anchors.leftMargin: SettingsMetrics.panePadding
                         anchors.rightMargin: SettingsMetrics.panePadding
                         currentIndex: settingsModal.currentTabIndex
                         hostWindow: settingsModal
                         windowButtonsReserve: header.ownsPageHeader ? header.buttonsReserve : 0
-                        windowDragControls: header.ownsPageHeader ? windowControls : null
+                        windowDragControls: header.ownsPageHeader || settingsModal.windowLayout !== "integrated" ? windowControls : null
                         onAddAccountRequested: settingsModal.addAccountRequested()
                     }
                 }
             }
         }
 
+        DWindowDragArea {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: handleLoader.height
+            controls: windowControls
+        }
+
         DWindowHeader {
             id: header
 
             readonly property bool integrated: !settingsModal.isCompactMode
-            readonly property bool ownsPageHeader: integrated && !compositorDecorated
+            readonly property bool ownsPageHeader: integrated && settingsModal.windowLayout === "integrated" && !compositorDecorated
 
             anchors.right: parent.right
+            buttonsOnly: integrated
             width: integrated ? buttonsReserve : parent.width
+            height: integrated ? content.headerHeight : implicitHeight
             visible: !integrated || ownsPageHeader
             controls: windowControls
-            title: integrated ? "" : I18n.tr("Settings", "settings window header title")
+            title: I18n.tr("Settings", "settings window header title")
             onCloseRequested: settingsModal.hide()
 
             DActionButton {
                 visible: settingsModal.isCompactMode
                 iconName: "menu"
-                buttonSize: Theme.buttonHeightXXS
+                buttonSize: Theme.buttonHeightXS
+                iconSize: Theme.iconSizeSmall
                 Accessible.name: I18n.tr("Menu", "settings header button that shows the section list on narrow windows")
                 onClicked: settingsModal.menuVisible = !settingsModal.menuVisible
             }
@@ -169,6 +191,19 @@ FloatingWindow {
     FloatingWindowControls {
         id: windowControls
         targetWindow: settingsModal
+    }
+
+    // After the resize edges, so the top edge under the grip moves the window instead.
+    Loader {
+        id: handleLoader
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        active: settingsModal.windowLayout === "handle"
+        height: active ? implicitHeight : 0
+        sourceComponent: DWindowHandle {
+            controls: windowControls
+            onCloseRequested: settingsModal.hide()
+        }
     }
 
     Toast {
