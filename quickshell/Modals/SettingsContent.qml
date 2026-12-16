@@ -15,6 +15,8 @@ Item {
     property var hostWindow: null
     property real windowButtonsReserve: 0
     property FloatingWindowControls windowDragControls: null
+    property bool backButtonVisible: false
+    property bool menuButtonVisible: false
     readonly property real headerHeight: pageHeader.height
 
     readonly property var colorSourceOptions: [
@@ -52,6 +54,8 @@ Item {
     ]
 
     signal addAccountRequested
+    signal backRequested
+    signal menuRequested
 
     // Maps comma-joined backend sync-notice codes to a per-account hint shown when
     // an account partially degrades (e.g. Tasks API disabled, calendars still OK).
@@ -339,9 +343,34 @@ Item {
         anchors.top: parent.top
         height: Math.max(SettingsMetrics.pageHeaderHeight, pageHeading.implicitHeight + Theme.spacingM * 2)
 
+        Row {
+            id: headerButtons
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: Theme.spacingXS
+            visible: root.backButtonVisible || root.menuButtonVisible
+
+            DActionButton {
+                visible: root.backButtonVisible
+                iconName: "arrow_back"
+                buttonSize: Theme.buttonHeightS
+                tooltipText: I18n.tr("Close Settings", "tooltip on the button leaving settings")
+                onClicked: root.backRequested()
+            }
+
+            DActionButton {
+                visible: root.menuButtonVisible
+                iconName: "menu"
+                buttonSize: Theme.buttonHeightS
+                Accessible.name: I18n.tr("Menu", "settings header button that shows the section list on narrow windows")
+                onClicked: root.menuRequested()
+            }
+        }
+
         StyledText {
             id: pageHeading
-            anchors.left: parent.left
+            anchors.left: headerButtons.visible ? headerButtons.right : parent.left
+            anchors.leftMargin: headerButtons.visible ? Theme.spacingS : 0
             anchors.right: parent.right
             anchors.rightMargin: Math.max(0, root.windowButtonsReserve - SettingsMetrics.panePadding)
             anchors.verticalCenter: parent.verticalCenter
@@ -935,6 +964,12 @@ Item {
             SettingsCard {
 
                 title: I18n.tr("Windows", "appearance settings section label")
+                DSettings.SettingsWindowModeRow {
+                    size: "small"
+                    value: SettingsData.settingsWindow
+                    onValueSelected: value => SettingsData.settingsWindow = value
+                }
+
                 SettingsToggleRow {
                     text: I18n.tr("Compositor title bars", "toggle: the compositor decorates the app's windows instead of the app")
                     description: I18n.tr("Applies once the window is reopened.", "compositor title bars toggle description")

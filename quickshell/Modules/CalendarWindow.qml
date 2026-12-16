@@ -27,8 +27,14 @@ FloatingWindow {
     }
     property bool menuVisible: false
     property string currentView: SettingsData.lastView
+    property bool settingsOpen: false
+    property int settingsTab: 0
+    readonly property bool settingsPopout: SettingsData.settingsWindow === "window"
+    readonly property bool inlineSettingsOpen: settingsOpen && !settingsPopout
+    readonly property bool popoutSettingsOpen: settingsOpen && settingsPopout
     onMaximizedChanged: focusScope.forceActiveFocus()
     onCurrentViewChanged: {
+        closeInlineSettings();
         SettingsData.lastView = currentView;
         rangeAnchorTime = 0;
         displayDate = alignedDisplayDate(displayDate);
@@ -317,8 +323,13 @@ FloatingWindow {
     }
 
     function openSettings() {
-        settingsLoader.active = true;
-        settingsLoader.item.show();
+        settingsOpen = true;
+    }
+
+    function closeInlineSettings() {
+        if (!inlineSettingsOpen)
+            return;
+        settingsOpen = false;
     }
 
     function openAddAccount() {
@@ -425,6 +436,7 @@ FloatingWindow {
     }
 
     function goToEvent(event) {
+        closeInlineSettings();
         displayDate = alignedDisplayDate(event.start);
         selectedDate = event.start;
         openEventDetails(event);
@@ -478,6 +490,7 @@ FloatingWindow {
         Component.onCompleted: forceActiveFocus()
 
         Shortcut {
+            enabled: !window.inlineSettingsOpen
             sequences: [StandardKey.Find]
             onActivated: window.openSearch()
         }
@@ -486,6 +499,25 @@ FloatingWindow {
         Keys.onPressed: event => {
             if (event.key === Qt.Key_Q && event.modifiers === Qt.ControlModifier) {
                 window.requestClose();
+                event.accepted = true;
+                return;
+            }
+            if (window.inlineSettingsOpen) {
+                switch (event.key) {
+                case Qt.Key_Escape:
+                    window.settingsOpen = false;
+                    break;
+                case Qt.Key_Comma:
+                    if (event.modifiers !== Qt.ControlModifier) {
+                        event.accepted = false;
+                        return;
+                    }
+                    window.settingsOpen = false;
+                    break;
+                default:
+                    event.accepted = false;
+                    return;
+                }
                 event.accepted = true;
                 return;
             }
@@ -742,7 +774,7 @@ FloatingWindow {
                 z: 10
                 visible: window.windowLayout === "integrated"
                 controls: windowControls
-                title: I18n.tr("Calendar", "main window title bar text")
+                title: window.inlineSettingsOpen ? I18n.tr("Settings", "settings window header title") : I18n.tr("Calendar", "main window title bar text")
                 onCloseRequested: window.requestClose()
             }
 
@@ -764,6 +796,7 @@ FloatingWindow {
                 anchors.fill: parent
                 anchors.topMargin: window.chromeHeight
                 clip: true
+                visible: !window.inlineSettingsOpen
 
                 readonly property real minSidebarWidth: 200
                 readonly property real maxSidebarWidth: Math.max(minSidebarWidth, width - 360)
@@ -922,6 +955,27 @@ FloatingWindow {
                     }
                 }
             }
+
+            Loader {
+                id: inlineSettingsLoader
+                anchors.fill: bodyArea
+                active: window.inlineSettingsOpen
+                onLoaded: item.forceActiveFocus()
+                onActiveChanged: {
+                    if (active || window.popoutSettingsOpen)
+                        return;
+                    focusScope.forceActiveFocus();
+                }
+                sourceComponent: SettingsView {
+                    embedded: true
+                    hostWindow: window
+                    currentTabIndex: window.settingsTab
+                    onCurrentTabIndexChanged: window.settingsTab = currentTabIndex
+                    windowDragControls: window.windowLayout === "integrated" ? null : windowControls
+                    onCloseRequested: window.settingsOpen = false
+                    onAddAccountRequested: window.openAddAccount()
+                }
+            }
         }
 
         KeyboardShortcutsOverlay {
@@ -938,6 +992,7 @@ FloatingWindow {
             anchors.bottomMargin: Theme.spacingL
             width: Math.min(implicitWidth, parent.width - Theme.spacingL * 2)
             z: 90
+            visible: opacity > 0 && !window.inlineSettingsOpen
             controller: eventSelection
             onDeleteRequested: {
                 const selected = eventSelection.events();
@@ -996,10 +1051,16 @@ FloatingWindow {
 
     Loader {
         id: settingsLoader
-        active: false
+        active: window.popoutSettingsOpen
         sourceComponent: Component {
             SettingsModal {
                 parentWindow: window
+                currentTabIndex: window.settingsTab
+                onCurrentTabIndexChanged: window.settingsTab = currentTabIndex
+                onCloseRequested: {
+                    if (window.popoutSettingsOpen)
+                        window.settingsOpen = false;
+                }
                 onAddAccountRequested: window.openAddAccount()
             }
         }
