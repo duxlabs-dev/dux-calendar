@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": ""
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "Закрити"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Поведінка при закритті"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Закриття приховує вікно; відкрийте його знову з меню програм."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Завершені"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Підтвердити"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": ""
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Тривалість, що використовується при створенні подій."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Позначено як невиконане"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Максимальна кількість рядків у назві події в режимі місяця."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Файл теми не вибрано"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Немає календаря, доступного для запису"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "Вимк."
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "У вимкненому стані вікна оформлює композитор. Відкриті вікна оновляться після повторного відкриття."
   },
   "Offline": {
     "Offline": "Поза мережею"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": ""
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": ""
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Формат часу"
   },
-  "Title bars": {
-    "Title bars": "Заголовки вікон"
-  },
   "Title is required": {
     "Title is required": "Заголовок є обов'язковим"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "Типографіка"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Скасувати"

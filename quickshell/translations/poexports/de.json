@@ -24,7 +24,7 @@
     "%1 not detected, using %2.": "%1 nicht erkannt, verwendet wird %2."
   },
   "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": {
-    "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": "%1 gibt in den ersten Minuten nach der Erstellung oder Änderung einer App-Registrierung häufig %2 zurück. Warten Sie ein oder zwei Minuten und versuchen Sie es dann erneut."
+    "%1 often returns %2 for the first few minutes after an app registration is created or changed. Wait a minute or two and try again.": "%1 gibt in den ersten Minuten nach der Erstellung oder Änderung einer App-Registrierung häufig %2 zurück. Warten Sie ein oder zwei Minuten und versuchen Sie es erneut."
   },
   "%1 overlapping events": {
     "%1 overlapping events": "%1 überlappende Ereignisse"
@@ -219,7 +219,7 @@
     "Add description": "Beschreibung hinzufügen"
   },
   "Add or remove an event from the selection": {
-    "Add or remove an event from the selection": "Ereignis zur Auswahl hinzufügen oder daraus entfernen"
+    "Add or remove an event from the selection": "Ein Ereignis der Auswahl hinzufügen oder aus dieser entfernen"
   },
   "Add reminder": {
     "Add reminder": "Erinnerung hinzufügen"
@@ -292,6 +292,9 @@
   },
   "Apple ID": {
     "Apple ID": "Apple-ID"
+  },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
   },
   "Apply and restart": {
     "Apply and restart": "Anwenden und neu starten"
@@ -390,7 +393,7 @@
     "Clear event selection": "Ereignis-Auswahl aufheben"
   },
   "Click to zoom · Esc to close": {
-    "Click to zoom · Esc to close": "Zum Zoomen klicken · Esc zum Schließen"
+    "Click to zoom · Esc to close": "Zum Zoomen klicken · Zum Schließen Esc"
   },
   "Client ID": {
     "Client ID": "Client-ID"
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "Schließen"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Schließverhalten"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Durch Schließen wird das Fenster ausgeblendet; öffnen Sie es erneut über Ihren App-Launcher."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Abgeschlossen"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Bestätigen"
@@ -630,7 +642,7 @@
     "Desktop notifications for upcoming events.": "Desktop-Benachrichtigungen für anstehende Ereignisse."
   },
   "Diagnostics": {
-    "Diagnostics": "Diagnose"
+    "Diagnostics": "Fehlerdiagnose"
   },
   "Directory": {
     "Directory": "Verzeichnis"
@@ -639,7 +651,7 @@
     "Disable core hours": "Kernzeiten deaktivieren"
   },
   "Disable sync": {
-    "Disable sync": "Synchronisierung deaktivieren"
+    "Disable sync": "Sync deaktivieren"
   },
   "Dismiss": {
     "Dismiss": "Abweisen"
@@ -663,7 +675,7 @@
     "Done": "Fertig"
   },
   "Drag to pan · click to fit": {
-    "Drag to pan · click to fit": "Ziehen zum Schwenken · Klicken zum Einpassen"
+    "Drag to pan · click to fit": "Zum Schwenken ziehen · Zum Anpassen klicken"
   },
   "Due date": {
     "Due date": "Fälligkeitsdatum"
@@ -699,7 +711,7 @@
     "Enable reminders": "Erinnerungen aktivieren"
   },
   "Enable sync": {
-    "Enable sync": "Synchronisierung aktivieren"
+    "Enable sync": "Sync aktivieren"
   },
   "End": {
     "End": "Ende"
@@ -738,7 +750,7 @@
     "Everything in this file is already on your calendar.": "Alles in dieser Datei befindet sich bereits in Ihrem Kalender."
   },
   "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": {
-    "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": "Tageszellen so erweitern, dass alle Ereignisse Platz finden, anstatt Extras unter \"+N weitere\" zusammenzufassen."
+    "Expand day cells to fit every event instead of collapsing extras into \"+N more\".": "Tageszellen so erweitern, dass jedes Ereignis Platz findet, anstatt Extras unter \"+N weitere\" zusammenzufassen."
   },
   "Family": {
     "Family": "Familie"
@@ -857,11 +869,14 @@
   "Layer opacity": {
     "Layer opacity": "Ebenen-Opazität"
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Länge, die bei der Erstellung von Ereignissen verwendet wird."
   },
   "Lets the desktop show through the window. Text and controls stay solid.": {
-    "Lets the desktop show through the window. Text and controls stay solid.": "Lässt den Desktop durch das Fenster hindurch sichtbar. Text und Steuerungen bleiben deckend"
+    "Lets the desktop show through the window. Text and controls stay solid.": "Lässt den Desktop durch das Fenster hindurch sichtbar. Text und Steuerungen bleiben deckend."
   },
   "Library": {
     "Library": "Bibliothek"
@@ -870,7 +885,7 @@
     "Light": "Hell"
   },
   "Limit the day and week views to a set hour range.": {
-    "Limit the day and week views to a set hour range.": "Tages- und Wochenansicht auf einen bestimmten Stundenbereich beschränken."
+    "Limit the day and week views to a set hour range.": "Tages- und Wochenansichten auf einen festgelegten Stundenbereich beschränken."
   },
   "List": {
     "List": "Liste"
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Als nicht erledigt markiert"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Maximale Anzahl an Titelzeilen pro Ereignis in der Monatsansicht."
@@ -975,7 +993,7 @@
     "Move recurring events?": "Wiederkehrende Ereignisse verschieben?"
   },
   "Move through sidebar items": {
-    "Move through sidebar items": "Durch Seitenleistenelemente navigieren"
+    "Move through sidebar items": "Durch Elemente der Seitenleiste navigieren"
   },
   "Move to selected day": {
     "Move to selected day": "Auf ausgewählten Tag verschieben"
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Keine Theme-Datei ausgewählt"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Kein beschreibbarer Kalender verfügbar"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "Aus"
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "\"Aus\" lässt den Compositor Fenster gestalten. Geöffnete Fenster werden beim erneuten Öffnen aktualisiert."
   },
   "Offline": {
     "Offline": "Offline"
@@ -1188,10 +1206,10 @@
     "Paste events on the selected day": "Ereignisse am ausgewählten Tag einfügen"
   },
   "Paste the Application (client) ID from your app registration's Overview page.": {
-    "Paste the Application (client) ID from your app registration's Overview page.": "Fügen Sie die Anwendungs-ID (Client-ID) von der Übersichtsseite Ihrer App-Registrierung ein."
+    "Paste the Application (client) ID from your app registration's Overview page.": "Fügen Sie die Anwendungs-ID (Client-ID) aus der Übersichtsseite Ihrer App-Registrierung ein."
   },
   "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": {
-    "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": "Fügen Sie die URL eines externen Kalender-Feeds ein, um ihn zu abonnieren. Der Kalender ist schreibgeschützt und wird im Hintergrund aktualisiert. %1-Links werden akzeptiert."
+    "Paste the URL of an external calendar feed to subscribe to it. The calendar is read-only and refreshes in the background. %1 links are accepted.": "Fügen Sie die URL eines externen Kalender-Feeds ein, um ihn zu abonnieren. Der Kalender ist schreibgeschützt und wird im Hintergrund aufgefrischt. %1-Links werden akzeptiert."
   },
   "Paste your credentials": {
     "Paste your credentials": "Ihre Anmeldedaten einfügen"
@@ -1314,7 +1332,7 @@
     "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.": "Entfernt dieses Konto sowie dessen Kalender und Ereignisse aus %1. Beim Anbieter wird nichts gelöscht."
   },
   "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": {
-    "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": "Entfernt diesen Kalender und dessen Ereignisse aus %1. Falls der Anbieter ihn weiterhin anbietet, erscheint er bei der nächsten Synchronisierung wieder."
+    "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.": "Entfernt diesen Kalender und dessen Ereignisse aus %1. Falls der Anbieter ihn weiterhin anbietet, erscheint er bei der nächsten Sync wieder."
   },
   "Remove…": {
     "Remove…": "Entfernen …"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": "Neustart erforderlich"
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": "Revision"
@@ -1449,7 +1470,7 @@
     "Show all events in month view": "Alle Ereignisse in Monatsansicht zeigen"
   },
   "Show all-day reminders": {
-    "Show all-day reminders": "Ganztägige Erinnerungen anzeigen"
+    "Show all-day reminders": "Ganztägige Erinnerungen zeigen"
   },
   "Show an event that appears in several calendars once, with dots for the other calendars.": {
     "Show an event that appears in several calendars once, with dots for the other calendars.": "Ein Ereignis, das in mehreren Kalendern erscheint, nur einmal zeigen, die anderen Kalender mit Punkten markieren."
@@ -1458,16 +1479,16 @@
     "Show calendar": "Kalender zeigen"
   },
   "Show task lists and the Tasks view when an account provides them.": {
-    "Show task lists and the Tasks view when an account provides them.": "Aufgabenlisten und die Aufgabenansicht anzeigen, wenn ein Konto diese bereitstellt."
+    "Show task lists and the Tasks view when an account provides them.": "Aufgabenlisten und die Aufgabenansicht zeigen, wenn ein Konto diese bereitstellt."
   },
   "Show tasks": {
-    "Show tasks": "Aufgaben anzeigen"
+    "Show tasks": "Aufgaben zeigen"
   },
   "Show tray icon": {
     "Show tray icon": "Tray-Icon zeigen"
   },
   "Show week numbers": {
-    "Show week numbers": "Wochennummern anzeigen"
+    "Show week numbers": "Wochennummern zeigen"
   },
   "Showing the first 20 overlaps.": {
     "Showing the first 20 overlaps.": "Die ersten 20 Überschneidungen werden angezeigt."
@@ -1548,10 +1569,10 @@
     "Support %1": "%1 unterstützen"
   },
   "Sync interval": {
-    "Sync interval": "Synchronisierungsintervall"
+    "Sync interval": "Sync-Intervall"
   },
   "Sync is off — click to re-enable": {
-    "Sync is off — click to re-enable": "Synchronisierung ist aus — zum Reaktivieren klicken"
+    "Sync is off — click to re-enable": "Sync ist aus — Zum Reaktivieren klicken"
   },
   "Sync now": {
     "Sync now": "Jetzt synchronisieren"
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Zeitformat"
   },
-  "Title bars": {
-    "Title bars": "Titelleisten"
-  },
   "Title is required": {
     "Title is required": "Titel ist erforderlich"
   },
@@ -1658,6 +1676,9 @@
   "Typography": {
     "Typography": "Typografie"
   },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
+  },
   "Undo": {
     "Undo": "Rückgängig machen"
   },
@@ -1674,7 +1695,7 @@
     "Use synced name": "Synchronisierten Namen verwenden"
   },
   "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": {
-    "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": "Verwenden Sie die Kalender, die %1 bereits auf diesem Gerät verwaltet (%2, %3 und weitere). Eine Anmeldung ist nicht erforderlich – %2 kümmert sich um die Anmeldedaten und die Synchronisierung."
+    "Use the calendars %1 already manages on this machine (%2, %3, and more). No sign-in is needed — %2 handles credentials and syncing.": "Verwenden Sie die Kalender, die %1 bereits auf diesem Rechner verwaltet (%2, %3 und weitere). Eine Anmeldung ist nicht erforderlich – %2 handhabt Anmeldedaten und Synchronisierung."
   },
   "Use your own OAuth client": {
     "Use your own OAuth client": "Eigenen OAuth-Client verwenden"
@@ -1749,7 +1770,7 @@
     "Your calendars will sync in the background. You can manage this account from Settings → Accounts.": "Ihre Kalender werden im Hintergrund synchronisiert. Sie können dieses Konto verwalten unter Einstellungen → Konten."
   },
   "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": {
-    "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": "Ihre Client-ID, Ihr Geheimnis und Ihr Aktualisierungstoken werden, sofern verfügbar, im System-Schlüsselbund (%1) oder in einer verschlüsselten lokalen Datei gespeichert."
+    "Your client ID, secret, and refresh token are stored in the system keyring (%1) when available, or an encrypted local file.": "Ihre Client-ID, Ihr Geheimnis und Ihr Aktualisierungstoken (Refresh Token) werden, sofern verfügbar, im System-Schlüsselbund (%1) oder in einer verschlüsselten lokalen Datei gespeichert."
   },
   "Your compositor does not support background blur.": {
     "Your compositor does not support background blur.": "Ihr Compositor unterstützt keine Hintergrundunschärfe."
@@ -1773,7 +1794,7 @@
     "days": "Tage"
   },
   "e.g. 2022-01-01": {
-    "e.g. 2022-01-01": "z. B. 2022-01-01"
+    "e.g. 2022-01-01": "bspw. 2026-01-01"
   },
   "iCalendar subscription": {
     "iCalendar subscription": "iCalendar-Abonnement"
@@ -1800,7 +1821,7 @@
     "read-only": "schreibgeschützt"
   },
   "sync off": {
-    "sync off": "Synchronisierung aus"
+    "sync off": "Sync aus"
   },
   "synced as \"%1": {
     "synced as \"%1\"": "synchronisiert als „%1“"

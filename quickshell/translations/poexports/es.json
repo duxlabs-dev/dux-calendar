@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": "Aplicar y reiniciar"
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "Cerrar"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Comportamiento al cerrar"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Al cerrar se oculta la ventana; vuelva a abrirla desde el iniciador de aplicaciones."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Completado"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Confirmar"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": "Opacidad de la capa"
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Duración al crear eventos."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Marcado como pendiente"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Líneas de título máximas por evento en la vista mensual."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Ningún archivo de tema seleccionado"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "No No hay ningún calendario editable disponible"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "Desactivado"
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "Desactivado permite que el compositor decore las ventanas. Las ventanas abiertas se actualizan al reabrirse."
   },
   "Offline": {
     "Offline": "Sin conexión"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": "Requiere reinicio"
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": "Revisión"
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Formato de hora"
   },
-  "Title bars": {
-    "Title bars": "Barras de título"
-  },
   "Title is required": {
     "Title is required": "Título obligatorio"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "Tipografía"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Deshacer"

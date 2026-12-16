@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": "تطبيق وإعادة التشغيل"
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "إغلاق"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "سلوك الإغلاق"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "يؤدي الإغلاق إلى إخفاء النافذة; يمكنك إعادة فتحها من مشغل التطبيقات."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "مكتملة"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "تأكيد"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": "شفافية الطبقة"
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "المدة المستخدمة عند إنشاء الأحداث."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "تَمّ تعيينها كغير منجزة"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "الحد الأقصى لأسطر العنوان لكل حدث في عرض الشهر."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "لم يتم اختيار ملف مظهر"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "لا يتوفر تقويم قابل للكتابة"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "إيقاف"
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "بإيقاف التشغيل يسمح للمركب بتزيين النوافذ. يتم تحديث النوافذ المفتوحة عند إعادة فتحها."
   },
   "Offline": {
     "Offline": "غير متصل"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": "إعادة التشغيل مطلوبة"
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": "المراجعة"
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "تنسيق الوقت"
   },
-  "Title bars": {
-    "Title bars": "أشرطة العنوان"
-  },
   "Title is required": {
     "Title is required": "العنوان مطلوب"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "الطباعة"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "تراجع"

@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": "Alkalmazás és újraindítás"
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "Bezárás"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Bezárási viselkedés"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "A bezárás elrejti az ablakot; nyisd meg újra az alkalmazásindítóból."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Befejezve"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Megerősítés"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": "Réteg átlátszatlansága"
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Események létrehozásakor használt hossz."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Nincs készként megjelölve"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Eseményenkénti cím sorainak maximális száma havi nézetben."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Nincs témafájl kiválasztva"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Nem áll rendelkezésre írható naptár"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "Ki"
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "A „Ki” beállítás engedi, hogy a kompozitor díszítse az ablakokat. A nyitott ablakok az újranyitáskor frissülnek."
   },
   "Offline": {
     "Offline": "Offline"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": "Újraindítás szükséges"
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": ""
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Időformátum"
   },
-  "Title bars": {
-    "Title bars": "Címsorok"
-  },
   "Title is required": {
     "Title is required": "A cím megadása kötelező"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "Tipográfia"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Visszavonás"
