@@ -18,7 +18,7 @@ cleanup:
   - /lib/cmake
   - /lib/pkgconfig
   - /lib/libSPIRV-Tools*
-  - /lib/dcal/libdux-qt-base.so
+  - /lib/dcal/libdux-qt-runtime.so
   - /lib/dcal/pkgconfig
   - /bin/spirv-*
 
@@ -59,7 +59,7 @@ modules:
         dest: external/spirv-headers
 
   # dcal looks for the runtime in ../lib/dcal next to /app/bin/dcal
-  - name: dux-qt-base
+  - name: dux-qt-runtime
     buildsystem: cmake-ninja
     builddir: true
     config-opts:
@@ -87,10 +87,11 @@ modules:
       - -DBLUETOOTH=OFF
       - -DNETWORK=OFF
       - -DCRASH_HANDLER=OFF
+      - -DDUX_QT_BASE_COMPAT=OFF
     sources:
       - type: git
-        url: https://github.com/duxlabs-dev/dux-qt-base.git
-        commit: 67f3cc6a519a0ccf3ad659f7bd7e0a68559893e3
+        url: https://github.com/duxlabs-dev/dux-qt-runtime.git
+        commit: 1e4dee0527af4718b30093e6d2d5c5992ed857b3
         disable-submodules: true
 
   - name: dankcalendar

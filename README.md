@@ -117,7 +117,7 @@ an XDG autostart entry that launches `dcal run -d --hidden`.
 
 ### Requirements
 
-- dux-qt-base, the Dux build of [Quickshell](https://quickshell.org) that runs the UI (the `dux-qt-base` package, `libdux-qt-base0` on Debian and Ubuntu). `dcal run` refuses to start without it. When it is not installed, `make` builds it from the `dux-qt-base` submodule and embeds it in `dcal`, which needs CMake, Ninja and its [build dependencies](https://github.com/duxlabs-dev/dux-qt-base/blob/master/BUILD.md#dependencies).
+- dux-qt-runtime, the Dux build of [Quickshell](https://quickshell.org) that runs the UI (the `dux-qt-runtime` package, `libdux-qt-runtime0` on Debian and Ubuntu). `dcal run` refuses to start without it. When it is not installed, `make` builds it from the `dux-qt-runtime` submodule and embeds it in `dcal`, which needs CMake, Ninja and its [build dependencies](https://github.com/duxlabs-dev/dux-qt-runtime/blob/master/BUILD.md#dependencies).
 - Qt 6 declarative (including `Qt.labs.platform` for the tray icon)
 - Go 1.25+ (build only — the binary is pure Go, no CGO)
 
