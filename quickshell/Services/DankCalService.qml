@@ -1783,6 +1783,7 @@ Singleton {
     }
 
     function quit() {
+        CacheData.flush();
         if (connected) {
             sendRequest("ui.quit", null, null);
             return;

@@ -568,11 +568,11 @@ Item {
         Column {
             id: scrollColumn
             width: parent.width
-            spacing: Theme.spacingL
+            spacing: Theme.spacingS
 
             Column {
                 width: parent.width
-                spacing: Theme.spacingS
+                spacing: Theme.spacingXS
 
                 SectionHeader {
                     title: I18n.tr("My calendars", "sidebar section header for the calendar list")
@@ -607,10 +607,9 @@ Item {
                             StyledText {
                                 visible: calendarGroupRepeater.count > 1
                                 width: parent.width
-                                height: Theme.buttonHeightXS
                                 leftPadding: Theme.spacingM
                                 rightPadding: Theme.spacingM
-                                verticalAlignment: Text.AlignVCenter
+                                bottomPadding: Theme.spacingXXS
                                 horizontalAlignment: Text.AlignLeft
                                 text: calendarGroup.label
                                 font.pixelSize: Theme.fontSizeSmall
@@ -725,7 +724,7 @@ Item {
             Column {
                 id: tasksPanel
                 width: parent.width
-                spacing: Theme.spacingS
+                spacing: Theme.spacingXS
                 visible: SettingsData.showTasks && DankCalService.hasTaskLists()
 
                 property var openTasks: {
@@ -858,7 +857,7 @@ Item {
 
             Column {
                 width: parent.width
-                spacing: Theme.spacingS
+                spacing: Theme.spacingXS
 
                 SectionHeader {
                     title: I18n.tr("Accounts", "sidebar section header for the account list")

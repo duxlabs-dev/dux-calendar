@@ -798,24 +798,12 @@ FloatingWindow {
                 clip: true
                 visible: !window.inlineSettingsOpen
 
-                readonly property real minSidebarWidth: 200
-                readonly property real maxSidebarWidth: Math.max(minSidebarWidth, width - 360)
-                property real liveSidebarWidth: SettingsData.sidebarWidth
-
-                Connections {
-                    target: SettingsData
-                    function onSidebarWidthChanged() {
-                        if (!sidebarResizer.dragging)
-                            bodyArea.liveSidebarWidth = SettingsData.sidebarWidth;
-                    }
-                }
-
                 CalendarSidebar {
                     id: sidebar
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    width: window.isCompactMode ? parent.width : Math.max(bodyArea.minSidebarWidth, Math.min(bodyArea.maxSidebarWidth, bodyArea.liveSidebarWidth))
+                    width: window.isCompactMode ? parent.width : sidebarSplitter.sidebarWidth
                     visible: window.sidebarVisible
                     currentView: window.currentView
                     selectedDate: window.selectedDate
@@ -832,60 +820,6 @@ FloatingWindow {
                     onCreateTaskRequested: window.openCreateTask()
                     onTaskClicked: task => window.openTaskDetails(task)
                     onAddAccountRequested: window.openAddAccount()
-                }
-
-                Item {
-                    id: sidebarResizer
-                    anchors.left: sidebar.right
-                    anchors.leftMargin: -width / 2
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                    width: Theme.spacingS
-                    z: 10
-                    visible: !window.isCompactMode && window.sidebarVisible
-
-                    property bool dragging: false
-                    property real pressX: 0
-                    property real startWidth: 0
-
-                    Rectangle {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        width: Theme.outlineWidthFocused
-                        height: parent.height
-                        radius: Theme.fullRadius(width, height)
-                        color: Theme.primary
-                        visible: resizeArea.containsMouse || sidebarResizer.dragging
-                    }
-
-                    MouseArea {
-                        id: resizeArea
-                        anchors.fill: parent
-                        anchors.leftMargin: -Theme.spacingXS
-                        anchors.rightMargin: -Theme.spacingXS
-                        hoverEnabled: true
-                        cursorShape: Qt.SizeHorCursor
-                        onPressed: mouse => {
-                            sidebarResizer.dragging = true;
-                            sidebarResizer.pressX = mapToItem(bodyArea, mouse.x, 0).x;
-                            sidebarResizer.startWidth = sidebar.width;
-                        }
-                        onPositionChanged: mouse => {
-                            if (!sidebarResizer.dragging)
-                                return;
-                            const px = mapToItem(bodyArea, mouse.x, 0).x;
-                            const dir = I18n.isRtl ? -1 : 1;
-                            const w = sidebarResizer.startWidth + dir * (px - sidebarResizer.pressX);
-                            bodyArea.liveSidebarWidth = Math.max(bodyArea.minSidebarWidth, Math.min(bodyArea.maxSidebarWidth, w));
-                        }
-                        onReleased: {
-                            sidebarResizer.dragging = false;
-                            SettingsData.sidebarWidth = Math.round(bodyArea.liveSidebarWidth);
-                        }
-                        onCanceled: {
-                            sidebarResizer.dragging = false;
-                            SettingsData.sidebarWidth = Math.round(bodyArea.liveSidebarWidth);
-                        }
-                    }
                 }
 
                 Rectangle {
@@ -953,6 +887,19 @@ FloatingWindow {
                         windowDragControls: window.windowLayout === "integrated" ? null : windowControls
                         onWindowMenuRequested: (item, x, y) => window.openWindowMenu(item, x, y)
                     }
+                }
+
+                DSidebarSplitter {
+                    id: sidebarSplitter
+
+                    anchors.left: sidebar.right
+                    anchors.leftMargin: -width / 2
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    visible: !window.isCompactMode && window.sidebarVisible
+                    cacheKey: "calendar"
+                    minimumWidth: 200
+                    maximumWidth: bodyArea.width - 360
                 }
             }
 

@@ -119,8 +119,6 @@ Singleton {
     property alias syncIntervalMinutes: adapter.syncIntervalMinutes
     // "minimize" = hide to tray, "quit" = stop the daemon and child
     property alias closeBehavior: adapter.closeBehavior
-    // width of the calendar sidebar in pixels, set by dragging its edge
-    property alias sidebarWidth: adapter.sidebarWidth
     // whether the calendar sidebar is hidden in non-compact mode
     property alias sidebarCollapsed: adapter.sidebarCollapsed
     // last active calendar view, restored on open: "month" | "week" | "day" | "agenda"
@@ -130,22 +128,45 @@ Singleton {
 
     readonly property var motionStepMs: [250, 375, 500, 750, 1000]
 
+    readonly property int legacySidebarDefault: 240
+
     function motionStep(durationMs) {
         if (durationMs <= 0)
             return -1;
         return motionStepMs.reduce((nearest, ms, step) => Math.abs(ms - durationMs) < Math.abs(motionStepMs[nearest] - durationMs) ? step : nearest, 0);
     }
 
-    function adoptLegacyAnimationDuration(text) {
+    function adoptLegacy(text) {
         let saved = null;
         try {
             saved = JSON.parse(text);
         } catch (e) {
-            return;
+            return false;
         }
+        const motion = adoptLegacyMotion(saved);
+        const sidebar = adoptLegacySidebarWidth(saved);
+        return motion || sidebar;
+    }
+
+    function adoptLegacyMotion(saved) {
         if (typeof saved?.animationDuration !== "number" || "motionDuration" in saved)
-            return;
+            return false;
         motionDuration = motionStep(saved.animationDuration);
+        return true;
+    }
+
+    function adoptLegacySidebarWidth(saved) {
+        if (typeof saved?.sidebarWidth !== "number")
+            return false;
+        const widths = CacheData.sidebarWidths ?? {};
+        if (widths.calendar !== undefined || saved.sidebarWidth === legacySidebarDefault)
+            return true;
+        CacheData.sidebarWidths = Object.assign({}, widths, {
+            "calendar": saved.sidebarWidth
+        });
+        CacheData.saveCache();
+        CacheData.flush();
+        return true;
     }
 
     function isNoticeDismissed(accountId, code) {
@@ -235,8 +256,12 @@ Singleton {
         property bool _selfWrite: false
 
         onLoaded: {
-            root.adoptLegacyAnimationDuration(text());
+            const migrated = root.adoptLegacy(text());
             _loaded = true;
+            if (!migrated)
+                return;
+            _selfWrite = true;
+            writeAdapter();
         }
         onLoadFailed: _loaded = true
         onFileChanged: {
@@ -308,7 +333,6 @@ Singleton {
             property bool showTrayIcon: true
             property int syncIntervalMinutes: 30
             property string closeBehavior: "minimize"
-            property int sidebarWidth: 240
             property bool sidebarCollapsed: false
             property string lastView: "month"
             property var dismissedAccountNotices: []
