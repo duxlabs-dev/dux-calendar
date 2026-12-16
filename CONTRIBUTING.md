@@ -87,7 +87,7 @@ This is a monorepo, the easiest thing to do is to open an editor in either `quic
 dcal qs tooling -p quickshell
 ```
 
-It does not start the app. The generated file is a symlink into `/run/user/<uid>`, so run it again after a reboot. If your dux-qt-base predates the `tooling` command, `rm -f quickshell/.qmlls.ini && touch quickshell/.qmlls.ini` and run the app from `quickshell/` once instead.
+It does not start the app. The generated file is a symlink into `/run/user/<uid>`, so run it again after a reboot. If your dux-qt-runtime predates the `tooling` command, `rm -f quickshell/.qmlls.ini && touch quickshell/.qmlls.ini` and run the app from `quickshell/` once instead.
 
 4. Make your changes, test, and open a pull request.
 
