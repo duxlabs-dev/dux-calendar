@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": ""
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": ""
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Поведение при затваряне"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Затварянето скрива прозореца; отворете го отново от менюто с приложения."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Завършени"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Потвърждаване"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": ""
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Продължителност при създаване на събития."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Маркирано като незавършено"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Максимален брой редове за заглавие на събитие в месечния изглед."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Няма избран файл с тема"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Няма наличен календар с права за запис"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": ""
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": ""
   },
   "Offline": {
     "Offline": "Офлайн"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": ""
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": ""
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Формат на часа"
   },
-  "Title bars": {
-    "Title bars": ""
-  },
   "Title is required": {
     "Title is required": "Заглавието е задължително"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": ""
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Отмяна"

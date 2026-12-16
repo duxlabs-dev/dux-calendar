@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": "Terapkan dan buka lagi"
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "Tutup"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Perilaku saat ditutup"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Saat ditutup akan menyembunyikan window; dapat dibuka lagi dari launcher aplikasi Anda."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Selesai"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Konfirmasi"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": "Opasitas lapisan"
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Durasi yang dipakai saat membuat acara."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Ditandai sebagai tidak selesai"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Jumlah baris judul maksimal per acara dalam tampilan bulanan."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Tidak ada file tema yang dipilih"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Tidak ada kalender yang bisa ditulis"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "Mati"
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "Pilihan mati akan membuat kompositor mendekor window. Window yang terbuka akan diperbarui saat dibuka lagi."
   },
   "Offline": {
     "Offline": "Mati"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": "Perlu dibuka kembali"
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": "Revisi"
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Format waktu"
   },
-  "Title bars": {
-    "Title bars": "Title bar"
-  },
   "Title is required": {
     "Title is required": "Judul harus ada"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "Tipografi"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Urung"

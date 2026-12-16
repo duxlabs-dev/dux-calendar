@@ -686,6 +686,13 @@
     "comment": ""
   },
   {
+    "term": "Applies once the window is reopened.",
+    "translation": "",
+    "context": "compositor title bars toggle description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Apply and restart",
     "translation": "",
     "context": "interface zoom restart button",
@@ -933,7 +940,14 @@
   {
     "term": "Close",
     "translation": "",
-    "context": "button that closes the enlarged setup screenshot",
+    "context": "button that closes the enlarged setup screenshot | window handle menu item that closes the window",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close Settings",
+    "translation": "",
+    "context": "tooltip on the button leaving settings",
     "reference": "",
     "comment": ""
   },
@@ -941,6 +955,13 @@
     "term": "Close behavior",
     "translation": "",
     "context": "close behavior setting label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close the window",
+    "translation": "",
+    "context": "keyboard shortcut description",
     "reference": "",
     "comment": ""
   },
@@ -990,6 +1011,13 @@
     "term": "Completed",
     "translation": "",
     "context": "task form toggle label for marking a task done | tasks view section header for finished tasks",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Compositor title bars",
+    "translation": "",
+    "context": "toggle: the compositor decorates the app's windows instead of the app",
     "reference": "",
     "comment": ""
   },
@@ -2002,6 +2030,13 @@
     "comment": ""
   },
   {
+    "term": "Layout",
+    "translation": "",
+    "context": "noun, settings section title for arrangement options",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Length used when creating events.",
     "translation": "",
     "context": "default event duration setting description",
@@ -2124,6 +2159,13 @@
     "term": "Marked as not done",
     "translation": "",
     "context": "toast after un-completing a task",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Maximize",
+    "translation": "",
+    "context": "window handle menu item",
     "reference": "",
     "comment": ""
   },
@@ -2513,6 +2555,13 @@
     "comment": ""
   },
   {
+    "term": "No title area, close with Ctrl+Q",
+    "translation": "",
+    "context": "window layout description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "No writable calendar available",
     "translation": "",
     "context": "event duplicate error when no calendar allows creating events | event form error when no calendar allows creating events | event paste error when no calendar allows creating events",
@@ -2579,13 +2628,6 @@
     "term": "Off",
     "translation": "",
     "context": "animation duration option",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Off lets the compositor decorate windows. Open windows update when reopened.",
-    "translation": "",
-    "context": "window title bars toggle description",
     "reference": "",
     "comment": ""
   },
@@ -3167,6 +3209,13 @@
     "term": "Restart required",
     "translation": "",
     "context": "interface zoom pending restart label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Restore",
+    "translation": "",
+    "context": "window handle menu item",
     "reference": "",
     "comment": ""
   },
@@ -3787,13 +3836,6 @@
     "comment": ""
   },
   {
-    "term": "Title bars",
-    "translation": "",
-    "context": "window title bars toggle label",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Title is required",
     "translation": "",
     "context": "event form validation error for missing title | task form validation error for missing title",
@@ -3867,6 +3909,13 @@
     "term": "Typography",
     "translation": "",
     "context": "appearance settings section label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Unavailable while compositor title bars are on.",
+    "translation": "",
+    "context": "window layout picker, disabled reason",
     "reference": "",
     "comment": ""
   },
