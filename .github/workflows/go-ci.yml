@@ -103,3 +103,11 @@ jobs:
 
       - name: Build
         run: make build QTRUNTIME=0
+
+      - name: Build (freebsd)
+        working-directory: core
+        env:
+          GOOS: freebsd
+          # purego's fake cgo needs this to compile without cgo on freebsd
+          GOFLAGS: -gcflags=github.com/ebitengine/purego/internal/fakecgo=-std
+        run: go build -tags withshell ./...
