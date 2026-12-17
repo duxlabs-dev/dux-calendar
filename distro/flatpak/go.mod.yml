@@ -28,10 +28,10 @@
   type: archive
   url: https://proxy.golang.org/github.com/danielgtaylor/huma/v2/@v/v2.39.1.zip
 - dest: core/vendor/github.com/duxlabs-dev/dux-go
-  sha256: 7e03453d022c171fec1c63a99e32b3ad17a811de4be238f4167b3a8dea181fe8
+  sha256: 330aa1451dd300fc4e4a990d2bb2e12c6b1bf1f51f78070285427f5ed7b8fef8
   strip-components: 3
   type: archive
-  url: https://proxy.golang.org/github.com/duxlabs-dev/dux-go/@v/v1.6.3-0.20261216025238-4c34faf8f642.zip
+  url: https://proxy.golang.org/github.com/duxlabs-dev/dux-go/@v/v1.6.3-0.20261216154352-fb41940152d7.zip
 - dest: core/vendor/github.com/dvsekhvalnov/jose2go
   sha256: d764038ce89006280edfb249349fedbfa4c55567d5449cadfe7f1cde1c70006b
   strip-components: 3

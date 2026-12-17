@@ -133,7 +133,7 @@ github.com/danielgtaylor/huma/v2/yaml
 # github.com/dustin/go-humanize v1.1.0
 ## explicit; go 1.21
 github.com/dustin/go-humanize
-# github.com/duxlabs-dev/dux-go v1.6.3-0.20261216025238-4c34faf8f642
+# github.com/duxlabs-dev/dux-go v1.6.3-0.20261216154352-fb41940152d7
 ## explicit; go 1.27
 github.com/duxlabs-dev/dux-go/boottimer
 github.com/duxlabs-dev/dux-go/dbusutil

@@ -48,6 +48,22 @@
   </screenshots>
 
   <releases>
+    <release version="2.2.0" date="2026-12-17">
+      <description>
+        <ul>
+          <li>shared: bump qml-common</li>
+          <li>shared: bump qml-common</li>
+          <li>shared: update qml-common &amp; qt-runtime (#192)</li>
+          <li>shared: update qml-common &amp; go (#191)</li>
+          <li>feat(sidebar): use the shared sidebar splitter and cache its width</li>
+          <li>shared: bump qt-runtime</li>
+          <li>feat(settings): open settings inline or in their own window</li>
+          <li>feat(window): unify tabs/headers &amp; layouts across dux suite</li>
+          <li>refactor: rename dux-qt-base to dux-qt-runtime</li>
+          <li>fix(menus): use same context Menu component everywhere (#188)</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.1.2" date="2026-11-08">
       <description>
         <ul>
