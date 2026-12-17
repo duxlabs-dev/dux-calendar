@@ -294,7 +294,7 @@
     "Apple ID": "Apple ID"
   },
   "Applies once the window is reopened.": {
-    "Applies once the window is reopened.": ""
+    "Applies once the window is reopened.": "Berlaku setelah window-nya dibuka lagi."
   },
   "Apply and restart": {
     "Apply and restart": "Terapkan dan buka lagi"
@@ -405,13 +405,13 @@
     "Close": "Tutup"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Tutup Setelan"
   },
   "Close behavior": {
     "Close behavior": "Perilaku saat ditutup"
   },
   "Close the window": {
-    "Close the window": ""
+    "Close the window": "Tutup window"
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Saat ditutup akan menyembunyikan window; dapat dibuka lagi dari launcher aplikasi Anda."
@@ -435,7 +435,7 @@
     "Completed": "Selesai"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Title bar bawaan kompositor"
   },
   "Confirm": {
     "Confirm": "Konfirmasi"
@@ -870,7 +870,7 @@
     "Layer opacity": "Opasitas lapisan"
   },
   "Layout": {
-    "Layout": ""
+    "Layout": "Tata letak"
   },
   "Length used when creating events.": {
     "Length used when creating events.": "Durasi yang dipakai saat membuat acara."
@@ -927,7 +927,7 @@
     "Marked as not done": "Ditandai sebagai tidak selesai"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Maximize"
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Jumlah baris judul maksimal per acara dalam tampilan bulanan."
@@ -1095,7 +1095,7 @@
     "No theme file selected": "Tidak ada file tema yang dipilih"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Tanpa area judul, tutup dengan Ctrl+Q"
   },
   "No writable calendar available": {
     "No writable calendar available": "Tidak ada kalender yang bisa ditulis"
@@ -1377,7 +1377,7 @@
     "Restart required": "Perlu dibuka kembali"
   },
   "Restore": {
-    "Restore": ""
+    "Restore": "Ber-window"
   },
   "Revision": {
     "Revision": "Revisi"
@@ -1677,7 +1677,7 @@
     "Typography": "Tipografi"
   },
   "Unavailable while compositor title bars are on.": {
-    "Unavailable while compositor title bars are on.": ""
+    "Unavailable while compositor title bars are on.": "Tidak tersedia saat title bar bawaan kompositor dinyalakan."
   },
   "Undo": {
     "Undo": "Urung"

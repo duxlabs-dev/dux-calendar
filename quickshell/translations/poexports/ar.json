@@ -36,7 +36,7 @@
     "%1 theme missing or invalid — using the %2 preset.": "سمة %1 غير موجودة أو تالفه — سيتم ضبط %2 السابق ."
   },
   "%1 time": {
-    "%1 time": ""
+    "%1 time": "%1 مرة"
   },
   "%1 times": {
     "%1 times": "%1 مرات"
@@ -294,7 +294,7 @@
     "Apple ID": "Apple ID"
   },
   "Applies once the window is reopened.": {
-    "Applies once the window is reopened.": ""
+    "Applies once the window is reopened.": "يتم التطبيق عند إعادة فتح النافذة."
   },
   "Apply and restart": {
     "Apply and restart": "تطبيق وإعادة التشغيل"
@@ -405,13 +405,13 @@
     "Close": "إغلاق"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "إغلاق الإعدادات"
   },
   "Close behavior": {
     "Close behavior": "سلوك الإغلاق"
   },
   "Close the window": {
-    "Close the window": ""
+    "Close the window": "إغلاق النافذة"
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "يؤدي الإغلاق إلى إخفاء النافذة; يمكنك إعادة فتحها من مشغل التطبيقات."
@@ -435,7 +435,7 @@
     "Completed": "مكتملة"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "أشرطة عنوان الملحن"
   },
   "Confirm": {
     "Confirm": "تأكيد"
@@ -870,7 +870,7 @@
     "Layer opacity": "شفافية الطبقة"
   },
   "Layout": {
-    "Layout": ""
+    "Layout": "التخطيط"
   },
   "Length used when creating events.": {
     "Length used when creating events.": "المدة المستخدمة عند إنشاء الأحداث."
@@ -915,10 +915,10 @@
     "Location": "الموقع"
   },
   "Long": {
-    "Long": ""
+    "Long": "طويل"
   },
   "Longer": {
-    "Longer": ""
+    "Longer": "أطول"
   },
   "Low": {
     "Low": "منخفضة"
@@ -927,7 +927,7 @@
     "Marked as not done": "تَمّ تعيينها كغير منجزة"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "تكبير"
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "الحد الأقصى لأسطر العنوان لكل حدث في عرض الشهر."
@@ -1095,7 +1095,7 @@
     "No theme file selected": "لم يتم اختيار ملف مظهر"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "لا توجد منطقة عنوان، أغلق باستخدام Ctrl+Q"
   },
   "No writable calendar available": {
     "No writable calendar available": "لا يتوفر تقويم قابل للكتابة"
@@ -1377,7 +1377,7 @@
     "Restart required": "إعادة التشغيل مطلوبة"
   },
   "Restore": {
-    "Restore": ""
+    "Restore": "استعادة"
   },
   "Revision": {
     "Revision": "المراجعة"
@@ -1455,10 +1455,10 @@
     "Shape": "شكل"
   },
   "Short": {
-    "Short": ""
+    "Short": "قصير"
   },
   "Shorter": {
-    "Shorter": ""
+    "Shorter": "أقصر"
   },
   "Show": {
     "Show": "عرض"
@@ -1677,7 +1677,7 @@
     "Typography": "الطباعة"
   },
   "Unavailable while compositor title bars are on.": {
-    "Unavailable while compositor title bars are on.": ""
+    "Unavailable while compositor title bars are on.": "غير متاح أثناء تشغيل أشرطة عنوان الملحن."
   },
   "Undo": {
     "Undo": "تراجع"

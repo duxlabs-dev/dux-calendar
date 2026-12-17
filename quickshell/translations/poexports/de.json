@@ -51,7 +51,7 @@
     "%1, %2 and %3 calendars.": "%1, %2 und %3 Kalender."
   },
   "%1d before": {
-    "%1d before": "%1 T. vorher"
+    "%1d before": "%1 Tag(e) vorher"
   },
   "%1h": {
     "%1h": "%1 Std."
@@ -294,7 +294,7 @@
     "Apple ID": "Apple-ID"
   },
   "Applies once the window is reopened.": {
-    "Applies once the window is reopened.": ""
+    "Applies once the window is reopened.": "Wird angewendet, sobald das Fenster erneut geöffnet wird."
   },
   "Apply and restart": {
     "Apply and restart": "Anwenden und neu starten"
@@ -303,7 +303,7 @@
     "Approve access in your browser. The window will return here automatically when %1 sends us back the authorization code.": "Genehmigen Sie den Zugriff in Ihrem Browser. Das Fenster kehrt automatisch hierher zurück, wenn %1 uns den Autorisierungscode zurücksendet."
   },
   "At start": {
-    "At start": "Bei Beginn"
+    "At start": "Zu Beginn"
   },
   "Attendees": {
     "Attendees": "Teilnehmer"
@@ -405,13 +405,13 @@
     "Close": "Schließen"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Einstellungen schließen"
   },
   "Close behavior": {
     "Close behavior": "Schließverhalten"
   },
   "Close the window": {
-    "Close the window": ""
+    "Close the window": "Fenster schließen"
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Durch Schließen wird das Fenster ausgeblendet; öffnen Sie es erneut über Ihren App-Launcher."
@@ -435,7 +435,7 @@
     "Completed": "Abgeschlossen"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Compositor-Titelleisten"
   },
   "Confirm": {
     "Confirm": "Bestätigen"
@@ -870,7 +870,7 @@
     "Layer opacity": "Ebenen-Opazität"
   },
   "Layout": {
-    "Layout": ""
+    "Layout": "Layout"
   },
   "Length used when creating events.": {
     "Length used when creating events.": "Länge, die bei der Erstellung von Ereignissen verwendet wird."
@@ -927,7 +927,7 @@
     "Marked as not done": "Als nicht erledigt markiert"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Maximieren"
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Maximale Anzahl an Titelzeilen pro Ereignis in der Monatsansicht."
@@ -1008,7 +1008,7 @@
     "Moved 1 event": "1 Ereignis verschoben"
   },
   "Moving a recurring event moves its entire series.": {
-    "Moving a recurring event moves its entire series.": "Das Verschieben eines wiederkehrenden Ereignisses verschiebt die gesamte Serie."
+    "Moving a recurring event moves its entire series.": "Das Verschieben eines wiederkehrenden Ereignisses verschiebt dessen gesamte Serie."
   },
   "My calendars": {
     "My calendars": "Meine Kalender"
@@ -1095,7 +1095,7 @@
     "No theme file selected": "Keine Theme-Datei ausgewählt"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Kein Titelbereich, mit Strg+Q schließen"
   },
   "No writable calendar available": {
     "No writable calendar available": "Kein beschreibbarer Kalender verfügbar"
@@ -1122,7 +1122,7 @@
     "Notifications": "Benachrichtigungen"
   },
   "Notify for all-day events without their own reminders.": {
-    "Notify for all-day events without their own reminders.": "Benachrichtigen bei ganztägigen Ereignissen ohne eigene Erinnerungen."
+    "Notify for all-day events without their own reminders.": "Benachrichtigen für ganztägige Ereignisse ohne deren eigene Erinnerungen."
   },
   "Off": {
     "Off": "Aus"
@@ -1377,7 +1377,7 @@
     "Restart required": "Neustart erforderlich"
   },
   "Restore": {
-    "Restore": ""
+    "Restore": "Wiederherstellen"
   },
   "Revision": {
     "Revision": "Revision"
@@ -1677,7 +1677,7 @@
     "Typography": "Typografie"
   },
   "Unavailable while compositor title bars are on.": {
-    "Unavailable while compositor title bars are on.": ""
+    "Unavailable while compositor title bars are on.": "Nicht verfügbar, solange Titelleisten des Compositors eingeschaltet sind."
   },
   "Undo": {
     "Undo": "Rückgängig machen"
