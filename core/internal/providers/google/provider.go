@@ -310,21 +310,17 @@ func (p *Provider) RespondToEvent(ctx context.Context, c cal.Calendar, ev *cal.E
 		return nil, errors.New("respond google event: missing remote id")
 	}
 
-	self := strings.ToLower(p.account.ID)
+	self := cal.SelfAttendeeIndex(ev.Attendees, p.account.SelfEmail())
+	if self < 0 {
+		return nil, fmt.Errorf("respond google event: %q is not an attendee", p.account.SelfEmail())
+	}
 	attendees := toGoogleAttendees(ev.Attendees)
-	found := false
-	for _, a := range attendees {
-		if !strings.EqualFold(a.Email, self) {
-			continue
-		}
-		a.ResponseStatus = toGoogleResponse(response)
-		found = true
-	}
-	if !found {
-		return nil, fmt.Errorf("respond google event: %q is not an attendee", self)
-	}
+	attendees[self].ResponseStatus = toGoogleResponse(response)
 
-	remoteID := googleRespondTargetID(ev)
+	remoteID, err := p.respondTargetID(ctx, c, ev)
+	if err != nil {
+		return nil, fmt.Errorf("respond google event: %w", err)
+	}
 	updated, err := googleCall(ctx, p, false, func() (*calendar.Event, error) {
 		return p.svc.Events.Patch(c.RemoteID, remoteID, &calendar.Event{Attendees: attendees}).Context(ctx).Do()
 	})
@@ -335,21 +331,42 @@ func (p *Provider) RespondToEvent(ctx context.Context, c cal.Calendar, ev *cal.E
 }
 
 // A synced exception row already carries its instance id as RemoteID; only a
-// reply synthesized from the master (RemoteID == RecurringID) needs one built.
-func googleRespondTargetID(ev *cal.Event) string {
+// reply synthesized from the master (RemoteID == RecurringID) needs one resolved.
+func (p *Provider) respondTargetID(ctx context.Context, c cal.Calendar, ev *cal.Event) (string, error) {
 	if ev.OriginalStart.IsZero() || ev.RecurringID == "" || ev.RemoteID != ev.RecurringID {
-		return ev.RemoteID
+		return ev.RemoteID, nil
 	}
-	return googleInstanceID(ev.RemoteID, ev.OriginalStart, ev.AllDay)
+	return p.instanceID(ctx, c, ev.RemoteID, ev.OriginalStart)
 }
 
-// googleInstanceID addresses one occurrence of a recurring event: the master id
-// plus the occurrence's original start, in the format instances() ids use.
-func googleInstanceID(masterID string, originalStart time.Time, allDay bool) string {
-	if allDay {
-		return masterID + "_" + originalStart.UTC().Format("20060102")
+// Instance ids cannot be built from the master id: a split series master ends
+// in _R<start> while its instances keep the base id (#195).
+func (p *Provider) instanceID(ctx context.Context, c cal.Calendar, masterID string, originalStart time.Time) (string, error) {
+	pageToken := ""
+	for {
+		call := p.svc.Events.Instances(c.RemoteID, masterID).
+			Context(ctx).
+			TimeMin(originalStart.Format(time.RFC3339)).
+			TimeMax(originalStart.Add(24*time.Hour).Format(time.RFC3339)).
+			Fields("nextPageToken", "items(id,originalStartTime)")
+		if pageToken != "" {
+			call = call.PageToken(pageToken)
+		}
+
+		res, err := googleCall(ctx, p, true, func() (*calendar.Events, error) { return call.Do() })
+		if err != nil {
+			return "", fmt.Errorf("list instances: %w", err)
+		}
+		for _, item := range res.Items {
+			if start, _, _ := fromGoogleTime(item.OriginalStartTime); start.Equal(originalStart) {
+				return item.Id, nil
+			}
+		}
+		if res.NextPageToken == "" {
+			return "", fmt.Errorf("no instance at %s", originalStart.UTC().Format(time.RFC3339))
+		}
+		pageToken = res.NextPageToken
 	}
-	return masterID + "_" + originalStart.UTC().Format("20060102T150405Z")
 }
 
 func toGoogleResponse(canonical string) string {

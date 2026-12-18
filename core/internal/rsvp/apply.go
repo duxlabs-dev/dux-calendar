@@ -70,6 +70,9 @@ func Apply(ctx context.Context, s Stores, eventID, response string, occurrenceSt
 
 	ev := eventconv.FromEnt(entEv)
 	if !occurrenceStart.IsZero() && ev.Recurrence != nil {
+		if ev.AllDay {
+			occurrenceStart = calendar.AllDayDate(occurrenceStart)
+		}
 		duration := ev.End.Sub(ev.Start)
 		ev.RecurringID = ev.UID
 		ev.OriginalStart = occurrenceStart

@@ -461,20 +461,13 @@ func exDateValue(occStart time.Time, allDay bool) string {
 	return occStart.UTC().Format("20060102T150405Z")
 }
 
-// allDayDate pins an all-day instant to UTC midnight of the calendar date it
-// was written with, so a client's local offset never shifts the day.
-func allDayDate(t time.Time) time.Time {
-	y, m, d := t.Date()
-	return time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
-}
-
 func parseOccurrenceStart(raw string, allDay bool) (time.Time, error) {
 	t, err := time.Parse(time.RFC3339, raw)
 	if err != nil {
 		return time.Time{}, fmt.Errorf("occurrenceStart must be RFC3339: %v", err)
 	}
 	if allDay {
-		return allDayDate(t), nil
+		return calendar.AllDayDate(t), nil
 	}
 	return t, nil
 }
@@ -540,7 +533,7 @@ func eventFromParams(base calendar.Event, p map[string]any) (calendar.Event, err
 			return base, fmt.Errorf("%s must be RFC3339: %v", key, err)
 		}
 		if base.AllDay {
-			t = allDayDate(t)
+			t = calendar.AllDayDate(t)
 		}
 		*dst = t
 	}
