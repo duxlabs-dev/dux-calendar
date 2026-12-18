@@ -195,7 +195,7 @@
     "Account options": "Kontoeinstellungen"
   },
   "Account problem — click for options": {
-    "Account problem — click for options": "Kontoproblem — für Optionen klicken"
+    "Account problem — click for options": "Problem mit Konto — für Optionen klicken"
   },
   "Accounts": {
     "Accounts": "Konten"
@@ -501,7 +501,7 @@
     "Core hours": "Kernzeiten"
   },
   "Could not read that file — expected a JSON color theme.": {
-    "Could not read that file — expected a JSON color theme.": "Datei konnte nicht gelesen werden – ein JSON-Farb-Theme erwartet."
+    "Could not read that file — expected a JSON color theme.": "Diese Datei konnte nicht gelesen werden – erwartet wurde ein JSON-Farb-Theme."
   },
   "Could not read that file.": {
     "Could not read that file.": "Diese Datei konnte nicht gelesen werden."
@@ -615,7 +615,7 @@
     "Delete event…": "Ereignis löschen …"
   },
   "Delete occurrence": {
-    "Delete occurrence": "Vorkommen löschen"
+    "Delete occurrence": "Vorkommnis löschen"
   },
   "Delete selected events": {
     "Delete selected events": "Ausgewählte Ereignisse löschen"
@@ -762,7 +762,7 @@
     "First calendar": "Erster Kalender"
   },
   "First day shown in week and month views.": {
-    "First day shown in week and month views.": "Erster angezeigter Tag in Wochen- und Monatsansichten."
+    "First day shown in week and month views.": "In Wochen- und Monatsansichten angezeigter erster Tag."
   },
   "Focus or leave the sidebar": {
     "Focus or leave the sidebar": "Seitenleiste fokussieren oder verlassen"
@@ -807,10 +807,10 @@
     "High": "Hoch"
   },
   "Hour range shown in day and week views.": {
-    "Hour range shown in day and week views.": "Stundenbereich, der in Tages- und Wochenansichten angezeigt wird."
+    "Hour range shown in day and week views.": "In Tages- und Wochenansichten angezeigter Stundenbereich."
   },
   "How long the snooze button postpones a reminder.": {
-    "How long the snooze button postpones a reminder.": "Wie lange die Snooze-Schaltfläche eine Erinnerung verschiebt."
+    "How long the snooze button postpones a reminder.": "Wie lange die Schaltfläche \"Snooze\" eine Erinnerung aufschiebt."
   },
   "How often accounts are polled for changes.": {
     "How often accounts are polled for changes.": "Wie oft Konten auf Änderungen abgefragt werden."
@@ -1290,7 +1290,7 @@
     "Reconnect": "Erneut verbinden"
   },
   "Recurring event · conflicts checked through %1": {
-    "Recurring event · conflicts checked through %1": "Wiederkehrendes Ereignis · Konflikte geprüft bis %1"
+    "Recurring event · conflicts checked through %1": "Wiederkehrendes Ereignis · Konflikte überprüft bis zum %1"
   },
   "Recurring tasks are managed in %1.": {
     "Recurring tasks are managed in %1.": "Wiederkehrende Aufgaben werden in %1 verwaltet."
@@ -1545,7 +1545,7 @@
     "Start week on": "Woche beginnen am"
   },
   "Starting…": {
-    "Starting…": "Startet…"
+    "Starting…": "Start …"
   },
   "Status": {
     "Status": "Status"
@@ -1590,7 +1590,7 @@
     "System default (%1)": "Systemvorgabe (%1)"
   },
   "System preference unavailable — using dark.": {
-    "System preference unavailable — using dark.": "Systempräferenz nicht verfügbar — verwendet wird Dunkel."
+    "System preference unavailable — using dark.": "Systempräferenz nicht verfügbar — verwendet wird \"Dunkel\"."
   },
   "Task": {
     "Task": "Aufgabe"
@@ -1626,7 +1626,7 @@
     "Theme, shape and motion": "Theme, Form und Bewegung"
   },
   "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": {
-    "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": "Diese Ereignisse werden aus ihren Kalendern gelöscht. Bei wiederkehrenden Auswahlen werden nur die ausgewählten Vorkommen gelöscht."
+    "These events will be deleted from their calendars. Recurring selections delete only the selected occurrences.": "Diese Ereignisse werden aus deren Kalendern gelöscht. Wiederkehrende Auswahlen löschen nur die ausgewählten Vorkommnisse."
   },
   "Thickness": {
     "Thickness": "Dicke"
@@ -1752,7 +1752,7 @@
     "Weight": "Wichtung"
   },
   "What the window's close button does.": {
-    "What the window's close button does.": "Was die Schließen-Schaltfläche des Fensters bewirkt."
+    "What the window's close button does.": "Was die Schaltfläche \"Schließen\" des Fensters bewirkt."
   },
   "When all-day event reminders fire.": {
     "When all-day event reminders fire.": "Wann Erinnerungen für ganztägige Ereignisse ausgelöst werden."
