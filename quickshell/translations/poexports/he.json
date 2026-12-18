@@ -294,7 +294,7 @@
     "Apple ID": "Apple ID"
   },
   "Applies once the window is reopened.": {
-    "Applies once the window is reopened.": ""
+    "Applies once the window is reopened.": "השינוי ייכנס לתוקף עם פתיחת החלון מחדש."
   },
   "Apply and restart": {
     "Apply and restart": "החלה והפעלה מחדש"
@@ -405,13 +405,13 @@
     "Close": "סגירה"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "סגירת ההגדרות"
   },
   "Close behavior": {
     "Close behavior": "התנהגות סגירה"
   },
   "Close the window": {
-    "Close the window": ""
+    "Close the window": "סגירת החלון"
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "סגירה מסתירה את החלון; פתח/י אותו מחדש ממשגר האפליקציות שלך."
@@ -435,7 +435,7 @@
     "Completed": "הושלם"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "פסי הכותרת של הקומפוזיטור"
   },
   "Confirm": {
     "Confirm": "אשר/י"
@@ -870,7 +870,7 @@
     "Layer opacity": "שקיפות שכבה"
   },
   "Layout": {
-    "Layout": ""
+    "Layout": "פריסה"
   },
   "Length used when creating events.": {
     "Length used when creating events.": "האורך שמוגדר בעת יצירת אירועים."
@@ -927,7 +927,7 @@
     "Marked as not done": "סומן כלא הושלם"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "הגדלה"
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "מספר השורות המקסימלי לכותרת אירוע בתצוגת חודש."
@@ -1095,7 +1095,7 @@
     "No theme file selected": "לא נבחר קובץ ערכת נושא"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "ללא אזור כותרת. לסגירת החלון, לחץ/י על Ctrl+Q"
   },
   "No writable calendar available": {
     "No writable calendar available": "אין יומן זמין לכתיבה"
@@ -1377,7 +1377,7 @@
     "Restart required": "נדרשת הפעלה מחדש"
   },
   "Restore": {
-    "Restore": ""
+    "Restore": "החזרה לגודל הקודם"
   },
   "Revision": {
     "Revision": "מהדורה"
@@ -1677,7 +1677,7 @@
     "Typography": "טיפוגרפיה"
   },
   "Unavailable while compositor title bars are on.": {
-    "Unavailable while compositor title bars are on.": ""
+    "Unavailable while compositor title bars are on.": "לא ניתן לשנות את הפריסה כשפסי הכותרת של הקומפוזיטור פעילים."
   },
   "Undo": {
     "Undo": "ביטול"
