@@ -74,13 +74,13 @@
   {
     "term": "%1 time",
     "context": "%1 time",
-    "reference": "Services/DankCalService.qml:1186",
+    "reference": "Services/DankCalService.qml:1194",
     "comment": "recurrence label suffix for a fixed number of occurrences, singular, %1 is 1"
   },
   {
     "term": "%1 times",
     "context": "%1 times",
-    "reference": "Services/DankCalService.qml:1188",
+    "reference": "Services/DankCalService.qml:1196",
     "comment": "recurrence label suffix for a fixed number of occurrences, plural, %1 is a number"
   },
   {
@@ -428,7 +428,7 @@
   {
     "term": "Add account",
     "context": "Add account",
-    "reference": "Services/DankCalService.qml:1591, Modules/CalendarSidebar.qml:1028, Modals/AccountAddModal.qml:221, Modals/AccountAddModal.qml:311, Modals/SettingsContent.qml:1502",
+    "reference": "Services/DankCalService.qml:1599, Modules/CalendarSidebar.qml:1028, Modals/AccountAddModal.qml:221, Modals/AccountAddModal.qml:311, Modals/SettingsContent.qml:1502",
     "comment": "account add modal header title | account add modal window title | add account button on accounts page | sidebar button to add a provider account | toast action to re-add an account that failed to reconnect"
   },
   {
@@ -1010,13 +1010,13 @@
   {
     "term": "Couldn't reconnect. Add the account again to sign in.",
     "context": "Couldn't reconnect. Add the account again to sign in.",
-    "reference": "Services/DankCalService.qml:1621",
+    "reference": "Services/DankCalService.qml:1629",
     "comment": "toast when reconnecting an account fails"
   },
   {
     "term": "Couldn't update task",
     "context": "Couldn't update task",
-    "reference": "Services/DankCalService.qml:1347",
+    "reference": "Services/DankCalService.qml:1355",
     "comment": "toast when a task update fails"
   },
   {
@@ -1790,7 +1790,7 @@
   {
     "term": "Local",
     "context": "Local",
-    "reference": "Services/DankCalService.qml:1835, Modals/AccountAddModal.qml:127, Modals/AccountAddModal.qml:511, Modals/SettingsContent.qml:1352",
+    "reference": "Services/DankCalService.qml:1843, Modals/AccountAddModal.qml:127, Modals/AccountAddModal.qml:511, Modals/SettingsContent.qml:1352",
     "comment": "local provider name in account add modal | local provider name in account list | provider label for a local account"
   },
   {
@@ -1844,7 +1844,7 @@
   {
     "term": "Marked as not done",
     "context": "Marked as not done",
-    "reference": "Services/DankCalService.qml:1350",
+    "reference": "Services/DankCalService.qml:1358",
     "comment": "toast after un-completing a task"
   },
   {
@@ -2720,19 +2720,19 @@
   {
     "term": "Repeats",
     "context": "Repeats",
-    "reference": "Services/DankCalService.qml:1167, Modals/EventDetailsModal.qml:299",
+    "reference": "Services/DankCalService.qml:1175, Modals/EventDetailsModal.qml:299",
     "comment": "generic recurrence label for an unrecognized rule"
   },
   {
     "term": "Repeats every %1",
     "context": "Repeats every %1",
-    "reference": "Services/DankCalService.qml:1169",
+    "reference": "Services/DankCalService.qml:1177",
     "comment": "recurrence label, %1 is a unit like 'day'"
   },
   {
     "term": "Repeats every %1 %2",
     "context": "Repeats every %1 %2",
-    "reference": "Services/DankCalService.qml:1169",
+    "reference": "Services/DankCalService.qml:1177",
     "comment": "recurrence label, %1 is a count and %2 a unit like 'weeks'"
   },
   {
@@ -3188,7 +3188,7 @@
   {
     "term": "Task completed",
     "context": "Task completed",
-    "reference": "Services/DankCalService.qml:1350",
+    "reference": "Services/DankCalService.qml:1358",
     "comment": "toast after completing a task"
   },
   {
@@ -3260,7 +3260,7 @@
   {
     "term": "This account cannot be reconnected — remove it and add it again.",
     "context": "This account cannot be reconnected — remove it and add it again.",
-    "reference": "Services/DankCalService.qml:1612",
+    "reference": "Services/DankCalService.qml:1620",
     "comment": "error when reconnect is unavailable for a provider"
   },
   {
@@ -3356,7 +3356,7 @@
   {
     "term": "Undo",
     "context": "Undo",
-    "reference": "Services/DankCalService.qml:1351",
+    "reference": "Services/DankCalService.qml:1359",
     "comment": "toast undo action"
   },
   {
@@ -3578,13 +3578,13 @@
   {
     "term": "day",
     "context": "day",
-    "reference": "Services/DankCalService.qml:1161",
+    "reference": "Services/DankCalService.qml:1169",
     "comment": "recurrence unit singular"
   },
   {
     "term": "days",
     "context": "days",
-    "reference": "Services/DankCalService.qml:1161, Widgets/DankRecurrencePicker.qml:63",
+    "reference": "Services/DankCalService.qml:1169, Widgets/DankRecurrencePicker.qml:63",
     "comment": "recurrence unit plural"
   },
   {
@@ -3608,19 +3608,19 @@
   {
     "term": "month",
     "context": "month",
-    "reference": "Services/DankCalService.qml:1163",
+    "reference": "Services/DankCalService.qml:1171",
     "comment": "recurrence unit singular"
   },
   {
     "term": "months",
     "context": "months",
-    "reference": "Services/DankCalService.qml:1163, Widgets/DankRecurrencePicker.qml:71",
+    "reference": "Services/DankCalService.qml:1171, Widgets/DankRecurrencePicker.qml:71",
     "comment": "recurrence unit plural"
   },
   {
     "term": "on %1",
     "context": "on %1",
-    "reference": "Services/DankCalService.qml:1183",
+    "reference": "Services/DankCalService.qml:1191",
     "comment": "recurrence label suffix listing weekdays, %1 like 'Mon, Wed'"
   },
   {
@@ -3668,7 +3668,7 @@
   {
     "term": "until %1",
     "context": "until %1",
-    "reference": "Services/DankCalService.qml:1190",
+    "reference": "Services/DankCalService.qml:1198",
     "comment": "recurrence label suffix with an end date"
   },
   {
@@ -3680,25 +3680,25 @@
   {
     "term": "week",
     "context": "week",
-    "reference": "Services/DankCalService.qml:1162",
+    "reference": "Services/DankCalService.qml:1170",
     "comment": "recurrence unit singular"
   },
   {
     "term": "weeks",
     "context": "weeks",
-    "reference": "Services/DankCalService.qml:1162, Widgets/DankRecurrencePicker.qml:67",
+    "reference": "Services/DankCalService.qml:1170, Widgets/DankRecurrencePicker.qml:67",
     "comment": "recurrence unit plural"
   },
   {
     "term": "year",
     "context": "year",
-    "reference": "Services/DankCalService.qml:1164",
+    "reference": "Services/DankCalService.qml:1172",
     "comment": "recurrence unit singular"
   },
   {
     "term": "years",
     "context": "years",
-    "reference": "Services/DankCalService.qml:1164, Widgets/DankRecurrencePicker.qml:75",
+    "reference": "Services/DankCalService.qml:1172, Widgets/DankRecurrencePicker.qml:75",
     "comment": "recurrence unit plural"
   },
   {

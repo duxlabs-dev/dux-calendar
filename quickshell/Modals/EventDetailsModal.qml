@@ -40,7 +40,7 @@ FloatingWindow {
     readonly property bool isOccurrence: (event.recurringId || "") !== "" && (event.recurrence || []).length > 0
     readonly property bool isRecurring: (event.recurrence || []).length > 0
     readonly property bool hasSeries: isRecurring || (event.recurringId || "") !== ""
-    readonly property bool showScopePrompt: EventUtils.needsEditScope(createMode, hasSeries, DankCalService.calendarAccountKind(event.calendarId))
+    readonly property bool showScopePrompt: EventUtils.needsEditScope(createMode, hasSeries, DankCalService.calendarSupportsOccurrenceEdit(event.calendarId))
     readonly property int maxReminders: 5
 
     readonly property var reminderOptions: [

@@ -105,15 +105,11 @@ function createFields(event, dayOffset, calendarId, preserveRecurrence) {
     return fields
 }
 
-function supportsOccurrenceEdit(accountKind) {
-    return accountKind === "local" || accountKind === "caldav"
+function needsEditScope(createMode, hasSeries, supportsOccurrenceEdit) {
+    return !createMode && hasSeries && supportsOccurrenceEdit
 }
 
-function needsEditScope(createMode, hasSeries, accountKind) {
-    return !createMode && hasSeries && supportsOccurrenceEdit(accountKind)
-}
-
-function moveFields(event, dayOffset, minuteOffset, accountKind) {
+function moveFields(event, dayOffset, minuteOffset, supportsOccurrenceEdit) {
     const minutes = event.allDay ? 0 : (minuteOffset || 0)
     const fields = {
         "start": wireTime(shiftDateTime(event.start, dayOffset, minutes), event.allDay),
@@ -122,7 +118,7 @@ function moveFields(event, dayOffset, minuteOffset, accountKind) {
     const recurring = (event.recurringId || "") !== "" || (event.recurrence || []).length > 0
     if (recurring) {
         fields.occurrenceStart = wireTime(event.originalStart || event.start, event.allDay)
-        if (supportsOccurrenceEdit(accountKind))
+        if (supportsOccurrenceEdit)
             fields.scope = (event.recurrence || []).length > 0 ? "series" : "occurrence"
     }
     return fields

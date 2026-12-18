@@ -148,6 +148,7 @@ func mapCalendars(items []*ent.Calendar) []map[string]any {
 			entry["accountId"] = acc.ID
 			entry["accountKind"] = string(acc.Kind)
 			entry["accountName"] = acc.DisplayName
+			entry["supportsOccurrenceEdit"] = supportsOverrideKind(calendar.AccountKind(acc.Kind))
 		}
 		out = append(out, entry)
 	}

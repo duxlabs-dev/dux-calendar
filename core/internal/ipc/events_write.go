@@ -177,7 +177,7 @@ func handleEventUpdate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 
 	writesOverride := scope == editScopeOccurrence ||
 		(scope == editScopeSeries && isSeries && entEv.RecurringID != "")
-	if writesOverride && !supportsOverrides(provider) {
+	if writesOverride && !supportsOverrideKind(provider.Kind()) {
 		w.RespondError(req.ID, "editing a single occurrence is not supported for this calendar")
 		return
 	}
@@ -336,7 +336,7 @@ func deleteEventSeries(ctx context.Context, w *ConnWriter, req Request, deps Dep
 	}
 	defer provider.Close()
 
-	if supportsOverrides(provider) {
+	if supportsOverrideKind(provider.Kind()) {
 		if err := promoteOverrides(ctx, deps, provider, domCal, entEv); err != nil {
 			w.RespondError(req.ID, err.Error())
 			return
@@ -385,11 +385,12 @@ func promoteOverrides(ctx context.Context, deps Deps, provider calendar.Provider
 	return nil
 }
 
-// supportsOverrides reports whether the provider stores RECURRENCE-ID
+// supportsOverrideKind reports whether an account kind stores RECURRENCE-ID
 // components. Occurrence edits and the promotion on series delete are limited
-// to those providers; the rest keep the existing series delete.
-func supportsOverrides(provider calendar.Provider) bool {
-	switch provider.Kind() {
+// to those kinds; the rest keep the existing series delete. mapCalendars
+// publishes the same predicate to the shell as supportsOccurrenceEdit.
+func supportsOverrideKind(kind calendar.AccountKind) bool {
+	switch kind {
 	case calendar.AccountLocal, calendar.AccountCalDAV:
 		return true
 	default:

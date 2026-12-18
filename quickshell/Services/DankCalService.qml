@@ -1035,7 +1035,7 @@ Singleton {
     function moveEvents(eventsToMove, dayOffset, minuteOffset, callback) {
         const params = eventsToMove.map(event => Object.assign({
                 "id": event.id
-            }, EventUtils.moveFields(event, dayOffset, minuteOffset, calendarAccountKind(event.calendarId))));
+            }, EventUtils.moveFields(event, dayOffset, minuteOffset, calendarSupportsOccurrenceEdit(event.calendarId))));
         mutateEvents("events.update", params, callback);
     }
 
@@ -1121,6 +1121,14 @@ Singleton {
             return "";
         const acc = accountById(cal.accountId);
         return acc ? (acc.kind || "") : "";
+    }
+
+    // calendarSupportsOccurrenceEdit reports whether the calendar's provider
+    // stores RECURRENCE-ID overrides. The flag comes from Go so the shell
+    // never offers a scope the backend rejects.
+    function calendarSupportsOccurrenceEdit(calendarId) {
+        const cal = calendarById(calendarId);
+        return !!(cal && cal.supportsOccurrenceEdit);
     }
 
     // recurrenceLabel summarizes an event's or task's RRULE for display. It
