@@ -195,6 +195,10 @@ DankOverlayDialog {
                 {
                     "keys": ["?"],
                     "label": I18n.tr("Toggle this help", "keyboard shortcut description")
+                },
+                {
+                    "keys": ["Ctrl+Q"],
+                    "label": I18n.tr("Close the window", "keyboard shortcut description")
                 }
             ]
         }

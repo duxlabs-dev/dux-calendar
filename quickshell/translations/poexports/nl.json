@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": "Toepassen en herstarten"
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "Sluiten"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Sluitgedrag"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Sluiten verbergt het venster; open het opnieuw via het startmenu."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Voltooid"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Bevestigen"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": "Laagdekking"
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Gebruikte duur bij het aanmaken van afspraken."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Gemarkeerd als niet voltooid"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Maximaal aantal titelregels per gebeurtenis in de maandweergave."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Geen themabestand geselecteerd"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Geen beschrijfbare agenda beschikbaar"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "Uit"
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "Bij uit worden vensters door de compositor gedecoreerd. Geopende vensters worden bijgewerkt wanneer ze opnieuw worden geopend."
   },
   "Offline": {
     "Offline": "Offline"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": "Herstart vereist"
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": "Revisie"
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Tijdnotatie"
   },
-  "Title bars": {
-    "Title bars": "Titelbalken"
-  },
   "Title is required": {
     "Title is required": "Titel is verplicht"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "Typografie"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Ongedaan maken"

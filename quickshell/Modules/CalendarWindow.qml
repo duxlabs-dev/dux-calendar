@@ -14,10 +14,27 @@ FloatingWindow {
     signal hideRequested
 
     property bool isCompactMode: width < 760
+    readonly property string windowLayout: SettingsData.effectiveWindowLayout
+    readonly property real chromeHeight: {
+        switch (windowLayout) {
+        case "handle":
+            return handleLoader.height;
+        case "hidden":
+            return Theme.windowInset;
+        default:
+            return header.height;
+        }
+    }
     property bool menuVisible: false
     property string currentView: SettingsData.lastView
+    property bool settingsOpen: false
+    property int settingsTab: 0
+    readonly property bool settingsPopout: SettingsData.settingsWindow === "window"
+    readonly property bool inlineSettingsOpen: settingsOpen && !settingsPopout
+    readonly property bool popoutSettingsOpen: settingsOpen && settingsPopout
     onMaximizedChanged: focusScope.forceActiveFocus()
     onCurrentViewChanged: {
+        closeInlineSettings();
         SettingsData.lastView = currentView;
         rangeAnchorTime = 0;
         displayDate = alignedDisplayDate(displayDate);
@@ -287,6 +304,13 @@ FloatingWindow {
         openCreateEvent();
     }
 
+    function openWindowMenu(item, x, y) {
+        windowMenuLoader.active = true;
+        const menu = windowMenuLoader.item as DMenu;
+        const at = item.mapToItem(focusScope, x, y);
+        menu.openAt(I18n.isRtl ? at.x - menu.width : at.x, at.y);
+    }
+
     function requestClose() {
         switch (SettingsData.closeBehavior) {
         case "quit":
@@ -299,8 +323,13 @@ FloatingWindow {
     }
 
     function openSettings() {
-        settingsLoader.active = true;
-        settingsLoader.item.show();
+        settingsOpen = true;
+    }
+
+    function closeInlineSettings() {
+        if (!inlineSettingsOpen)
+            return;
+        settingsOpen = false;
     }
 
     function openAddAccount() {
@@ -407,6 +436,7 @@ FloatingWindow {
     }
 
     function goToEvent(event) {
+        closeInlineSettings();
         displayDate = alignedDisplayDate(event.start);
         selectedDate = event.start;
         openEventDetails(event);
@@ -460,11 +490,37 @@ FloatingWindow {
         Component.onCompleted: forceActiveFocus()
 
         Shortcut {
+            enabled: !window.inlineSettingsOpen
             sequences: [StandardKey.Find]
             onActivated: window.openSearch()
         }
 
+        // Keys, not a Shortcut: the settings window's Ctrl+Q would make it ambiguous.
         Keys.onPressed: event => {
+            if (event.key === Qt.Key_Q && event.modifiers === Qt.ControlModifier) {
+                window.requestClose();
+                event.accepted = true;
+                return;
+            }
+            if (window.inlineSettingsOpen) {
+                switch (event.key) {
+                case Qt.Key_Escape:
+                    window.settingsOpen = false;
+                    break;
+                case Qt.Key_Comma:
+                    if (event.modifiers !== Qt.ControlModifier) {
+                        event.accepted = false;
+                        return;
+                    }
+                    window.settingsOpen = false;
+                    break;
+                default:
+                    event.accepted = false;
+                    return;
+                }
+                event.accepted = true;
+                return;
+            }
             if (helpOverlay.visible) {
                 switch (event.key) {
                 case Qt.Key_Escape:
@@ -671,8 +727,10 @@ FloatingWindow {
                 }
                 {
                     const selected = eventSelection.events();
-                    if (selected.length > 0)
+                    if (selected.length > 0) {
                         eventMenu.showForEvent(selected[0], focusScope, focusScope.width / 2, focusScope.height / 2);
+                        eventMenu.highlightEdge(false);
+                    }
                 }
                 break;
             case Qt.Key_Slash:
@@ -706,43 +764,46 @@ FloatingWindow {
             event.accepted = true;
         }
 
-        Column {
+        Item {
             anchors.fill: parent
-            spacing: 0
 
             DWindowHeader {
                 id: header
-                width: parent.width
+                anchors.left: parent.left
+                anchors.right: parent.right
                 z: 10
+                visible: window.windowLayout === "integrated"
                 controls: windowControls
-                title: I18n.tr("Calendar", "main window title bar text")
+                title: window.inlineSettingsOpen ? I18n.tr("Settings", "settings window header title") : I18n.tr("Calendar", "main window title bar text")
                 onCloseRequested: window.requestClose()
+            }
+
+            // Under a handle too: the band beside its grip still moves the window.
+            Loader {
+                anchors.left: parent.left
+                anchors.right: parent.right
+                height: window.chromeHeight
+                active: window.windowLayout !== "integrated"
+                sourceComponent: DWindowDragArea {
+                    id: insetDrag
+                    controls: windowControls
+                    onMenuRequested: at => window.openWindowMenu(insetDrag, at.x, at.y)
+                }
             }
 
             Item {
                 id: bodyArea
-                width: parent.width
-                height: parent.height - header.height
+                anchors.fill: parent
+                anchors.topMargin: window.chromeHeight
                 clip: true
-
-                readonly property real minSidebarWidth: 200
-                readonly property real maxSidebarWidth: Math.max(minSidebarWidth, width - 360)
-                property real liveSidebarWidth: SettingsData.sidebarWidth
-
-                Connections {
-                    target: SettingsData
-                    function onSidebarWidthChanged() {
-                        if (!sidebarResizer.dragging)
-                            bodyArea.liveSidebarWidth = SettingsData.sidebarWidth;
-                    }
-                }
+                visible: !window.inlineSettingsOpen
 
                 CalendarSidebar {
                     id: sidebar
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    width: window.isCompactMode ? parent.width : Math.max(bodyArea.minSidebarWidth, Math.min(bodyArea.maxSidebarWidth, bodyArea.liveSidebarWidth))
+                    width: window.isCompactMode ? parent.width : sidebarSplitter.sidebarWidth
                     visible: window.sidebarVisible
                     currentView: window.currentView
                     selectedDate: window.selectedDate
@@ -759,60 +820,6 @@ FloatingWindow {
                     onCreateTaskRequested: window.openCreateTask()
                     onTaskClicked: task => window.openTaskDetails(task)
                     onAddAccountRequested: window.openAddAccount()
-                }
-
-                Item {
-                    id: sidebarResizer
-                    anchors.left: sidebar.right
-                    anchors.leftMargin: -width / 2
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                    width: Theme.spacingS
-                    z: 10
-                    visible: !window.isCompactMode && window.sidebarVisible
-
-                    property bool dragging: false
-                    property real pressX: 0
-                    property real startWidth: 0
-
-                    Rectangle {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        width: Theme.outlineWidthFocused
-                        height: parent.height
-                        radius: Theme.fullRadius(width, height)
-                        color: Theme.primary
-                        visible: resizeArea.containsMouse || sidebarResizer.dragging
-                    }
-
-                    MouseArea {
-                        id: resizeArea
-                        anchors.fill: parent
-                        anchors.leftMargin: -Theme.spacingXS
-                        anchors.rightMargin: -Theme.spacingXS
-                        hoverEnabled: true
-                        cursorShape: Qt.SizeHorCursor
-                        onPressed: mouse => {
-                            sidebarResizer.dragging = true;
-                            sidebarResizer.pressX = mapToItem(bodyArea, mouse.x, 0).x;
-                            sidebarResizer.startWidth = sidebar.width;
-                        }
-                        onPositionChanged: mouse => {
-                            if (!sidebarResizer.dragging)
-                                return;
-                            const px = mapToItem(bodyArea, mouse.x, 0).x;
-                            const dir = I18n.isRtl ? -1 : 1;
-                            const w = sidebarResizer.startWidth + dir * (px - sidebarResizer.pressX);
-                            bodyArea.liveSidebarWidth = Math.max(bodyArea.minSidebarWidth, Math.min(bodyArea.maxSidebarWidth, w));
-                        }
-                        onReleased: {
-                            sidebarResizer.dragging = false;
-                            SettingsData.sidebarWidth = Math.round(bodyArea.liveSidebarWidth);
-                        }
-                        onCanceled: {
-                            sidebarResizer.dragging = false;
-                            SettingsData.sidebarWidth = Math.round(bodyArea.liveSidebarWidth);
-                        }
-                    }
                 }
 
                 Rectangle {
@@ -877,7 +884,43 @@ FloatingWindow {
                         onEventRescheduleRequested: (ev, dayOffset, minuteOffset) => window.requestEventShift(ev, dayOffset, minuteOffset)
                         onTaskClicked: task => window.openTaskDetails(task)
                         onCreateTaskRequested: window.openCreateTask()
+                        windowDragControls: window.windowLayout === "integrated" ? null : windowControls
+                        onWindowMenuRequested: (item, x, y) => window.openWindowMenu(item, x, y)
                     }
+                }
+
+                DSidebarSplitter {
+                    id: sidebarSplitter
+
+                    anchors.left: sidebar.right
+                    anchors.leftMargin: -width / 2
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    visible: !window.isCompactMode && window.sidebarVisible
+                    cacheKey: "calendar"
+                    minimumWidth: 200
+                    maximumWidth: bodyArea.width - 360
+                }
+            }
+
+            Loader {
+                id: inlineSettingsLoader
+                anchors.fill: bodyArea
+                active: window.inlineSettingsOpen
+                onLoaded: item.forceActiveFocus()
+                onActiveChanged: {
+                    if (active || window.popoutSettingsOpen)
+                        return;
+                    focusScope.forceActiveFocus();
+                }
+                sourceComponent: SettingsView {
+                    embedded: true
+                    hostWindow: window
+                    currentTabIndex: window.settingsTab
+                    onCurrentTabIndexChanged: window.settingsTab = currentTabIndex
+                    windowDragControls: window.windowLayout === "integrated" ? null : windowControls
+                    onCloseRequested: window.settingsOpen = false
+                    onAddAccountRequested: window.openAddAccount()
                 }
             }
         }
@@ -896,6 +939,7 @@ FloatingWindow {
             anchors.bottomMargin: Theme.spacingL
             width: Math.min(implicitWidth, parent.width - Theme.spacingL * 2)
             z: 90
+            visible: opacity > 0 && !window.inlineSettingsOpen
             controller: eventSelection
             onDeleteRequested: {
                 const selected = eventSelection.events();
@@ -910,12 +954,60 @@ FloatingWindow {
         targetWindow: window
     }
 
+    // After the resize edges, so the top edge under the grip moves the window instead.
+    Loader {
+        id: handleLoader
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        active: window.windowLayout === "handle"
+        height: active ? implicitHeight : 0
+        sourceComponent: DWindowHandle {
+            controls: windowControls
+            onCloseRequested: window.requestClose()
+        }
+    }
+
+    // The window menu of the inset band and toolbar, built on first right-click.
+    Loader {
+        id: windowMenuLoader
+        active: false
+        sourceComponent: DMenu {
+            id: windowMenu
+            parent: focusScope
+
+            DMenuItem {
+                visible: windowControls.canMaximize
+                iconName: window.maximized ? "fullscreen_exit" : "fullscreen"
+                text: window.maximized ? I18n.tr("Restore", "window handle menu item") : I18n.tr("Maximize", "window handle menu item")
+                onClicked: {
+                    windowMenu.close();
+                    windowControls.tryToggleMaximize();
+                }
+            }
+
+            DMenuItem {
+                iconName: "close"
+                text: I18n.tr("Close", "window handle menu item that closes the window")
+                onClicked: {
+                    windowMenu.close();
+                    window.requestClose();
+                }
+            }
+        }
+    }
+
     Loader {
         id: settingsLoader
-        active: false
+        active: window.popoutSettingsOpen
         sourceComponent: Component {
             SettingsModal {
                 parentWindow: window
+                currentTabIndex: window.settingsTab
+                onCurrentTabIndexChanged: window.settingsTab = currentTabIndex
+                onCloseRequested: {
+                    if (window.popoutSettingsOpen)
+                        window.settingsOpen = false;
+                }
                 onAddAccountRequested: window.openAddAccount()
             }
         }

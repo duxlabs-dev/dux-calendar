@@ -3,9 +3,9 @@ package main
 import (
 	"os"
 
-	"github.com/duxlabs-dev/dux-calendar/core/internal/qtbaseembed"
+	"github.com/duxlabs-dev/dux-calendar/core/internal/qtruntimeembed"
 	"github.com/duxlabs-dev/dux-go/log"
-	"github.com/duxlabs-dev/dux-go/qtbase"
+	"github.com/duxlabs-dev/dux-go/qtruntime"
 )
 
 var (
@@ -16,7 +16,7 @@ var (
 
 func main() {
 	log.SetEnvPrefix("DANKCAL")
-	qtbase.MaybeRunAndExit(qtbaseembed.Extract)
+	qtruntime.MaybeRunAndExit(qtruntimeembed.Extract)
 	if err := rootCmd.Execute(); err != nil {
 		log.Errorf("%v", err)
 		os.Exit(1)

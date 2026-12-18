@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "ID Apple"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": "Applica e riavvia"
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "Chiudi"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Comportamento alla chiusura"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "La chiusura nasconde la finestra; riaprila dal launcher delle applicazioni."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Completate"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Conferma"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": "Opacità dei livelli"
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Durata utilizzata durante la creazione degli eventi."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Segnata come non completata"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Numero massimo di righe del titolo per evento nella vista mensile."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Nessun file di tema selezionato"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Nessun calendario scrivibile disponibile"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "Disattivata"
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "Se disattivato, le finestre vengono decorate dal compositor. Le finestre aperte si aggiornano alla riapertura."
   },
   "Offline": {
     "Offline": "Offline"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": "Riavvio necessario"
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": "Revisione"
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Formato ora"
   },
-  "Title bars": {
-    "Title bars": "Barre del titolo"
-  },
   "Title is required": {
     "Title is required": "Il titolo è obbligatorio"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "Tipografia"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Annulla"

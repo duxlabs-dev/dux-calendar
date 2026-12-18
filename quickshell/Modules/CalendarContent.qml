@@ -1,7 +1,6 @@
 import QtQuick
 import qs.Common
 import qs.Services
-import qs.Widgets
 import qs.DCommon.Widgets
 import "views"
 
@@ -18,6 +17,8 @@ Item {
     property real rangeStartTime: 0
     property real rangeEndTime: 0
     property bool menuButtonVisible: false
+    // Set while the window has no title bar, so the toolbar's empty space moves it.
+    property FloatingWindowControls windowDragControls: null
 
     signal menuRequested
     signal todayRequested
@@ -40,6 +41,7 @@ Item {
     signal viewDayRequested(date day)
     signal createRangeRequested(date startDay, date endDay)
     signal createTimedRequested(date start, date end)
+    signal windowMenuRequested(Item item, real x, real y)
 
     function headerTitle() {
         switch (currentView) {
@@ -65,6 +67,16 @@ Item {
             readonly property bool stacked: navigationRow.width + titleButton.implicitWidth + actionsRow.width + Theme.spacingL * 2 + Theme.spacingS * 2 > width
             width: parent.width
             height: Theme.buttonHeightM * (stacked ? 2 : 1)
+
+            Loader {
+                anchors.fill: parent
+                active: root.windowDragControls !== null
+                sourceComponent: DWindowDragArea {
+                    id: toolbarDrag
+                    controls: root.windowDragControls
+                    onMenuRequested: at => root.windowMenuRequested(toolbarDrag, at.x, at.y)
+                }
+            }
 
             Row {
                 id: navigationRow

@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": ""
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": ""
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Zachowanie przy zamykaniu"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Zamknięcie okna ukryje je; otwórz je ponownie z menu aplikacji."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Ukończono"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Potwierdź"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": ""
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Domyślny czas trwania nowych wydarzeń."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Oznaczono jako nieukończone"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Maksymalna liczba wierszy tytułu zdarzenia w widoku miesiąca."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Nie wybrano pliku motywu."
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Brak dostępnego kalendarza z możliwością zapisu."
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": ""
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": ""
   },
   "Offline": {
     "Offline": "Offline"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": ""
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": ""
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Format czasu"
   },
-  "Title bars": {
-    "Title bars": ""
-  },
   "Title is required": {
     "Title is required": "Tytuł jest wymagany."
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": ""
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Cofnij"

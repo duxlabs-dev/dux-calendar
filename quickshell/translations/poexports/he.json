@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": "החלה והפעלה מחדש"
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "סגירה"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "התנהגות סגירה"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "סגירה מסתירה את החלון; פתח/י אותו מחדש ממשגר האפליקציות שלך."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "הושלם"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "אשר/י"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": "שקיפות שכבה"
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "האורך שמוגדר בעת יצירת אירועים."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "סומן כלא הושלם"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "מספר השורות המקסימלי לכותרת אירוע בתצוגת חודש."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "לא נבחר קובץ ערכת נושא"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "אין יומן זמין לכתיבה"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "כבוי"
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "כשהאפשרות כבויה, עיצוב החלונות נעשה על ידי מנהל התצוגה. חלונות שכבר פתוחים יתעדכנו לאחר פתיחתם מחדש."
   },
   "Offline": {
     "Offline": "לא מקוון"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": "נדרשת הפעלה מחדש"
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": "מהדורה"
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "תבנית זמן"
   },
-  "Title bars": {
-    "Title bars": "סרגלי כותרת"
-  },
   "Title is required": {
     "Title is required": "נדרשת כותרת"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "טיפוגרפיה"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "ביטול"

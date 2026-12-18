@@ -293,6 +293,9 @@
   "Apple ID": {
     "Apple ID": "Apple ID"
   },
+  "Applies once the window is reopened.": {
+    "Applies once the window is reopened.": ""
+  },
   "Apply and restart": {
     "Apply and restart": ""
   },
@@ -401,8 +404,14 @@
   "Close": {
     "Close": "Закрыть"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Поведение при закрытии"
+  },
+  "Close the window": {
+    "Close the window": ""
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Закрытие скрывает окно; откройте его заново из меню приложений."
@@ -424,6 +433,9 @@
   },
   "Completed": {
     "Completed": "Завершённые"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Confirm": {
     "Confirm": "Подтвердить"
@@ -857,6 +869,9 @@
   "Layer opacity": {
     "Layer opacity": ""
   },
+  "Layout": {
+    "Layout": ""
+  },
   "Length used when creating events.": {
     "Length used when creating events.": "Длительность, используемая при создании событий."
   },
@@ -910,6 +925,9 @@
   },
   "Marked as not done": {
     "Marked as not done": "Отмечено как невыполненное"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Максимальное количество строк в названии события в режиме месяца."
@@ -1076,6 +1094,9 @@
   "No theme file selected": {
     "No theme file selected": "Файл темы не выбран"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "No writable calendar available": {
     "No writable calendar available": "Нет доступного для записи календаря"
   },
@@ -1105,9 +1126,6 @@
   },
   "Off": {
     "Off": "Выкл."
-  },
-  "Off lets the compositor decorate windows. Open windows update when reopened.": {
-    "Off lets the compositor decorate windows. Open windows update when reopened.": "При значении «Выкл.» оформлением окон занимается композитор. Открытые окна обновятся после перезапуска."
   },
   "Offline": {
     "Offline": "Не в сети"
@@ -1357,6 +1375,9 @@
   },
   "Restart required": {
     "Restart required": ""
+  },
+  "Restore": {
+    "Restore": ""
   },
   "Revision": {
     "Revision": ""
@@ -1622,9 +1643,6 @@
   "Time format": {
     "Time format": "Формат времени"
   },
-  "Title bars": {
-    "Title bars": "Заголовки окон"
-  },
   "Title is required": {
     "Title is required": "Требуется название"
   },
@@ -1657,6 +1675,9 @@
   },
   "Typography": {
     "Typography": "Типографика"
+  },
+  "Unavailable while compositor title bars are on.": {
+    "Unavailable while compositor title bars are on.": ""
   },
   "Undo": {
     "Undo": "Отменить"
