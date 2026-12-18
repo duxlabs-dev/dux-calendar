@@ -294,7 +294,7 @@
     "Apple ID": "Apple ID"
   },
   "Applies once the window is reopened.": {
-    "Applies once the window is reopened.": ""
+    "Applies once the window is reopened.": "Wordt toegepast zodra het venster opnieuw wordt geopend."
   },
   "Apply and restart": {
     "Apply and restart": "Toepassen en herstarten"
@@ -405,13 +405,13 @@
     "Close": "Sluiten"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Instellingen sluiten"
   },
   "Close behavior": {
     "Close behavior": "Sluitgedrag"
   },
   "Close the window": {
-    "Close the window": ""
+    "Close the window": "Het venster sluiten"
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Sluiten verbergt het venster; open het opnieuw via het startmenu."
@@ -435,7 +435,7 @@
     "Completed": "Voltooid"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Titelbalken van compositor"
   },
   "Confirm": {
     "Confirm": "Bevestigen"
@@ -870,7 +870,7 @@
     "Layer opacity": "Laagdekking"
   },
   "Layout": {
-    "Layout": ""
+    "Layout": "Indeling"
   },
   "Length used when creating events.": {
     "Length used when creating events.": "Gebruikte duur bij het aanmaken van afspraken."
@@ -927,7 +927,7 @@
     "Marked as not done": "Gemarkeerd als niet voltooid"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Maximaliseren"
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Maximaal aantal titelregels per gebeurtenis in de maandweergave."
@@ -1095,7 +1095,7 @@
     "No theme file selected": "Geen themabestand geselecteerd"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Geen titelgebied, sluiten met Ctrl+Q"
   },
   "No writable calendar available": {
     "No writable calendar available": "Geen beschrijfbare agenda beschikbaar"
@@ -1377,7 +1377,7 @@
     "Restart required": "Herstart vereist"
   },
   "Restore": {
-    "Restore": ""
+    "Restore": "Herstellen"
   },
   "Revision": {
     "Revision": "Revisie"
@@ -1677,7 +1677,7 @@
     "Typography": "Typografie"
   },
   "Unavailable while compositor title bars are on.": {
-    "Unavailable while compositor title bars are on.": ""
+    "Unavailable while compositor title bars are on.": "Niet beschikbaar wanneer titelbalken van de compositor aanstaan."
   },
   "Undo": {
     "Undo": "Ongedaan maken"
