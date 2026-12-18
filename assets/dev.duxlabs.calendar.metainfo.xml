@@ -48,6 +48,14 @@
   </screenshots>
 
   <releases>
+    <release version="2.2.1" date="2026-12-18">
+      <description>
+        <ul>
+          <li>fix(rsvp): resolve google occurrence ids through instances</li>
+          <li>shared: bump qml-common &amp; qt-runtime</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.2.0" date="2026-12-17">
       <description>
         <ul>
