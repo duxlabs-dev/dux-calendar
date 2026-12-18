@@ -182,7 +182,7 @@ func deleteTaskInDirectory(dir, uid string) error {
 		return err
 	}
 
-	removeComponent(doc, ical.CompToDo, uid)
+	removeComponents(doc, ical.CompToDo, uid)
 	if len(doc.Children) == 0 {
 		return os.Remove(path)
 	}
@@ -194,7 +194,7 @@ func deleteTaskInFile(path, uid string) error {
 	if err != nil {
 		return err
 	}
-	if !removeComponent(doc, ical.CompToDo, uid) {
+	if !removeComponents(doc, ical.CompToDo, uid) {
 		return fmt.Errorf("task not found")
 	}
 	return writeAtomic(path, doc)

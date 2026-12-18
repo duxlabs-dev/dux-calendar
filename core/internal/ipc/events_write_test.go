@@ -79,6 +79,35 @@ func TestShiftSeriesTimes(t *testing.T) {
 		assert.Equal(t, masterStart.Add(90*time.Minute), ev.Start)
 		assert.Equal(t, masterStart.Add(90*time.Minute+2*time.Hour), ev.End)
 	})
+
+	t.Run("recurrence exclusions and until move with the series", func(t *testing.T) {
+		ev := shiftSeriesTimes(calendar.Event{
+			Start: occStart.Add(time.Hour),
+			End:   occStart.Add(2 * time.Hour),
+			Recurrence: &calendar.Recurrence{
+				RRule:  []string{"FREQ=WEEKLY;UNTIL=20260831T140000Z"},
+				ExDate: []string{"20260727T140000Z"},
+				RDate:  []string{"20260728T140000Z"},
+			},
+		}, masterStart, occStart)
+		require.NotNil(t, ev.Recurrence)
+		assert.Equal(t, masterStart.Add(time.Hour), ev.Start)
+		assert.Equal(t, []string{"FREQ=WEEKLY;UNTIL=20260831T150000Z"}, ev.Recurrence.RRule)
+		assert.Equal(t, []string{"20260727T150000Z"}, ev.Recurrence.ExDate)
+		assert.Equal(t, []string{"20260728T150000Z"}, ev.Recurrence.RDate)
+	})
+
+	t.Run("an unmoved occurrence leaves the recurrence alone", func(t *testing.T) {
+		const rule = "FREQ=WEEKLY;UNTIL=20260831T140000Z"
+		ev := shiftSeriesTimes(calendar.Event{
+			Start:      occStart,
+			End:        occStart.Add(time.Hour),
+			Recurrence: &calendar.Recurrence{RRule: []string{rule}, ExDate: []string{"20260727T140000Z"}},
+		}, masterStart, occStart)
+		require.NotNil(t, ev.Recurrence)
+		assert.Equal(t, []string{rule}, ev.Recurrence.RRule)
+		assert.Equal(t, []string{"20260727T140000Z"}, ev.Recurrence.ExDate)
+	})
 }
 
 func TestExDateValue(t *testing.T) {

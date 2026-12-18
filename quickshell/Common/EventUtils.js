@@ -105,14 +105,22 @@ function createFields(event, dayOffset, calendarId, preserveRecurrence) {
     return fields
 }
 
-function moveFields(event, dayOffset, minuteOffset) {
+function needsEditScope(createMode, hasSeries, supportsOccurrenceEdit) {
+    return !createMode && hasSeries && supportsOccurrenceEdit
+}
+
+function moveFields(event, dayOffset, minuteOffset, supportsOccurrenceEdit) {
     const minutes = event.allDay ? 0 : (minuteOffset || 0)
     const fields = {
         "start": wireTime(shiftDateTime(event.start, dayOffset, minutes), event.allDay),
         "end": wireTime(shiftDateTime(event.end, dayOffset, minutes), event.allDay)
     }
-    if ((event.recurringId || "") !== "" || (event.recurrence || []).length > 0)
-        fields.occurrenceStart = wireTime(event.start, event.allDay)
+    const recurring = (event.recurringId || "") !== "" || (event.recurrence || []).length > 0
+    if (recurring) {
+        fields.occurrenceStart = wireTime(event.originalStart || event.start, event.allDay)
+        if (supportsOccurrenceEdit)
+            fields.scope = (event.recurrence || []).length > 0 ? "series" : "occurrence"
+    }
     return fields
 }
 

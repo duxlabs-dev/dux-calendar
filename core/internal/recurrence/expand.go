@@ -71,15 +71,21 @@ func Expand(s Series, from, to time.Time) ([]time.Time, error) {
 }
 
 func (s Series) location() *time.Location {
+	return Location(s.AllDay, s.TimeZone, s.Start)
+}
+
+// Location resolves the zone a series is evaluated in: UTC for an all-day
+// series, the named zone when it loads, otherwise the start's own zone.
+func Location(allDay bool, tzid string, start time.Time) *time.Location {
 	switch {
-	case s.AllDay:
+	case allDay:
 		return time.UTC
-	case s.TimeZone != "":
-		if loc, err := tzcache.Load(s.TimeZone); err == nil {
+	case tzid != "":
+		if loc, err := tzcache.Load(tzid); err == nil {
 			return loc
 		}
 	}
-	return s.Start.Location()
+	return start.Location()
 }
 
 // parseDates handles RDATE/EXDATE property values: comma-separated lists of
