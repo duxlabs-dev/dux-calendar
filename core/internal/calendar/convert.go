@@ -1,5 +1,7 @@
 package calendar
 
+import "time"
+
 func (a Attendee) ToMap() map[string]any {
 	out := map[string]any{"email": a.Email}
 	if a.DisplayName != "" {
@@ -157,4 +159,11 @@ func (r *Recurrence) ToMap() map[string]any {
 		return nil
 	}
 	return out
+}
+
+// AllDayDate pins an all-day instant to UTC midnight of the calendar date it
+// was written with, so a client's local offset never shifts the day.
+func AllDayDate(t time.Time) time.Time {
+	y, m, d := t.Date()
+	return time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
 }

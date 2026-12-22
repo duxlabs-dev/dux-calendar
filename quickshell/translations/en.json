@@ -92,7 +92,7 @@
   {
     "term": "%1 · All day",
     "context": "%1 · All day",
-    "reference": "Modals/EventDetailsModal.qml:540, Modals/ImportIcsModal.qml:155",
+    "reference": "Modals/EventDetailsModal.qml:576, Modals/ImportIcsModal.qml:155",
     "comment": "event details time label for all-day events"
   },
   {
@@ -104,7 +104,7 @@
   {
     "term": "%1d before",
     "context": "%1d before",
-    "reference": "Modals/EventDetailsModal.qml:271",
+    "reference": "Modals/EventDetailsModal.qml:282",
     "comment": "event details short reminder offset in days"
   },
   {
@@ -116,7 +116,7 @@
   {
     "term": "%1h before",
     "context": "%1h before",
-    "reference": "Modals/EventDetailsModal.qml:273",
+    "reference": "Modals/EventDetailsModal.qml:284",
     "comment": "event details short reminder offset in hours"
   },
   {
@@ -134,13 +134,13 @@
   {
     "term": "%1m before",
     "context": "%1m before",
-    "reference": "Modals/EventDetailsModal.qml:274",
+    "reference": "Modals/EventDetailsModal.qml:285",
     "comment": "event details short reminder offset in minutes"
   },
   {
     "term": "%1w before",
     "context": "%1w before",
-    "reference": "Modals/EventDetailsModal.qml:269",
+    "reference": "Modals/EventDetailsModal.qml:280",
     "comment": "event details short reminder offset in weeks"
   },
   {
@@ -188,7 +188,7 @@
   {
     "term": "1 day before",
     "context": "1 day before",
-    "reference": "Modals/CalendarRemindersDialog.qml:81, Modals/EventDetailsModal.qml:80, Modals/SettingsContent.qml:241",
+    "reference": "Modals/CalendarRemindersDialog.qml:81, Modals/EventDetailsModal.qml:81, Modals/SettingsContent.qml:241",
     "comment": "all-day reminder day dropdown option | event reminder dropdown option"
   },
   {
@@ -200,7 +200,7 @@
   {
     "term": "1 hour before",
     "context": "1 hour before",
-    "reference": "Modals/CalendarRemindersDialog.qml:53, Modals/EventDetailsModal.qml:72, Modals/SettingsContent.qml:211",
+    "reference": "Modals/CalendarRemindersDialog.qml:53, Modals/EventDetailsModal.qml:73, Modals/SettingsContent.qml:211",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
@@ -224,7 +224,7 @@
   {
     "term": "1 week before",
     "context": "1 week before",
-    "reference": "Modals/CalendarRemindersDialog.qml:89, Modals/EventDetailsModal.qml:88, Modals/SettingsContent.qml:249",
+    "reference": "Modals/CalendarRemindersDialog.qml:89, Modals/EventDetailsModal.qml:89, Modals/SettingsContent.qml:249",
     "comment": "all-day reminder day dropdown option | event reminder dropdown option"
   },
   {
@@ -242,7 +242,7 @@
   {
     "term": "10 minutes before",
     "context": "10 minutes before",
-    "reference": "Modals/CalendarRemindersDialog.qml:41, Modals/EventDetailsModal.qml:60, Modals/SettingsContent.qml:199",
+    "reference": "Modals/CalendarRemindersDialog.qml:41, Modals/EventDetailsModal.qml:61, Modals/SettingsContent.qml:199",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
@@ -266,13 +266,13 @@
   {
     "term": "15 minutes before",
     "context": "15 minutes before",
-    "reference": "Modals/CalendarRemindersDialog.qml:45, Modals/EventDetailsModal.qml:64, Modals/SettingsContent.qml:203",
+    "reference": "Modals/CalendarRemindersDialog.qml:45, Modals/EventDetailsModal.qml:65, Modals/SettingsContent.qml:203",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
     "term": "2 days before",
     "context": "2 days before",
-    "reference": "Modals/CalendarRemindersDialog.qml:85, Modals/EventDetailsModal.qml:84, Modals/SettingsContent.qml:245",
+    "reference": "Modals/CalendarRemindersDialog.qml:85, Modals/EventDetailsModal.qml:85, Modals/SettingsContent.qml:245",
     "comment": "all-day reminder day dropdown option | event reminder dropdown option"
   },
   {
@@ -284,7 +284,7 @@
   {
     "term": "2 hours before",
     "context": "2 hours before",
-    "reference": "Modals/EventDetailsModal.qml:76",
+    "reference": "Modals/EventDetailsModal.qml:77",
     "comment": "event reminder dropdown option"
   },
   {
@@ -320,7 +320,7 @@
   {
     "term": "30 minutes before",
     "context": "30 minutes before",
-    "reference": "Modals/CalendarRemindersDialog.qml:49, Modals/EventDetailsModal.qml:68, Modals/SettingsContent.qml:207",
+    "reference": "Modals/CalendarRemindersDialog.qml:49, Modals/EventDetailsModal.qml:69, Modals/SettingsContent.qml:207",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
@@ -338,7 +338,7 @@
   {
     "term": "5 minutes before",
     "context": "5 minutes before",
-    "reference": "Modals/CalendarRemindersDialog.qml:37, Modals/EventDetailsModal.qml:56, Modals/SettingsContent.qml:195",
+    "reference": "Modals/CalendarRemindersDialog.qml:37, Modals/EventDetailsModal.qml:57, Modals/SettingsContent.qml:195",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
@@ -374,7 +374,7 @@
   {
     "term": "Accept",
     "context": "Accept",
-    "reference": "Modals/EventDetailsModal.qml:865",
+    "reference": "Modals/EventDetailsModal.qml:909",
     "comment": "RSVP accept button"
   },
   {
@@ -422,7 +422,7 @@
   {
     "term": "Add a calendar",
     "context": "Add a calendar",
-    "reference": "Modals/EventDetailsModal.qml:1278, Modals/ImportIcsModal.qml:476",
+    "reference": "Modals/EventDetailsModal.qml:1322, Modals/ImportIcsModal.qml:476",
     "comment": "event form button to add a calendar when none exist | import dialog button to add a calendar when none can hold events"
   },
   {
@@ -434,7 +434,7 @@
   {
     "term": "Add description",
     "context": "Add description",
-    "reference": "Modals/EventDetailsModal.qml:1446",
+    "reference": "Modals/EventDetailsModal.qml:1490",
     "comment": "event form placeholder for description text area"
   },
   {
@@ -446,7 +446,7 @@
   {
     "term": "Add reminder",
     "context": "Add reminder",
-    "reference": "Modals/EventDetailsModal.qml:1399",
+    "reference": "Modals/EventDetailsModal.qml:1443",
     "comment": "event form button to add another reminder"
   },
   {
@@ -458,7 +458,7 @@
   {
     "term": "Add title",
     "context": "Add title",
-    "reference": "Modals/EventDetailsModal.qml:1138, Modals/TaskDetailsModal.qml:329",
+    "reference": "Modals/EventDetailsModal.qml:1182, Modals/TaskDetailsModal.qml:329",
     "comment": "event form placeholder for title input | task form placeholder for title input"
   },
   {
@@ -506,7 +506,7 @@
   {
     "term": "All day",
     "context": "All day",
-    "reference": "Widgets/EventContextMenu.qml:63, Modals/EventDetailsModal.qml:1152, Modals/SearchModal.qml:111, Modules/views/MonthDayPopover.qml:177, Modules/views/WeekView.qml:231, Modules/views/MonthView.qml:149, Modules/views/AgendaView.qml:81, Modules/views/DayView.qml:80",
+    "reference": "Widgets/EventContextMenu.qml:63, Modals/EventDetailsModal.qml:1196, Modals/SearchModal.qml:111, Modules/views/MonthDayPopover.qml:177, Modules/views/WeekView.qml:231, Modules/views/MonthView.qml:149, Modules/views/AgendaView.qml:81, Modules/views/DayView.qml:80",
     "comment": "all-day marker in event context menu | all-day marker in event tooltip | all-day marker in the month day-detail popover | event form toggle label for all-day events | search result subtitle for all-day events | time column label for all-day events on agenda card"
   },
   {
@@ -518,7 +518,7 @@
   {
     "term": "All events",
     "context": "All events",
-    "reference": "Modals/EventDetailsModal.qml:705, Modals/EventDetailsModal.qml:906",
+    "reference": "Modals/EventDetailsModal.qml:749, Modals/EventDetailsModal.qml:950",
     "comment": "RSVP scope button replying for the whole recurring series | event form scope button updating the whole recurring series"
   },
   {
@@ -548,7 +548,7 @@
   {
     "term": "Also in these calendars",
     "context": "Also in these calendars",
-    "reference": "Modals/EventDetailsModal.qml:785",
+    "reference": "Modals/EventDetailsModal.qml:829",
     "comment": "event details row listing other calendars a merged duplicate event appears in"
   },
   {
@@ -608,13 +608,13 @@
   {
     "term": "At start",
     "context": "At start",
-    "reference": "Modals/CalendarRemindersDialog.qml:33, Modals/EventDetailsModal.qml:52, Modals/EventDetailsModal.qml:267, Modals/SettingsContent.qml:191",
+    "reference": "Modals/CalendarRemindersDialog.qml:33, Modals/EventDetailsModal.qml:53, Modals/EventDetailsModal.qml:278, Modals/SettingsContent.qml:191",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
     "term": "Attendees",
     "context": "Attendees",
-    "reference": "Modals/EventDetailsModal.qml:942",
+    "reference": "Modals/EventDetailsModal.qml:986",
     "comment": "event details section label for attendee list"
   },
   {
@@ -740,7 +740,7 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "Modals/CalendarRemindersDialog.qml:344, Modals/EventDetailsModal.qml:670, Modals/EventDetailsModal.qml:717, Modals/EventDetailsModal.qml:915, Modals/AccountAddModal.qml:1095, Modals/TaskDetailsModal.qml:554, Modals/NewCalendarDialog.qml:57, Modals/ImportIcsModal.qml:469, Modals/ConfirmDialog.qml:33, Modals/RenameCalendarDialog.qml:58",
+    "reference": "Modals/CalendarRemindersDialog.qml:344, Modals/EventDetailsModal.qml:714, Modals/EventDetailsModal.qml:761, Modals/EventDetailsModal.qml:959, Modals/AccountAddModal.qml:1095, Modals/TaskDetailsModal.qml:554, Modals/NewCalendarDialog.qml:57, Modals/ImportIcsModal.qml:469, Modals/ConfirmDialog.qml:33, Modals/RenameCalendarDialog.qml:58",
     "comment": "button to cancel oauth browser step | confirm dialog button to cancel | event form button to cancel editing | import dialog button to close without importing | new calendar dialog button to cancel | per-calendar reminders dialog button to cancel | rename calendar dialog button to cancel | task form button to discard changes"
   },
   {
@@ -878,7 +878,7 @@
   {
     "term": "Confirm delete",
     "context": "Confirm delete",
-    "reference": "Modals/EventDetailsModal.qml:609, Modals/TaskDetailsModal.qml:545",
+    "reference": "Modals/EventDetailsModal.qml:648, Modals/TaskDetailsModal.qml:545",
     "comment": "event details button to confirm deleting the event | task form button to confirm deletion"
   },
   {
@@ -1142,7 +1142,7 @@
   {
     "term": "Decline",
     "context": "Decline",
-    "reference": "Modals/EventDetailsModal.qml:883",
+    "reference": "Modals/EventDetailsModal.qml:927",
     "comment": "RSVP decline button"
   },
   {
@@ -1178,7 +1178,7 @@
   {
     "term": "Delete",
     "context": "Delete",
-    "reference": "Modules/CalendarSidebar.qml:316, Widgets/EventSelectionBar.qml:42, Modals/EventDetailsModal.qml:622, Modals/TaskDetailsModal.qml:545, Modals/SettingsContent.qml:1277, Modals/SettingsContent.qml:1283",
+    "reference": "Modules/CalendarSidebar.qml:316, Widgets/EventSelectionBar.qml:42, Modals/EventDetailsModal.qml:662, Modals/TaskDetailsModal.qml:545, Modals/SettingsContent.qml:1277, Modals/SettingsContent.qml:1283",
     "comment": "calendar row action tooltip | confirm button for deleting a calendar | delete calendar confirmation button | event details button to delete the event | multi-event action shelf label | task form button to delete the task"
   },
   {
@@ -1226,7 +1226,7 @@
   {
     "term": "Delete occurrence",
     "context": "Delete occurrence",
-    "reference": "Modals/EventDetailsModal.qml:600",
+    "reference": "Modals/EventDetailsModal.qml:638",
     "comment": "event details button to delete only this occurrence of a recurring event"
   },
   {
@@ -1238,7 +1238,7 @@
   {
     "term": "Delete series",
     "context": "Delete series",
-    "reference": "Modals/EventDetailsModal.qml:609",
+    "reference": "Modals/EventDetailsModal.qml:648",
     "comment": "event details button to confirm deleting a whole recurring series"
   },
   {
@@ -1268,7 +1268,7 @@
   {
     "term": "Description",
     "context": "Description",
-    "reference": "Modals/EventDetailsModal.qml:1073",
+    "reference": "Modals/EventDetailsModal.qml:1117",
     "comment": "event details section label for description"
   },
   {
@@ -1388,13 +1388,13 @@
   {
     "term": "Edit",
     "context": "Edit",
-    "reference": "Modals/EventDetailsModal.qml:594",
+    "reference": "Modals/EventDetailsModal.qml:631",
     "comment": "event details button to start editing"
   },
   {
     "term": "Edit event",
     "context": "Edit event",
-    "reference": "Modals/EventDetailsModal.qml:559, Modals/EventDetailsModal.qml:586",
+    "reference": "Modals/EventDetailsModal.qml:596, Modals/EventDetailsModal.qml:623",
     "comment": "event modal header when editing | event modal window title when editing"
   },
   {
@@ -1424,7 +1424,7 @@
   {
     "term": "End",
     "context": "End",
-    "reference": "Modals/EventDetailsModal.qml:1200",
+    "reference": "Modals/EventDetailsModal.qml:1244",
     "comment": "event form end date and time label"
   },
   {
@@ -1466,7 +1466,7 @@
   {
     "term": "Event",
     "context": "Event",
-    "reference": "Modals/EventDetailsModal.qml:559",
+    "reference": "Modals/EventDetailsModal.qml:596",
     "comment": "event modal window title when viewing"
   },
   {
@@ -1478,7 +1478,7 @@
   {
     "term": "Event details",
     "context": "Event details",
-    "reference": "Modals/EventDetailsModal.qml:586",
+    "reference": "Modals/EventDetailsModal.qml:623",
     "comment": "event modal header when viewing"
   },
   {
@@ -1670,7 +1670,7 @@
   {
     "term": "Join video call",
     "context": "Join video call",
-    "reference": "Modals/EventDetailsModal.qml:806",
+    "reference": "Modals/EventDetailsModal.qml:850",
     "comment": "event details row that opens the meeting link"
   },
   {
@@ -1820,7 +1820,7 @@
   {
     "term": "Location",
     "context": "Location",
-    "reference": "Modals/EventDetailsModal.qml:1231",
+    "reference": "Modals/EventDetailsModal.qml:1275",
     "comment": "event form placeholder for location input"
   },
   {
@@ -1868,7 +1868,7 @@
   {
     "term": "Maybe",
     "context": "Maybe",
-    "reference": "Modals/EventDetailsModal.qml:874",
+    "reference": "Modals/EventDetailsModal.qml:918",
     "comment": "RSVP tentative button"
   },
   {
@@ -2060,7 +2060,7 @@
   {
     "term": "New event",
     "context": "New event",
-    "reference": "Widgets/EventContextMenu.qml:84, Modals/EventDetailsModal.qml:559, Modals/EventDetailsModal.qml:586, Modules/views/MonthView.qml:394",
+    "reference": "Widgets/EventContextMenu.qml:84, Modals/EventDetailsModal.qml:596, Modals/EventDetailsModal.qml:623, Modules/views/MonthView.qml:394",
     "comment": "calendar day context menu action | event modal header when creating | event modal window title when creating | placeholder label on the event span shown while selecting days in the month grid"
   },
   {
@@ -2144,7 +2144,7 @@
   {
     "term": "No calendars yet. Add one to start creating events.",
     "context": "No calendars yet. Add one to start creating events.",
-    "reference": "Modals/EventDetailsModal.qml:1271",
+    "reference": "Modals/EventDetailsModal.qml:1315",
     "comment": "event form guidance when there are no writable calendars"
   },
   {
@@ -2192,13 +2192,13 @@
   {
     "term": "No writable calendar available",
     "context": "No writable calendar available",
-    "reference": "Widgets/EventSelectionModel.qml:184, Widgets/EventSelectionModel.qml:224, Modals/EventDetailsModal.qml:352",
+    "reference": "Widgets/EventSelectionModel.qml:184, Widgets/EventSelectionModel.qml:224, Modals/EventDetailsModal.qml:363",
     "comment": "event duplicate error when no calendar allows creating events | event form error when no calendar allows creating events | event paste error when no calendar allows creating events"
   },
   {
     "term": "None",
     "context": "None",
-    "reference": "Modals/CalendarRemindersDialog.qml:29, Modals/EventDetailsModal.qml:48, Modals/TaskDetailsModal.qml:68, Modals/SettingsContent.qml:187",
+    "reference": "Modals/CalendarRemindersDialog.qml:29, Modals/EventDetailsModal.qml:49, Modals/TaskDetailsModal.qml:68, Modals/SettingsContent.qml:187",
     "comment": "default reminder dropdown option | event reminder dropdown option | task priority dropdown option"
   },
   {
@@ -2648,7 +2648,7 @@
   {
     "term": "Remove reminder",
     "context": "Remove reminder",
-    "reference": "Modals/EventDetailsModal.qml:1391",
+    "reference": "Modals/EventDetailsModal.qml:1435",
     "comment": "event form button that removes one reminder row"
   },
   {
@@ -2720,7 +2720,7 @@
   {
     "term": "Repeats",
     "context": "Repeats",
-    "reference": "Services/DankCalService.qml:1175, Modals/EventDetailsModal.qml:299",
+    "reference": "Services/DankCalService.qml:1175, Modals/EventDetailsModal.qml:310",
     "comment": "generic recurrence label for an unrecognized rule"
   },
   {
@@ -2774,13 +2774,13 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modals/CalendarRemindersDialog.qml:349, Modals/EventDetailsModal.qml:683, Modals/TaskDetailsModal.qml:561, Modals/RenameCalendarDialog.qml:63",
+    "reference": "Modals/CalendarRemindersDialog.qml:349, Modals/EventDetailsModal.qml:727, Modals/TaskDetailsModal.qml:561, Modals/RenameCalendarDialog.qml:63",
     "comment": "event details button to save changes | per-calendar reminders dialog button to save | rename calendar dialog button to save name | task form button to persist the task"
   },
   {
     "term": "Saving...",
     "context": "Saving...",
-    "reference": "Modals/EventDetailsModal.qml:683",
+    "reference": "Modals/EventDetailsModal.qml:727",
     "comment": "event details save button while saving"
   },
   {
@@ -3068,7 +3068,7 @@
   {
     "term": "Start",
     "context": "Start",
-    "reference": "Modals/EventDetailsModal.qml:1168",
+    "reference": "Modals/EventDetailsModal.qml:1212",
     "comment": "event form start date and time label"
   },
   {
@@ -3266,7 +3266,7 @@
   {
     "term": "This event",
     "context": "This event",
-    "reference": "Modals/EventDetailsModal.qml:694, Modals/EventDetailsModal.qml:899",
+    "reference": "Modals/EventDetailsModal.qml:738, Modals/EventDetailsModal.qml:943",
     "comment": "RSVP scope button replying for one occurrence of a recurring event | event form scope button updating only one occurrence of a recurring event"
   },
   {
@@ -3284,7 +3284,7 @@
   {
     "term": "Title is required",
     "context": "Title is required",
-    "reference": "Modals/EventDetailsModal.qml:350, Modals/TaskDetailsModal.qml:197",
+    "reference": "Modals/EventDetailsModal.qml:361, Modals/TaskDetailsModal.qml:197",
     "comment": "event form validation error for missing title | task form validation error for missing title"
   },
   {
@@ -3530,7 +3530,7 @@
   {
     "term": "You'll choose which events to update when saving",
     "context": "You'll choose which events to update when saving",
-    "reference": "Modals/EventDetailsModal.qml:1311, Modals/EventDetailsModal.qml:1341",
+    "reference": "Modals/EventDetailsModal.qml:1355, Modals/EventDetailsModal.qml:1385",
     "comment": "event form note when editing a recurring event"
   },
   {
@@ -3554,7 +3554,7 @@
   {
     "term": "Your response",
     "context": "Your response",
-    "reference": "Modals/EventDetailsModal.qml:850",
+    "reference": "Modals/EventDetailsModal.qml:894",
     "comment": "event details RSVP section label"
   },
   {
@@ -3704,7 +3704,7 @@
   {
     "term": "· %1 invited · %2 accepted",
     "context": "· %1 invited · %2 accepted",
-    "reference": "Modals/EventDetailsModal.qml:553",
+    "reference": "Modals/EventDetailsModal.qml:589",
     "comment": "event details attendee count summary"
   }
 ]

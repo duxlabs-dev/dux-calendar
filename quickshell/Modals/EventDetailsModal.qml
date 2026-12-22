@@ -19,6 +19,7 @@ FloatingWindow {
     property bool saving: false
     property string pendingResponse: ""
     property string formError: ""
+    property int session: 0
 
     readonly property bool noWritableCalendars: DankCalService.writableCalendars().length === 0
 
@@ -92,6 +93,7 @@ FloatingWindow {
     readonly property bool descriptionIsHtml: /<[a-z][^>]*>/i.test(event.description || "")
 
     function show(eventData) {
+        session++;
         createMode = false;
         editMode = false;
         confirmDelete = false;
@@ -154,6 +156,7 @@ FloatingWindow {
                 }
             ] : []
         };
+        session++;
         createMode = true;
         confirmDelete = false;
         pendingEditScope = false;
@@ -166,6 +169,7 @@ FloatingWindow {
     }
 
     function hide() {
+        session++;
         editMode = false;
         createMode = false;
         confirmDelete = false;
@@ -180,8 +184,15 @@ FloatingWindow {
     function beginEdit() {
         _loadForm();
         formError = "";
+        confirmDelete = false;
         pendingEditScope = false;
+        pendingResponse = "";
         editMode = true;
+    }
+
+    function cancelEdit() {
+        formError = "";
+        editMode = false;
     }
 
     function _loadForm() {
@@ -415,7 +426,10 @@ FloatingWindow {
 
         saving = true;
         formError = "";
+        const opened = session;
         const done = response => {
+            if (opened !== session)
+                return;
             saving = false;
             if (response.error) {
                 formError = response.error;
@@ -433,12 +447,19 @@ FloatingWindow {
     }
 
     function removeEvent(occurrenceOnly) {
+        if (!event.id || saving)
+            return;
+        pendingResponse = "";
         if (!confirmDelete) {
             confirmDelete = true;
             return;
         }
         saving = true;
+        formError = "";
+        const opened = session;
         DankCalService.deleteEvent(event.id, response => {
+            if (opened !== session)
+                return;
             saving = false;
             confirmDelete = false;
             if (response.error) {
@@ -452,6 +473,7 @@ FloatingWindow {
     function respond(action) {
         if (!event.id || saving)
             return;
+        confirmDelete = false;
         if (isRecurring) {
             pendingResponse = action;
             return;
@@ -460,17 +482,31 @@ FloatingWindow {
     }
 
     function submitResponse(action, occurrenceOnly) {
+        if (!event.id || saving)
+            return;
         pendingResponse = "";
         saving = true;
         formError = "";
+        const opened = session;
+        const shown = event;
+        const repliedToSeries = isRecurring && !occurrenceOnly;
         DankCalService.rsvpEvent(event.id, action, response => {
+            if (opened !== session)
+                return;
             saving = false;
             if (response.error) {
                 formError = response.error;
                 return;
             }
-            if (response.result)
-                eventModal.event = DankCalService.eventFromResult(response.result);
+            if (!response.result)
+                return;
+            const updated = DankCalService.eventFromResult(response.result);
+            if (repliedToSeries) {
+                updated.start = shown.start;
+                updated.end = shown.end;
+                updated.recurringId = shown.recurringId;
+            }
+            eventModal.event = updated;
         }, occurrenceOnly ? EventUtils.wireTime(event.start, event.allDay) : undefined);
     }
 
@@ -554,7 +590,8 @@ FloatingWindow {
     }
 
     readonly property real contentNaturalHeight: contentLoader.item ? contentLoader.item.naturalHeight : 0
-    readonly property real chromeHeight: header.height + Theme.spacingL * 2 + (editMode ? footer.height : 0)
+    readonly property bool footerShown: editMode || formError !== ""
+    readonly property real chromeHeight: header.height + Theme.spacingL * 2 + (footerShown ? footer.height : 0)
 
     title: createMode ? I18n.tr("New event", "event modal window title when creating") : (editMode ? I18n.tr("Edit event", "event modal window title when editing") : I18n.tr("Event", "event modal window title when viewing"))
     minimumSize: WindowFit.minimumSize(eventModal, 460, 560)
@@ -592,6 +629,7 @@ FloatingWindow {
                 buttonSize: Theme.buttonHeightXS
                 iconSize: Theme.iconSizeSmall
                 Accessible.name: I18n.tr("Edit", "event details button to start editing")
+                enabled: !eventModal.saving
                 onClicked: eventModal.beginEdit()
             }
 
@@ -601,6 +639,7 @@ FloatingWindow {
                 buttonHeight: Theme.buttonHeightXXS
                 variant: "tonal"
                 danger: true
+                enabled: !eventModal.saving
                 onClicked: eventModal.removeEvent(true)
             }
 
@@ -610,6 +649,7 @@ FloatingWindow {
                 buttonHeight: Theme.buttonHeightXXS
                 variant: eventModal.isRecurring ? "text" : "tonal"
                 danger: true
+                enabled: !eventModal.saving
                 onClicked: eventModal.removeEvent()
             }
 
@@ -620,6 +660,7 @@ FloatingWindow {
                 iconSize: Theme.iconSizeSmall
                 iconColor: Theme.error
                 Accessible.name: I18n.tr("Delete", "event details button to delete the event")
+                enabled: !eventModal.saving
                 onClicked: eventModal.removeEvent()
             }
         }
@@ -640,7 +681,7 @@ FloatingWindow {
             id: footer
             width: parent.width
             height: Theme.buttonHeightS + Theme.spacingM * 2
-            visible: eventModal.editMode
+            visible: eventModal.footerShown
 
             Rectangle {
                 anchors.fill: parent
@@ -656,7 +697,9 @@ FloatingWindow {
                 font.pixelSize: Theme.fontSizeSmall
                 visible: eventModal.formError !== ""
                 elide: Text.ElideRight
-                width: parent.width / 2
+                wrapMode: Text.WordWrap
+                maximumLineCount: 2
+                width: eventModal.editMode ? parent.width / 2 : parent.width - Theme.spacingL * 2
             }
 
             Row {
@@ -664,6 +707,7 @@ FloatingWindow {
                 anchors.rightMargin: Theme.spacingL
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingS
+                visible: eventModal.editMode
 
                 DButton {
                     visible: !eventModal.pendingEditScope
@@ -674,7 +718,7 @@ FloatingWindow {
                             eventModal.hide();
                             return;
                         }
-                        eventModal.editMode = false;
+                        eventModal.cancelEdit();
                     }
                 }
 
@@ -1552,8 +1596,12 @@ FloatingWindow {
                 eventModal.pendingEditScope = false;
                 return;
             }
+            if (eventModal.pendingResponse !== "") {
+                eventModal.pendingResponse = "";
+                return;
+            }
             if (eventModal.editMode && !eventModal.createMode) {
-                eventModal.editMode = false;
+                eventModal.cancelEdit();
                 return;
             }
             eventModal.hide();

@@ -69,6 +69,7 @@ type graphEvent struct {
 	Start                      *graphDateTime            `json:"start,omitempty"`
 	End                        *graphDateTime            `json:"end,omitempty"`
 	SeriesMasterID             string                    `json:"seriesMasterId,omitempty"`
+	OriginalStart              string                    `json:"originalStart,omitempty"`
 	Recurrence                 *graphPatternedRecurrence `json:"recurrence,omitempty"`
 	IsReminderOn               *bool                     `json:"isReminderOn,omitempty"`
 	ReminderMinutesBeforeStart *int                      `json:"reminderMinutesBeforeStart,omitempty"`

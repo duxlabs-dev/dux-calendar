@@ -17,6 +17,7 @@ body:
         - Hyprland
         - MangoWC (dwl)
         - Sway
+        - Umbriel
         - Other (specify below)
     validations:
       required: true
@@ -40,6 +41,9 @@ body:
         - Ubuntu
         - Gentoo
         - OpenSUSE
+        - Linux Mint
+        - aerynOS
+        - PikaOS
         - Other (specify below)
     validations:
       required: true
@@ -47,7 +51,7 @@ body:
     id: distribution_other
     attributes:
       label: If Other, please specify
-      placeholder: e.g., PikaOS, Void Linux, etc.
+      placeholder: e.g., Void Linux, Solus, etc.
     validations:
       required: false
   - type: dropdown

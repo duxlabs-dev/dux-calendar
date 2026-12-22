@@ -396,7 +396,7 @@ func (p *Provider) RespondToEvent(ctx context.Context, c cal.Calendar, ev *cal.E
 
 	out := *ev
 	remoteID := ev.RemoteID
-	if !ev.OriginalStart.IsZero() && ev.RecurringID != "" {
+	if !ev.OriginalStart.IsZero() && ev.RecurringID != "" && ev.RemoteID == ev.RecurringID {
 		instanceID, err := p.occurrenceID(ctx, ev)
 		if err != nil {
 			return nil, err
@@ -411,11 +411,8 @@ func (p *Provider) RespondToEvent(ctx context.Context, c cal.Calendar, ev *cal.E
 		return nil, fmt.Errorf("microsoft respond event: %w", classifyAuthErr(err))
 	}
 
-	self := strings.ToLower(p.account.ID)
-	for i := range out.Attendees {
-		if strings.EqualFold(out.Attendees[i].Email, self) {
-			out.Attendees[i].Status = response
-		}
+	if self := cal.SelfAttendeeIndex(out.Attendees, p.account.SelfEmail()); self >= 0 {
+		out.Attendees[self].Status = response
 	}
 	return &out, nil
 }
@@ -428,20 +425,34 @@ func (p *Provider) occurrenceID(ctx context.Context, ev *cal.Event) (string, err
 		"startDateTime": {ev.OriginalStart.UTC().Format(time.RFC3339)},
 		"endDateTime":   {ev.OriginalStart.UTC().Add(24 * time.Hour).Format(time.RFC3339)},
 	}
-	reqURL := graphBase + "/me/events/" + url.PathEscape(ev.RemoteID) + "/instances?" + window.Encode()
+	next := graphBase + "/me/events/" + url.PathEscape(ev.RemoteID) + "/instances?" + window.Encode()
 
-	var page struct {
-		Value []graphEvent `json:"value"`
-	}
-	if err := p.doJSON(ctx, http.MethodGet, reqURL, nil, &page); err != nil {
-		return "", fmt.Errorf("microsoft list instances: %w", classifyAuthErr(err))
-	}
-	for _, g := range page.Value {
-		if instance := graphToEvent(g); instance.Start.Equal(ev.OriginalStart) {
-			return g.ID, nil
+	for next != "" {
+		var page graphEventPage
+		if err := p.doJSON(ctx, http.MethodGet, next, nil, &page); err != nil {
+			return "", fmt.Errorf("microsoft list instances: %w", classifyAuthErr(err))
 		}
+		for _, g := range page.Value {
+			if graphOriginalStart(g).Equal(ev.OriginalStart) {
+				return g.ID, nil
+			}
+		}
+		next = page.NextLink
 	}
 	return "", fmt.Errorf("microsoft respond event: no instance at %s", ev.OriginalStart.UTC().Format(time.RFC3339))
+}
+
+// Graph's originalStart for all-day occurrences is unverified, so those keep
+// matching on their current start.
+func graphOriginalStart(g graphEvent) time.Time {
+	if g.IsAllDay {
+		return graphToEvent(g).Start
+	}
+	original, err := time.Parse(time.RFC3339, g.OriginalStart)
+	if err != nil {
+		return graphToEvent(g).Start
+	}
+	return original
 }
 
 func graphRSVPAction(canonical string) string {
