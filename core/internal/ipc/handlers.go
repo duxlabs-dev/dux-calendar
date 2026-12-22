@@ -148,6 +148,7 @@ func mapCalendars(items []*ent.Calendar) []map[string]any {
 			entry["accountId"] = acc.ID
 			entry["accountKind"] = string(acc.Kind)
 			entry["accountName"] = acc.DisplayName
+			entry["supportsOccurrenceEdit"] = supportsOverrideKind(calendar.AccountKind(acc.Kind))
 		}
 		out = append(out, entry)
 	}
@@ -192,6 +193,9 @@ func mapEvent(e *ent.Event) map[string]any {
 	}
 	if len(e.Reminders) > 0 {
 		entry["reminders"] = e.Reminders
+	}
+	if e.OriginalStart != nil {
+		entry["originalStart"] = e.OriginalStart
 	}
 	if e.Transparency != "" {
 		entry["transparency"] = e.Transparency

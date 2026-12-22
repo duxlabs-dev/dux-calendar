@@ -685,6 +685,7 @@ Singleton {
             "status": e.status || "confirmed",
             "recurrence": (e.recurrence || {}).rrule || [],
             "recurringId": e.recurringId || "",
+            "originalStart": e.originalStart ? (allDay ? _dayBoundary(e.originalStart) : new Date(e.originalStart)) : "",
             "attendees": e.attendees || [],
             "organizer": e.organizer || null,
             "reminders": e.reminders || [],
@@ -1034,7 +1035,7 @@ Singleton {
     function moveEvents(eventsToMove, dayOffset, minuteOffset, callback) {
         const params = eventsToMove.map(event => Object.assign({
                 "id": event.id
-            }, EventUtils.moveFields(event, dayOffset, minuteOffset)));
+            }, EventUtils.moveFields(event, dayOffset, minuteOffset, calendarSupportsOccurrenceEdit(event.calendarId))));
         mutateEvents("events.update", params, callback);
     }
 
@@ -1043,7 +1044,7 @@ Singleton {
             const fields = {
                 "id": event.id
             };
-            if ((event.recurringId || "") !== "" || (event.recurrence || []).length > 0)
+            if ((event.recurrence || []).length > 0)
                 fields.occurrenceStart = EventUtils.wireTime(event.start, event.allDay);
             return fields;
         });
@@ -1120,6 +1121,14 @@ Singleton {
             return "";
         const acc = accountById(cal.accountId);
         return acc ? (acc.kind || "") : "";
+    }
+
+    // calendarSupportsOccurrenceEdit reports whether the calendar's provider
+    // stores RECURRENCE-ID overrides. The flag comes from Go so the shell
+    // never offers a scope the backend rejects.
+    function calendarSupportsOccurrenceEdit(calendarId) {
+        const cal = calendarById(calendarId);
+        return !!(cal && cal.supportsOccurrenceEdit);
     }
 
     // recurrenceLabel summarizes an event's or task's RRULE for display. It

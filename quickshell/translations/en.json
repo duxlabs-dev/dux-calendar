@@ -74,13 +74,13 @@
   {
     "term": "%1 time",
     "context": "%1 time",
-    "reference": "Services/DankCalService.qml:1185",
+    "reference": "Services/DankCalService.qml:1194",
     "comment": "recurrence label suffix for a fixed number of occurrences, singular, %1 is 1"
   },
   {
     "term": "%1 times",
     "context": "%1 times",
-    "reference": "Services/DankCalService.qml:1187",
+    "reference": "Services/DankCalService.qml:1196",
     "comment": "recurrence label suffix for a fixed number of occurrences, plural, %1 is a number"
   },
   {
@@ -92,7 +92,7 @@
   {
     "term": "%1 · All day",
     "context": "%1 · All day",
-    "reference": "Modals/EventDetailsModal.qml:541, Modals/ImportIcsModal.qml:155",
+    "reference": "Modals/EventDetailsModal.qml:576, Modals/ImportIcsModal.qml:155",
     "comment": "event details time label for all-day events"
   },
   {
@@ -104,7 +104,7 @@
   {
     "term": "%1d before",
     "context": "%1d before",
-    "reference": "Modals/EventDetailsModal.qml:275",
+    "reference": "Modals/EventDetailsModal.qml:282",
     "comment": "event details short reminder offset in days"
   },
   {
@@ -116,7 +116,7 @@
   {
     "term": "%1h before",
     "context": "%1h before",
-    "reference": "Modals/EventDetailsModal.qml:277",
+    "reference": "Modals/EventDetailsModal.qml:284",
     "comment": "event details short reminder offset in hours"
   },
   {
@@ -134,13 +134,13 @@
   {
     "term": "%1m before",
     "context": "%1m before",
-    "reference": "Modals/EventDetailsModal.qml:278",
+    "reference": "Modals/EventDetailsModal.qml:285",
     "comment": "event details short reminder offset in minutes"
   },
   {
     "term": "%1w before",
     "context": "%1w before",
-    "reference": "Modals/EventDetailsModal.qml:273",
+    "reference": "Modals/EventDetailsModal.qml:280",
     "comment": "event details short reminder offset in weeks"
   },
   {
@@ -188,7 +188,7 @@
   {
     "term": "1 day before",
     "context": "1 day before",
-    "reference": "Modals/SettingsContent.qml:241, Modals/EventDetailsModal.qml:78, Modals/CalendarRemindersDialog.qml:81",
+    "reference": "Modals/CalendarRemindersDialog.qml:81, Modals/EventDetailsModal.qml:81, Modals/SettingsContent.qml:241",
     "comment": "all-day reminder day dropdown option | event reminder dropdown option"
   },
   {
@@ -200,7 +200,7 @@
   {
     "term": "1 hour before",
     "context": "1 hour before",
-    "reference": "Modals/SettingsContent.qml:211, Modals/EventDetailsModal.qml:70, Modals/CalendarRemindersDialog.qml:53",
+    "reference": "Modals/CalendarRemindersDialog.qml:53, Modals/EventDetailsModal.qml:73, Modals/SettingsContent.qml:211",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
@@ -224,7 +224,7 @@
   {
     "term": "1 week before",
     "context": "1 week before",
-    "reference": "Modals/SettingsContent.qml:249, Modals/EventDetailsModal.qml:86, Modals/CalendarRemindersDialog.qml:89",
+    "reference": "Modals/CalendarRemindersDialog.qml:89, Modals/EventDetailsModal.qml:89, Modals/SettingsContent.qml:249",
     "comment": "all-day reminder day dropdown option | event reminder dropdown option"
   },
   {
@@ -236,13 +236,13 @@
   {
     "term": "10 minutes",
     "context": "10 minutes",
-    "reference": "Modals/SettingsContent.qml:222, Modals/CalendarRemindersDialog.qml:63",
+    "reference": "Modals/CalendarRemindersDialog.qml:63, Modals/SettingsContent.qml:222",
     "comment": "snooze duration dropdown option"
   },
   {
     "term": "10 minutes before",
     "context": "10 minutes before",
-    "reference": "Modals/SettingsContent.qml:199, Modals/EventDetailsModal.qml:58, Modals/CalendarRemindersDialog.qml:41",
+    "reference": "Modals/CalendarRemindersDialog.qml:41, Modals/EventDetailsModal.qml:61, Modals/SettingsContent.qml:199",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
@@ -260,19 +260,19 @@
   {
     "term": "15 minutes",
     "context": "15 minutes",
-    "reference": "Modals/SettingsContent.qml:145, Modals/SettingsContent.qml:226, Modals/SettingsContent.qml:264, Modals/CalendarRemindersDialog.qml:67",
+    "reference": "Modals/CalendarRemindersDialog.qml:67, Modals/SettingsContent.qml:145, Modals/SettingsContent.qml:226, Modals/SettingsContent.qml:264",
     "comment": "default event duration option | snooze duration dropdown option | sync interval dropdown option"
   },
   {
     "term": "15 minutes before",
     "context": "15 minutes before",
-    "reference": "Modals/SettingsContent.qml:203, Modals/EventDetailsModal.qml:62, Modals/CalendarRemindersDialog.qml:45",
+    "reference": "Modals/CalendarRemindersDialog.qml:45, Modals/EventDetailsModal.qml:65, Modals/SettingsContent.qml:203",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
     "term": "2 days before",
     "context": "2 days before",
-    "reference": "Modals/SettingsContent.qml:245, Modals/EventDetailsModal.qml:82, Modals/CalendarRemindersDialog.qml:85",
+    "reference": "Modals/CalendarRemindersDialog.qml:85, Modals/EventDetailsModal.qml:85, Modals/SettingsContent.qml:245",
     "comment": "all-day reminder day dropdown option | event reminder dropdown option"
   },
   {
@@ -284,7 +284,7 @@
   {
     "term": "2 hours before",
     "context": "2 hours before",
-    "reference": "Modals/EventDetailsModal.qml:74",
+    "reference": "Modals/EventDetailsModal.qml:77",
     "comment": "event reminder dropdown option"
   },
   {
@@ -314,13 +314,13 @@
   {
     "term": "30 minutes",
     "context": "30 minutes",
-    "reference": "Modals/SettingsContent.qml:149, Modals/SettingsContent.qml:230, Modals/SettingsContent.qml:268, Modals/CalendarRemindersDialog.qml:71",
+    "reference": "Modals/CalendarRemindersDialog.qml:71, Modals/SettingsContent.qml:149, Modals/SettingsContent.qml:230, Modals/SettingsContent.qml:268",
     "comment": "default event duration option | snooze duration dropdown option | sync interval dropdown option"
   },
   {
     "term": "30 minutes before",
     "context": "30 minutes before",
-    "reference": "Modals/SettingsContent.qml:207, Modals/EventDetailsModal.qml:66, Modals/CalendarRemindersDialog.qml:49",
+    "reference": "Modals/CalendarRemindersDialog.qml:49, Modals/EventDetailsModal.qml:69, Modals/SettingsContent.qml:207",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
@@ -332,13 +332,13 @@
   {
     "term": "5 minutes",
     "context": "5 minutes",
-    "reference": "Modals/SettingsContent.qml:218, Modals/SettingsContent.qml:260, Modals/CalendarRemindersDialog.qml:59",
+    "reference": "Modals/CalendarRemindersDialog.qml:59, Modals/SettingsContent.qml:218, Modals/SettingsContent.qml:260",
     "comment": "snooze duration dropdown option | sync interval dropdown option"
   },
   {
     "term": "5 minutes before",
     "context": "5 minutes before",
-    "reference": "Modals/SettingsContent.qml:195, Modals/EventDetailsModal.qml:54, Modals/CalendarRemindersDialog.qml:37",
+    "reference": "Modals/CalendarRemindersDialog.qml:37, Modals/EventDetailsModal.qml:57, Modals/SettingsContent.qml:195",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
@@ -368,13 +368,13 @@
   {
     "term": "About",
     "context": "About",
-    "reference": "Modals/SettingsContent.qml:311, Modals/SettingsSidebar.qml:82",
+    "reference": "Modals/SettingsSidebar.qml:82, Modals/SettingsContent.qml:311",
     "comment": "settings sidebar tab label"
   },
   {
     "term": "Accept",
     "context": "Accept",
-    "reference": "Modals/EventDetailsModal.qml:842",
+    "reference": "Modals/EventDetailsModal.qml:909",
     "comment": "RSVP accept button"
   },
   {
@@ -398,7 +398,7 @@
   {
     "term": "Accounts",
     "context": "Accounts",
-    "reference": "Modals/SettingsContent.qml:311, Modals/SettingsSidebar.qml:74, Modules/CalendarSidebar.qml:863",
+    "reference": "Modules/CalendarSidebar.qml:863, Modals/SettingsSidebar.qml:74, Modals/SettingsContent.qml:311",
     "comment": "accounts settings section header | settings sidebar tab label | sidebar section header for the account list"
   },
   {
@@ -422,19 +422,19 @@
   {
     "term": "Add a calendar",
     "context": "Add a calendar",
-    "reference": "Modals/EventDetailsModal.qml:1255, Modals/ImportIcsModal.qml:476",
+    "reference": "Modals/EventDetailsModal.qml:1322, Modals/ImportIcsModal.qml:476",
     "comment": "event form button to add a calendar when none exist | import dialog button to add a calendar when none can hold events"
   },
   {
     "term": "Add account",
     "context": "Add account",
-    "reference": "Modals/AccountAddModal.qml:221, Modals/AccountAddModal.qml:311, Modals/SettingsContent.qml:1502, Modules/CalendarSidebar.qml:1028, Services/DankCalService.qml:1590",
+    "reference": "Services/DankCalService.qml:1599, Modules/CalendarSidebar.qml:1028, Modals/AccountAddModal.qml:221, Modals/AccountAddModal.qml:311, Modals/SettingsContent.qml:1502",
     "comment": "account add modal header title | account add modal window title | add account button on accounts page | sidebar button to add a provider account | toast action to re-add an account that failed to reconnect"
   },
   {
     "term": "Add description",
     "context": "Add description",
-    "reference": "Modals/EventDetailsModal.qml:1422",
+    "reference": "Modals/EventDetailsModal.qml:1490",
     "comment": "event form placeholder for description text area"
   },
   {
@@ -446,7 +446,7 @@
   {
     "term": "Add reminder",
     "context": "Add reminder",
-    "reference": "Modals/EventDetailsModal.qml:1375",
+    "reference": "Modals/EventDetailsModal.qml:1443",
     "comment": "event form button to add another reminder"
   },
   {
@@ -458,7 +458,7 @@
   {
     "term": "Add title",
     "context": "Add title",
-    "reference": "Modals/EventDetailsModal.qml:1115, Modals/TaskDetailsModal.qml:329",
+    "reference": "Modals/EventDetailsModal.qml:1182, Modals/TaskDetailsModal.qml:329",
     "comment": "event form placeholder for title input | task form placeholder for title input"
   },
   {
@@ -488,7 +488,7 @@
   {
     "term": "Agenda",
     "context": "Agenda",
-    "reference": "Modules/CalendarContent.qml:53, Modules/CalendarSidebar.qml:51",
+    "reference": "Modules/CalendarSidebar.qml:51, Modules/CalendarContent.qml:53",
     "comment": "header title when the agenda view is active | view switcher option in sidebar"
   },
   {
@@ -506,7 +506,7 @@
   {
     "term": "All day",
     "context": "All day",
-    "reference": "Modals/EventDetailsModal.qml:1129, Modals/SearchModal.qml:111, Widgets/EventContextMenu.qml:63, Modules/views/WeekView.qml:231, Modules/views/MonthView.qml:149, Modules/views/AgendaView.qml:81, Modules/views/DayView.qml:80, Modules/views/MonthDayPopover.qml:177",
+    "reference": "Widgets/EventContextMenu.qml:63, Modals/EventDetailsModal.qml:1196, Modals/SearchModal.qml:111, Modules/views/MonthDayPopover.qml:177, Modules/views/WeekView.qml:231, Modules/views/MonthView.qml:149, Modules/views/AgendaView.qml:81, Modules/views/DayView.qml:80",
     "comment": "all-day marker in event context menu | all-day marker in event tooltip | all-day marker in the month day-detail popover | event form toggle label for all-day events | search result subtitle for all-day events | time column label for all-day events on agenda card"
   },
   {
@@ -518,8 +518,8 @@
   {
     "term": "All events",
     "context": "All events",
-    "reference": "Modals/EventDetailsModal.qml:883",
-    "comment": "RSVP scope button replying for the whole recurring series"
+    "reference": "Modals/EventDetailsModal.qml:749, Modals/EventDetailsModal.qml:950",
+    "comment": "RSVP scope button replying for the whole recurring series | event form scope button updating the whole recurring series"
   },
   {
     "term": "All-day events",
@@ -548,7 +548,7 @@
   {
     "term": "Also in these calendars",
     "context": "Also in these calendars",
-    "reference": "Modals/EventDetailsModal.qml:762",
+    "reference": "Modals/EventDetailsModal.qml:829",
     "comment": "event details row listing other calendars a merged duplicate event appears in"
   },
   {
@@ -578,7 +578,7 @@
   {
     "term": "Appearance",
     "context": "Appearance",
-    "reference": "Modals/SettingsContent.qml:311, Modals/SettingsSidebar.qml:52",
+    "reference": "Modals/SettingsSidebar.qml:52, Modals/SettingsContent.qml:311",
     "comment": "appearance settings section header | settings sidebar tab label"
   },
   {
@@ -608,13 +608,13 @@
   {
     "term": "At start",
     "context": "At start",
-    "reference": "Modals/SettingsContent.qml:191, Modals/EventDetailsModal.qml:50, Modals/EventDetailsModal.qml:271, Modals/CalendarRemindersDialog.qml:33",
+    "reference": "Modals/CalendarRemindersDialog.qml:33, Modals/EventDetailsModal.qml:53, Modals/EventDetailsModal.qml:278, Modals/SettingsContent.qml:191",
     "comment": "default reminder dropdown option | event reminder dropdown option"
   },
   {
     "term": "Attendees",
     "context": "Attendees",
-    "reference": "Modals/EventDetailsModal.qml:919",
+    "reference": "Modals/EventDetailsModal.qml:986",
     "comment": "event details section label for attendee list"
   },
   {
@@ -692,7 +692,7 @@
   {
     "term": "Calendar",
     "context": "Calendar",
-    "reference": "Modals/SettingsAboutPage.qml:27, Modules/CalendarWindow.qml:465, Modules/CalendarWindow.qml:777",
+    "reference": "Modules/CalendarWindow.qml:465, Modules/CalendarWindow.qml:777, Modals/SettingsAboutPage.qml:27",
     "comment": "about page hero, app name | main window title | main window title bar text"
   },
   {
@@ -728,7 +728,7 @@
   {
     "term": "Calendars",
     "context": "Calendars",
-    "reference": "Modals/SettingsContent.qml:311, Modals/SettingsContent.qml:1217, Modals/SettingsSidebar.qml:67",
+    "reference": "Modals/SettingsSidebar.qml:67, Modals/SettingsContent.qml:311, Modals/SettingsContent.qml:1217",
     "comment": "calendars settings section header | settings sidebar tab label"
   },
   {
@@ -740,7 +740,7 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "Modals/AccountAddModal.qml:1095, Modals/NewCalendarDialog.qml:57, Modals/ConfirmDialog.qml:33, Modals/RenameCalendarDialog.qml:58, Modals/EventDetailsModal.qml:678, Modals/EventDetailsModal.qml:892, Modals/CalendarRemindersDialog.qml:344, Modals/TaskDetailsModal.qml:554, Modals/ImportIcsModal.qml:469",
+    "reference": "Modals/CalendarRemindersDialog.qml:344, Modals/EventDetailsModal.qml:714, Modals/EventDetailsModal.qml:761, Modals/EventDetailsModal.qml:959, Modals/AccountAddModal.qml:1095, Modals/TaskDetailsModal.qml:554, Modals/NewCalendarDialog.qml:57, Modals/ImportIcsModal.qml:469, Modals/ConfirmDialog.qml:33, Modals/RenameCalendarDialog.qml:58",
     "comment": "button to cancel oauth browser step | confirm dialog button to cancel | event form button to cancel editing | import dialog button to close without importing | new calendar dialog button to cancel | per-calendar reminders dialog button to cancel | rename calendar dialog button to cancel | task form button to discard changes"
   },
   {
@@ -748,12 +748,6 @@
     "context": "Capabilities",
     "reference": "Modals/SettingsAboutPage.qml:157",
     "comment": "about page daemon capabilities label"
-  },
-  {
-    "term": "Changes apply to the whole series",
-    "context": "Changes apply to the whole series",
-    "reference": "Modals/EventDetailsModal.qml:1288, Modals/EventDetailsModal.qml:1317",
-    "comment": "event form note when editing a recurring event"
   },
   {
     "term": "Choose a JSON color theme file.",
@@ -806,7 +800,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modals/AccountAddModal.qml:398, Modules/CalendarWindow.qml:990",
+    "reference": "Modules/CalendarWindow.qml:990, Modals/AccountAddModal.qml:398",
     "comment": "button that closes the enlarged setup screenshot | window handle menu item that closes the window"
   },
   {
@@ -884,7 +878,7 @@
   {
     "term": "Confirm delete",
     "context": "Confirm delete",
-    "reference": "Modals/EventDetailsModal.qml:613, Modals/TaskDetailsModal.qml:545",
+    "reference": "Modals/EventDetailsModal.qml:648, Modals/TaskDetailsModal.qml:545",
     "comment": "event details button to confirm deleting the event | task form button to confirm deletion"
   },
   {
@@ -920,7 +914,7 @@
   {
     "term": "Connected",
     "context": "Connected",
-    "reference": "Modals/AccountAddModal.qml:1135, Modals/SettingsContent.qml:1425, Modals/SettingsAboutPage.qml:148",
+    "reference": "Modals/SettingsAboutPage.qml:148, Modals/AccountAddModal.qml:1135, Modals/SettingsContent.qml:1425",
     "comment": "about page daemon status value | account status in account list | success step status heading"
   },
   {
@@ -1016,13 +1010,13 @@
   {
     "term": "Couldn't reconnect. Add the account again to sign in.",
     "context": "Couldn't reconnect. Add the account again to sign in.",
-    "reference": "Services/DankCalService.qml:1620",
+    "reference": "Services/DankCalService.qml:1629",
     "comment": "toast when reconnecting an account fails"
   },
   {
     "term": "Couldn't update task",
     "context": "Couldn't update task",
-    "reference": "Services/DankCalService.qml:1346",
+    "reference": "Services/DankCalService.qml:1355",
     "comment": "toast when a task update fails"
   },
   {
@@ -1034,7 +1028,7 @@
   {
     "term": "Create event",
     "context": "Create event",
-    "reference": "Modals/KeyboardShortcutsOverlay.qml:185, Modules/CalendarSidebar.qml:494",
+    "reference": "Modules/CalendarSidebar.qml:494, Modals/KeyboardShortcutsOverlay.qml:185",
     "comment": "keyboard shortcut description | sidebar button to create a new event"
   },
   {
@@ -1064,7 +1058,7 @@
   {
     "term": "Custom",
     "context": "Custom",
-    "reference": "Modals/SettingsContent.qml:36, Modals/SettingsContent.qml:51, Widgets/DankRecurrencePicker.qml:56",
+    "reference": "Widgets/DankRecurrencePicker.qml:56, Modals/SettingsContent.qml:36, Modals/SettingsContent.qml:51",
     "comment": "color source button group option for a custom theme file | font source button group option for app-chosen fonts | recurrence dropdown option"
   },
   {
@@ -1076,7 +1070,7 @@
   {
     "term": "Cut %1 events",
     "context": "Cut %1 events",
-    "reference": "Widgets/EventContextMenu.qml:129, Widgets/EventSelectionModel.qml:175",
+    "reference": "Widgets/EventSelectionModel.qml:175, Widgets/EventContextMenu.qml:129",
     "comment": "clipboard confirmation for multiple events; %1 is event count | event context menu cut action; %1 is event count"
   },
   {
@@ -1106,7 +1100,7 @@
   {
     "term": "Daily",
     "context": "Daily",
-    "reference": "Modals/TaskDetailsModal.qml:49, Widgets/DankRecurrencePicker.qml:40",
+    "reference": "Widgets/DankRecurrencePicker.qml:40, Modals/TaskDetailsModal.qml:49",
     "comment": "recurrence dropdown option | task recurrence dropdown option"
   },
   {
@@ -1148,7 +1142,7 @@
   {
     "term": "Decline",
     "context": "Decline",
-    "reference": "Modals/EventDetailsModal.qml:860",
+    "reference": "Modals/EventDetailsModal.qml:927",
     "comment": "RSVP decline button"
   },
   {
@@ -1172,7 +1166,7 @@
   {
     "term": "Default reminder",
     "context": "Default reminder",
-    "reference": "Modals/SettingsContent.qml:672, Modals/CalendarRemindersDialog.qml:270",
+    "reference": "Modals/CalendarRemindersDialog.qml:270, Modals/SettingsContent.qml:672",
     "comment": "default reminder setting label | per-calendar default reminder override label"
   },
   {
@@ -1184,13 +1178,13 @@
   {
     "term": "Delete",
     "context": "Delete",
-    "reference": "Modals/SettingsContent.qml:1277, Modals/SettingsContent.qml:1283, Modals/EventDetailsModal.qml:627, Modals/TaskDetailsModal.qml:545, Modules/CalendarSidebar.qml:316, Widgets/EventSelectionBar.qml:42",
+    "reference": "Modules/CalendarSidebar.qml:316, Widgets/EventSelectionBar.qml:42, Modals/EventDetailsModal.qml:662, Modals/TaskDetailsModal.qml:545, Modals/SettingsContent.qml:1277, Modals/SettingsContent.qml:1283",
     "comment": "calendar row action tooltip | confirm button for deleting a calendar | delete calendar confirmation button | event details button to delete the event | multi-event action shelf label | task form button to delete the task"
   },
   {
     "term": "Delete \"%1\"?",
     "context": "Delete \"%1\"?",
-    "reference": "Modals/SettingsContent.qml:1281, Modules/CalendarSidebar.qml:314",
+    "reference": "Modules/CalendarSidebar.qml:314, Modals/SettingsContent.qml:1281",
     "comment": "confirm dialog title for deleting a calendar, %1 is the calendar name | delete calendar confirmation title"
   },
   {
@@ -1232,7 +1226,7 @@
   {
     "term": "Delete occurrence",
     "context": "Delete occurrence",
-    "reference": "Modals/EventDetailsModal.qml:603",
+    "reference": "Modals/EventDetailsModal.qml:638",
     "comment": "event details button to delete only this occurrence of a recurring event"
   },
   {
@@ -1244,7 +1238,7 @@
   {
     "term": "Delete series",
     "context": "Delete series",
-    "reference": "Modals/EventDetailsModal.qml:613",
+    "reference": "Modals/EventDetailsModal.qml:648",
     "comment": "event details button to confirm deleting a whole recurring series"
   },
   {
@@ -1274,7 +1268,7 @@
   {
     "term": "Description",
     "context": "Description",
-    "reference": "Modals/EventDetailsModal.qml:1050",
+    "reference": "Modals/EventDetailsModal.qml:1117",
     "comment": "event details section label for description"
   },
   {
@@ -1304,7 +1298,7 @@
   {
     "term": "Disable sync",
     "context": "Disable sync",
-    "reference": "Modals/SettingsContent.qml:1269, Modules/CalendarSidebar.qml:1067",
+    "reference": "Modules/CalendarSidebar.qml:1067, Modals/SettingsContent.qml:1269",
     "comment": "calendar context menu action to stop syncing a calendar | calendar row action tooltip"
   },
   {
@@ -1340,7 +1334,7 @@
   {
     "term": "Does not repeat",
     "context": "Does not repeat",
-    "reference": "Modals/TaskDetailsModal.qml:45, Widgets/DankRecurrencePicker.qml:36",
+    "reference": "Widgets/DankRecurrencePicker.qml:36, Modals/TaskDetailsModal.qml:45",
     "comment": "recurrence dropdown option | task recurrence dropdown option"
   },
   {
@@ -1364,7 +1358,7 @@
   {
     "term": "Duplicate",
     "context": "Duplicate",
-    "reference": "Widgets/EventContextMenu.qml:138, Widgets/EventSelectionBar.qml:27",
+    "reference": "Widgets/EventSelectionBar.qml:27, Widgets/EventContextMenu.qml:138",
     "comment": "event context menu duplicate action for one event | multi-event action shelf duplicate label"
   },
   {
@@ -1394,13 +1388,13 @@
   {
     "term": "Edit",
     "context": "Edit",
-    "reference": "Modals/EventDetailsModal.qml:596",
+    "reference": "Modals/EventDetailsModal.qml:631",
     "comment": "event details button to start editing"
   },
   {
     "term": "Edit event",
     "context": "Edit event",
-    "reference": "Modals/EventDetailsModal.qml:561, Modals/EventDetailsModal.qml:588",
+    "reference": "Modals/EventDetailsModal.qml:596, Modals/EventDetailsModal.qml:623",
     "comment": "event modal header when editing | event modal window title when editing"
   },
   {
@@ -1418,7 +1412,7 @@
   {
     "term": "Enable reminders",
     "context": "Enable reminders",
-    "reference": "Modals/SettingsContent.qml:1526, Modals/CalendarRemindersDialog.qml:246",
+    "reference": "Modals/CalendarRemindersDialog.qml:246, Modals/SettingsContent.qml:1526",
     "comment": "per-calendar enable reminders override label | reminders toggle label"
   },
   {
@@ -1430,7 +1424,7 @@
   {
     "term": "End",
     "context": "End",
-    "reference": "Modals/EventDetailsModal.qml:1177",
+    "reference": "Modals/EventDetailsModal.qml:1244",
     "comment": "event form end date and time label"
   },
   {
@@ -1472,7 +1466,7 @@
   {
     "term": "Event",
     "context": "Event",
-    "reference": "Modals/EventDetailsModal.qml:561",
+    "reference": "Modals/EventDetailsModal.qml:596",
     "comment": "event modal window title when viewing"
   },
   {
@@ -1484,13 +1478,13 @@
   {
     "term": "Event details",
     "context": "Event details",
-    "reference": "Modals/EventDetailsModal.qml:588",
+    "reference": "Modals/EventDetailsModal.qml:623",
     "comment": "event modal header when viewing"
   },
   {
     "term": "Every",
     "context": "Every",
-    "reference": "Modals/TaskDetailsModal.qml:435, Widgets/DankRecurrencePicker.qml:270",
+    "reference": "Widgets/DankRecurrencePicker.qml:270, Modals/TaskDetailsModal.qml:435",
     "comment": "recurrence interval label, followed by a count and unit | task form label for the recurrence interval"
   },
   {
@@ -1580,7 +1574,7 @@
   {
     "term": "General",
     "context": "General",
-    "reference": "Modals/SettingsContent.qml:311, Modals/KeyboardShortcutsOverlay.qml:181, Modals/SettingsSidebar.qml:45",
+    "reference": "Modals/SettingsSidebar.qml:45, Modals/KeyboardShortcutsOverlay.qml:181, Modals/SettingsContent.qml:311",
     "comment": "general settings section header | keyboard shortcuts overlay section header | settings sidebar tab label"
   },
   {
@@ -1592,7 +1586,7 @@
   {
     "term": "Go to date",
     "context": "Go to date",
-    "reference": "Modals/GoToDateDialog.qml:85, Modals/KeyboardShortcutsOverlay.qml:53",
+    "reference": "Modals/KeyboardShortcutsOverlay.qml:53, Modals/GoToDateDialog.qml:85",
     "comment": "go to date dialog title | keyboard shortcut description"
   },
   {
@@ -1676,7 +1670,7 @@
   {
     "term": "Join video call",
     "context": "Join video call",
-    "reference": "Modals/EventDetailsModal.qml:783",
+    "reference": "Modals/EventDetailsModal.qml:850",
     "comment": "event details row that opens the meeting link"
   },
   {
@@ -1688,7 +1682,7 @@
   {
     "term": "Keep until dismissed",
     "context": "Keep until dismissed",
-    "reference": "Modals/SettingsContent.qml:1533, Modals/CalendarRemindersDialog.qml:258",
+    "reference": "Modals/CalendarRemindersDialog.qml:258, Modals/SettingsContent.qml:1533",
     "comment": "per-calendar persist override label | persistent reminders toggle label"
   },
   {
@@ -1706,7 +1700,7 @@
   {
     "term": "Keyring locked — unlock it to sync",
     "context": "Keyring locked — unlock it to sync",
-    "reference": "Modals/SettingsContent.qml:1420, Modules/CalendarSidebar.qml:890",
+    "reference": "Modules/CalendarSidebar.qml:890, Modals/SettingsContent.qml:1420",
     "comment": "account status when the system keyring holding the credentials is locked | tooltip on the account warning icon when the system keyring holding the credentials is locked"
   },
   {
@@ -1796,7 +1790,7 @@
   {
     "term": "Local",
     "context": "Local",
-    "reference": "Modals/AccountAddModal.qml:127, Modals/AccountAddModal.qml:511, Modals/SettingsContent.qml:1352, Services/DankCalService.qml:1834",
+    "reference": "Services/DankCalService.qml:1843, Modals/AccountAddModal.qml:127, Modals/AccountAddModal.qml:511, Modals/SettingsContent.qml:1352",
     "comment": "local provider name in account add modal | local provider name in account list | provider label for a local account"
   },
   {
@@ -1826,7 +1820,7 @@
   {
     "term": "Location",
     "context": "Location",
-    "reference": "Modals/EventDetailsModal.qml:1208",
+    "reference": "Modals/EventDetailsModal.qml:1275",
     "comment": "event form placeholder for location input"
   },
   {
@@ -1850,7 +1844,7 @@
   {
     "term": "Marked as not done",
     "context": "Marked as not done",
-    "reference": "Services/DankCalService.qml:1349",
+    "reference": "Services/DankCalService.qml:1358",
     "comment": "toast after un-completing a task"
   },
   {
@@ -1874,13 +1868,13 @@
   {
     "term": "Maybe",
     "context": "Maybe",
-    "reference": "Modals/EventDetailsModal.qml:851",
+    "reference": "Modals/EventDetailsModal.qml:918",
     "comment": "RSVP tentative button"
   },
   {
     "term": "Medium",
     "context": "Medium",
-    "reference": "Modals/SettingsContent.qml:138, Modals/TaskDetailsModal.qml:76",
+    "reference": "Modals/TaskDetailsModal.qml:76, Modals/SettingsContent.qml:138",
     "comment": "animation duration option | task priority dropdown option"
   },
   {
@@ -1946,7 +1940,7 @@
   {
     "term": "Monthly",
     "context": "Monthly",
-    "reference": "Modals/TaskDetailsModal.qml:57, Widgets/DankRecurrencePicker.qml:48",
+    "reference": "Widgets/DankRecurrencePicker.qml:48, Modals/TaskDetailsModal.qml:57",
     "comment": "recurrence dropdown option | task recurrence dropdown option"
   },
   {
@@ -2066,7 +2060,7 @@
   {
     "term": "New event",
     "context": "New event",
-    "reference": "Modals/EventDetailsModal.qml:561, Modals/EventDetailsModal.qml:588, Widgets/EventContextMenu.qml:84, Modules/views/MonthView.qml:394",
+    "reference": "Widgets/EventContextMenu.qml:84, Modals/EventDetailsModal.qml:596, Modals/EventDetailsModal.qml:623, Modules/views/MonthView.qml:394",
     "comment": "calendar day context menu action | event modal header when creating | event modal window title when creating | placeholder label on the event span shown while selecting days in the month grid"
   },
   {
@@ -2102,7 +2096,7 @@
   {
     "term": "Next day, week or month",
     "context": "Next day, week or month",
-    "reference": "Modals/GoToDateDialog.qml:147, Modals/KeyboardShortcutsOverlay.qml:41",
+    "reference": "Modals/KeyboardShortcutsOverlay.qml:41, Modals/GoToDateDialog.qml:147",
     "comment": "keyboard shortcut description"
   },
   {
@@ -2120,7 +2114,7 @@
   {
     "term": "Next year",
     "context": "Next year",
-    "reference": "Modals/GoToDateDialog.qml:154, Modals/KeyboardShortcutsOverlay.qml:49",
+    "reference": "Modals/KeyboardShortcutsOverlay.qml:49, Modals/GoToDateDialog.qml:154",
     "comment": "keyboard shortcut description"
   },
   {
@@ -2150,7 +2144,7 @@
   {
     "term": "No calendars yet. Add one to start creating events.",
     "context": "No calendars yet. Add one to start creating events.",
-    "reference": "Modals/EventDetailsModal.qml:1248",
+    "reference": "Modals/EventDetailsModal.qml:1315",
     "comment": "event form guidance when there are no writable calendars"
   },
   {
@@ -2198,13 +2192,13 @@
   {
     "term": "No writable calendar available",
     "context": "No writable calendar available",
-    "reference": "Modals/EventDetailsModal.qml:360, Widgets/EventSelectionModel.qml:184, Widgets/EventSelectionModel.qml:224",
+    "reference": "Widgets/EventSelectionModel.qml:184, Widgets/EventSelectionModel.qml:224, Modals/EventDetailsModal.qml:363",
     "comment": "event duplicate error when no calendar allows creating events | event form error when no calendar allows creating events | event paste error when no calendar allows creating events"
   },
   {
     "term": "None",
     "context": "None",
-    "reference": "Modals/SettingsContent.qml:187, Modals/EventDetailsModal.qml:46, Modals/CalendarRemindersDialog.qml:29, Modals/TaskDetailsModal.qml:68",
+    "reference": "Modals/CalendarRemindersDialog.qml:29, Modals/EventDetailsModal.qml:49, Modals/TaskDetailsModal.qml:68, Modals/SettingsContent.qml:187",
     "comment": "default reminder dropdown option | event reminder dropdown option | task priority dropdown option"
   },
   {
@@ -2240,7 +2234,7 @@
   {
     "term": "Notifications",
     "context": "Notifications",
-    "reference": "Modals/SettingsContent.qml:311, Modals/SettingsSidebar.qml:59",
+    "reference": "Modals/SettingsSidebar.qml:59, Modals/SettingsContent.qml:311",
     "comment": "notifications settings section header | settings sidebar tab label"
   },
   {
@@ -2270,7 +2264,7 @@
   {
     "term": "On the day",
     "context": "On the day",
-    "reference": "Modals/SettingsContent.qml:237, Modals/CalendarRemindersDialog.qml:77",
+    "reference": "Modals/CalendarRemindersDialog.qml:77, Modals/SettingsContent.qml:237",
     "comment": "all-day reminder day dropdown option"
   },
   {
@@ -2504,7 +2498,7 @@
   {
     "term": "Previous day, week or month",
     "context": "Previous day, week or month",
-    "reference": "Modals/GoToDateDialog.qml:127, Modals/KeyboardShortcutsOverlay.qml:37",
+    "reference": "Modals/KeyboardShortcutsOverlay.qml:37, Modals/GoToDateDialog.qml:127",
     "comment": "keyboard shortcut description"
   },
   {
@@ -2522,7 +2516,7 @@
   {
     "term": "Previous year",
     "context": "Previous year",
-    "reference": "Modals/GoToDateDialog.qml:121, Modals/KeyboardShortcutsOverlay.qml:45",
+    "reference": "Modals/KeyboardShortcutsOverlay.qml:45, Modals/GoToDateDialog.qml:121",
     "comment": "keyboard shortcut description"
   },
   {
@@ -2540,7 +2534,7 @@
   {
     "term": "Quit",
     "context": "Quit",
-    "reference": "Modals/SettingsContent.qml:473, Modules/TrayIcon.qml:57",
+    "reference": "Modules/TrayIcon.qml:57, Modals/SettingsContent.qml:473",
     "comment": "close behavior button group option to quit the app | tray menu item to quit the application"
   },
   {
@@ -2576,7 +2570,7 @@
   {
     "term": "Reconnect",
     "context": "Reconnect",
-    "reference": "Modals/SettingsContent.qml:1471, Modules/CalendarSidebar.qml:1122",
+    "reference": "Modules/CalendarSidebar.qml:1122, Modals/SettingsContent.qml:1471",
     "comment": "account context menu action to re-authorize the account | account row action tooltip"
   },
   {
@@ -2636,13 +2630,13 @@
   {
     "term": "Remove",
     "context": "Remove",
-    "reference": "Modals/SettingsContent.qml:1486, Modals/SettingsContent.qml:1492, Modules/CalendarSidebar.qml:327",
+    "reference": "Modules/CalendarSidebar.qml:327, Modals/SettingsContent.qml:1486, Modals/SettingsContent.qml:1492",
     "comment": "confirm button for removing an account | remove account confirmation button"
   },
   {
     "term": "Remove \"%1\"?",
     "context": "Remove \"%1\"?",
-    "reference": "Modals/SettingsContent.qml:1490, Modules/CalendarSidebar.qml:325",
+    "reference": "Modules/CalendarSidebar.qml:325, Modals/SettingsContent.qml:1490",
     "comment": "confirm dialog title for removing an account, %1 is the account label | remove account confirmation title"
   },
   {
@@ -2654,19 +2648,19 @@
   {
     "term": "Remove reminder",
     "context": "Remove reminder",
-    "reference": "Modals/EventDetailsModal.qml:1367",
+    "reference": "Modals/EventDetailsModal.qml:1435",
     "comment": "event form button that removes one reminder row"
   },
   {
     "term": "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.",
     "context": "Removes this account and its calendars and events from %1. Nothing is deleted from the provider.",
-    "reference": "Modals/SettingsContent.qml:1491, Modules/CalendarSidebar.qml:326",
+    "reference": "Modules/CalendarSidebar.qml:326, Modals/SettingsContent.qml:1491",
     "comment": "confirm dialog body for removing an account, %1 is the app name | remove account confirmation message, %1 is the app name"
   },
   {
     "term": "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.",
     "context": "Removes this calendar and its events from %1. If the provider still offers it, it will come back on the next sync.",
-    "reference": "Modals/SettingsContent.qml:1282, Modules/CalendarSidebar.qml:315",
+    "reference": "Modules/CalendarSidebar.qml:315, Modals/SettingsContent.qml:1282",
     "comment": "confirm dialog body for deleting a calendar, %1 is the app name | delete calendar confirmation message, %1 is the app name"
   },
   {
@@ -2684,7 +2678,7 @@
   {
     "term": "Rename calendar",
     "context": "Rename calendar",
-    "reference": "Modals/RenameCalendarDialog.qml:36, Modals/KeyboardShortcutsOverlay.qml:127",
+    "reference": "Modals/KeyboardShortcutsOverlay.qml:127, Modals/RenameCalendarDialog.qml:36",
     "comment": "keyboard shortcut description | rename calendar dialog header"
   },
   {
@@ -2726,19 +2720,19 @@
   {
     "term": "Repeats",
     "context": "Repeats",
-    "reference": "Modals/EventDetailsModal.qml:303, Services/DankCalService.qml:1166",
+    "reference": "Services/DankCalService.qml:1175, Modals/EventDetailsModal.qml:310",
     "comment": "generic recurrence label for an unrecognized rule"
   },
   {
     "term": "Repeats every %1",
     "context": "Repeats every %1",
-    "reference": "Services/DankCalService.qml:1168",
+    "reference": "Services/DankCalService.qml:1177",
     "comment": "recurrence label, %1 is a unit like 'day'"
   },
   {
     "term": "Repeats every %1 %2",
     "context": "Repeats every %1 %2",
-    "reference": "Services/DankCalService.qml:1168",
+    "reference": "Services/DankCalService.qml:1177",
     "comment": "recurrence label, %1 is a count and %2 a unit like 'weeks'"
   },
   {
@@ -2780,13 +2774,13 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modals/RenameCalendarDialog.qml:63, Modals/EventDetailsModal.qml:690, Modals/CalendarRemindersDialog.qml:349, Modals/TaskDetailsModal.qml:561",
+    "reference": "Modals/CalendarRemindersDialog.qml:349, Modals/EventDetailsModal.qml:727, Modals/TaskDetailsModal.qml:561, Modals/RenameCalendarDialog.qml:63",
     "comment": "event details button to save changes | per-calendar reminders dialog button to save | rename calendar dialog button to save name | task form button to persist the task"
   },
   {
     "term": "Saving...",
     "context": "Saving...",
-    "reference": "Modals/EventDetailsModal.qml:690",
+    "reference": "Modals/EventDetailsModal.qml:727",
     "comment": "event details save button while saving"
   },
   {
@@ -2810,7 +2804,7 @@
   {
     "term": "Search events",
     "context": "Search events",
-    "reference": "Modals/SearchModal.qml:303, Modules/CalendarContent.qml:206",
+    "reference": "Modules/CalendarContent.qml:206, Modals/SearchModal.qml:303",
     "comment": "search modal input placeholder"
   },
   {
@@ -2900,7 +2894,7 @@
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Modals/SettingsModal.qml:88, Modals/KeyboardShortcutsOverlay.qml:193, Modules/CalendarContent.qml:215, Modules/CalendarWindow.qml:777",
+    "reference": "Modules/CalendarWindow.qml:777, Modules/CalendarContent.qml:215, Modals/KeyboardShortcutsOverlay.qml:193, Modals/SettingsModal.qml:88",
     "comment": "keyboard shortcut description | settings window header title"
   },
   {
@@ -2942,7 +2936,7 @@
   {
     "term": "Show all-day reminders",
     "context": "Show all-day reminders",
-    "reference": "Modals/SettingsContent.qml:1563, Modals/CalendarRemindersDialog.qml:296",
+    "reference": "Modals/CalendarRemindersDialog.qml:296, Modals/SettingsContent.qml:1563",
     "comment": "all-day reminders toggle label | per-calendar all-day reminders override label"
   },
   {
@@ -3050,7 +3044,7 @@
   {
     "term": "Snooze duration",
     "context": "Snooze duration",
-    "reference": "Modals/SettingsContent.qml:1549, Modals/CalendarRemindersDialog.qml:283",
+    "reference": "Modals/CalendarRemindersDialog.qml:283, Modals/SettingsContent.qml:1549",
     "comment": "per-calendar snooze override label | snooze duration setting label"
   },
   {
@@ -3074,7 +3068,7 @@
   {
     "term": "Start",
     "context": "Start",
-    "reference": "Modals/EventDetailsModal.qml:1145",
+    "reference": "Modals/EventDetailsModal.qml:1212",
     "comment": "event form start date and time label"
   },
   {
@@ -3152,7 +3146,7 @@
   {
     "term": "Sync now",
     "context": "Sync now",
-    "reference": "Modals/SettingsContent.qml:1478, Modules/CalendarContent.qml:180, Modules/CalendarSidebar.qml:1138",
+    "reference": "Modules/CalendarSidebar.qml:1138, Modules/CalendarContent.qml:180, Modals/SettingsContent.qml:1478",
     "comment": "account context menu action to sync the account | account row action tooltip"
   },
   {
@@ -3194,7 +3188,7 @@
   {
     "term": "Task completed",
     "context": "Task completed",
-    "reference": "Services/DankCalService.qml:1349",
+    "reference": "Services/DankCalService.qml:1358",
     "comment": "toast after completing a task"
   },
   {
@@ -3206,7 +3200,7 @@
   {
     "term": "Tasks",
     "context": "Tasks",
-    "reference": "Modules/CalendarContent.qml:55, Modules/CalendarSidebar.qml:58, Modules/CalendarSidebar.qml:737",
+    "reference": "Modules/CalendarSidebar.qml:58, Modules/CalendarSidebar.qml:737, Modules/CalendarContent.qml:55",
     "comment": "header title when the tasks view is active | sidebar section header for the task list | view switcher option in sidebar"
   },
   {
@@ -3266,14 +3260,14 @@
   {
     "term": "This account cannot be reconnected — remove it and add it again.",
     "context": "This account cannot be reconnected — remove it and add it again.",
-    "reference": "Services/DankCalService.qml:1611",
+    "reference": "Services/DankCalService.qml:1620",
     "comment": "error when reconnect is unavailable for a provider"
   },
   {
     "term": "This event",
     "context": "This event",
-    "reference": "Modals/EventDetailsModal.qml:876",
-    "comment": "RSVP scope button replying for one occurrence of a recurring event"
+    "reference": "Modals/EventDetailsModal.qml:738, Modals/EventDetailsModal.qml:943",
+    "comment": "RSVP scope button replying for one occurrence of a recurring event | event form scope button updating only one occurrence of a recurring event"
   },
   {
     "term": "This event will be deleted from its calendar.",
@@ -3290,13 +3284,13 @@
   {
     "term": "Title is required",
     "context": "Title is required",
-    "reference": "Modals/EventDetailsModal.qml:354, Modals/TaskDetailsModal.qml:197",
+    "reference": "Modals/EventDetailsModal.qml:361, Modals/TaskDetailsModal.qml:197",
     "comment": "event form validation error for missing title | task form validation error for missing title"
   },
   {
     "term": "Today",
     "context": "Today",
-    "reference": "Modals/SearchModal.qml:100, Modules/CalendarContent.qml:100, Modules/views/AgendaView.qml:50, Modules/views/TasksView.qml:32, Modules/views/TasksView.qml:54",
+    "reference": "Modules/CalendarContent.qml:100, Modals/SearchModal.qml:100, Modules/views/AgendaView.qml:50, Modules/views/TasksView.qml:32, Modules/views/TasksView.qml:54",
     "comment": "agenda section header for the current day | due-date label on a task card | header button that jumps to the current date | search result date label for current day | tasks view section header for tasks due today"
   },
   {
@@ -3362,7 +3356,7 @@
   {
     "term": "Undo",
     "context": "Undo",
-    "reference": "Services/DankCalService.qml:1350",
+    "reference": "Services/DankCalService.qml:1359",
     "comment": "toast undo action"
   },
   {
@@ -3494,7 +3488,7 @@
   {
     "term": "Weekly",
     "context": "Weekly",
-    "reference": "Modals/TaskDetailsModal.qml:53, Widgets/DankRecurrencePicker.qml:44",
+    "reference": "Widgets/DankRecurrencePicker.qml:44, Modals/TaskDetailsModal.qml:53",
     "comment": "recurrence dropdown option | task recurrence dropdown option"
   },
   {
@@ -3524,7 +3518,7 @@
   {
     "term": "Yearly",
     "context": "Yearly",
-    "reference": "Modals/TaskDetailsModal.qml:61, Widgets/DankRecurrencePicker.qml:52",
+    "reference": "Widgets/DankRecurrencePicker.qml:52, Modals/TaskDetailsModal.qml:61",
     "comment": "recurrence dropdown option | task recurrence dropdown option"
   },
   {
@@ -3532,6 +3526,12 @@
     "context": "Yesterday",
     "reference": "Modals/SearchModal.qml:98, Modules/views/TasksView.qml:36",
     "comment": "due-date label on a task card | search result date label for previous day"
+  },
+  {
+    "term": "You'll choose which events to update when saving",
+    "context": "You'll choose which events to update when saving",
+    "reference": "Modals/EventDetailsModal.qml:1355, Modals/EventDetailsModal.qml:1385",
+    "comment": "event form note when editing a recurring event"
   },
   {
     "term": "Your calendars will sync in the background. You can manage this account from Settings → Accounts.",
@@ -3554,7 +3554,7 @@
   {
     "term": "Your response",
     "context": "Your response",
-    "reference": "Modals/EventDetailsModal.qml:827",
+    "reference": "Modals/EventDetailsModal.qml:894",
     "comment": "event details RSVP section label"
   },
   {
@@ -3578,13 +3578,13 @@
   {
     "term": "day",
     "context": "day",
-    "reference": "Services/DankCalService.qml:1160",
+    "reference": "Services/DankCalService.qml:1169",
     "comment": "recurrence unit singular"
   },
   {
     "term": "days",
     "context": "days",
-    "reference": "Services/DankCalService.qml:1160, Widgets/DankRecurrencePicker.qml:63",
+    "reference": "Services/DankCalService.qml:1169, Widgets/DankRecurrencePicker.qml:63",
     "comment": "recurrence unit plural"
   },
   {
@@ -3608,19 +3608,19 @@
   {
     "term": "month",
     "context": "month",
-    "reference": "Services/DankCalService.qml:1162",
+    "reference": "Services/DankCalService.qml:1171",
     "comment": "recurrence unit singular"
   },
   {
     "term": "months",
     "context": "months",
-    "reference": "Services/DankCalService.qml:1162, Widgets/DankRecurrencePicker.qml:71",
+    "reference": "Services/DankCalService.qml:1171, Widgets/DankRecurrencePicker.qml:71",
     "comment": "recurrence unit plural"
   },
   {
     "term": "on %1",
     "context": "on %1",
-    "reference": "Services/DankCalService.qml:1182",
+    "reference": "Services/DankCalService.qml:1191",
     "comment": "recurrence label suffix listing weekdays, %1 like 'Mon, Wed'"
   },
   {
@@ -3668,7 +3668,7 @@
   {
     "term": "until %1",
     "context": "until %1",
-    "reference": "Services/DankCalService.qml:1189",
+    "reference": "Services/DankCalService.qml:1198",
     "comment": "recurrence label suffix with an end date"
   },
   {
@@ -3680,31 +3680,31 @@
   {
     "term": "week",
     "context": "week",
-    "reference": "Services/DankCalService.qml:1161",
+    "reference": "Services/DankCalService.qml:1170",
     "comment": "recurrence unit singular"
   },
   {
     "term": "weeks",
     "context": "weeks",
-    "reference": "Services/DankCalService.qml:1161, Widgets/DankRecurrencePicker.qml:67",
+    "reference": "Services/DankCalService.qml:1170, Widgets/DankRecurrencePicker.qml:67",
     "comment": "recurrence unit plural"
   },
   {
     "term": "year",
     "context": "year",
-    "reference": "Services/DankCalService.qml:1163",
+    "reference": "Services/DankCalService.qml:1172",
     "comment": "recurrence unit singular"
   },
   {
     "term": "years",
     "context": "years",
-    "reference": "Services/DankCalService.qml:1163, Widgets/DankRecurrencePicker.qml:75",
+    "reference": "Services/DankCalService.qml:1172, Widgets/DankRecurrencePicker.qml:75",
     "comment": "recurrence unit plural"
   },
   {
     "term": "· %1 invited · %2 accepted",
     "context": "· %1 invited · %2 accepted",
-    "reference": "Modals/EventDetailsModal.qml:554",
+    "reference": "Modals/EventDetailsModal.qml:589",
     "comment": "event details attendee count summary"
   }
 ]
