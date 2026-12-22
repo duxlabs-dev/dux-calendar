@@ -907,7 +907,7 @@ FloatingWindow {
                 id: inlineSettingsLoader
                 anchors.fill: bodyArea
                 active: window.inlineSettingsOpen
-                onLoaded: item.forceActiveFocus()
+                onLoaded: item.focusStart()
                 onActiveChanged: {
                     if (active || window.popoutSettingsOpen)
                         return;

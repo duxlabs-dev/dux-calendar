@@ -18,6 +18,61 @@ Item {
     property bool backButtonVisible: false
     property bool menuButtonVisible: false
     readonly property real headerHeight: pageHeader.height
+    property string searchQuery: ""
+    readonly property alias results: pageStack.results
+    readonly property var groups: [[
+            {
+                accent: "blue",
+                id: 0,
+                component: generalPage,
+                title: I18n.tr("General", "settings sidebar tab label"),
+                hint: I18n.tr("Locale, views and defaults", "settings sidebar tab hint"),
+                icon: "tune"
+            },
+            {
+                accent: "blue",
+                id: 1,
+                component: appearancePage,
+                title: I18n.tr("Appearance", "settings sidebar tab label"),
+                hint: I18n.tr("Theme, shape and motion", "settings sidebar tab hint"),
+                icon: "palette"
+            },
+            {
+                accent: "blue",
+                id: 4,
+                component: notificationsPage,
+                title: I18n.tr("Notifications", "settings sidebar tab label"),
+                hint: I18n.tr("Reminders and alerts", "settings sidebar tab hint"),
+                icon: "notifications"
+            }
+        ], [
+            {
+                accent: "green",
+                id: 2,
+                component: calendarsPage,
+                title: I18n.tr("Calendars", "settings sidebar tab label"),
+                hint: I18n.tr("Names, visibility, removal", "settings sidebar tab hint"),
+                icon: "calendar_month"
+            },
+            {
+                accent: "green",
+                id: 3,
+                component: accountsPage,
+                title: I18n.tr("Accounts", "settings sidebar tab label"),
+                hint: I18n.tr("Connected providers", "settings sidebar tab hint"),
+                icon: "account_circle"
+            }
+        ], [
+            {
+                accent: "purple",
+                id: 5,
+                component: aboutPage,
+                title: I18n.tr("About", "settings sidebar tab label"),
+                hint: I18n.tr("Version and links", "settings sidebar tab hint"),
+                icon: "info"
+            }
+        ]]
+    readonly property var pages: [].concat(...groups)
 
     readonly property var colorSourceOptions: [
         {
@@ -308,7 +363,9 @@ Item {
         return options[0].value;
     }
 
-    readonly property var pageTitles: [I18n.tr("General", "general settings section header"), I18n.tr("Appearance", "appearance settings section header"), I18n.tr("Calendars", "calendars settings section header"), I18n.tr("Accounts", "accounts settings section header"), I18n.tr("Notifications", "notifications settings section header"), I18n.tr("About", "settings sidebar tab label")]
+    function showResult(result, keyboard) {
+        pageStack.showResult(result, keyboard);
+    }
 
     MouseArea {
         x: -SettingsMetrics.panePadding
@@ -324,12 +381,12 @@ Item {
         x: -SettingsMetrics.focusGutter
         width: parent.width + SettingsMetrics.focusGutter * 2
         height: pageHeader.height - SettingsMetrics.focusGutter
-        active: pageLoader.item?.isSettingsPage ?? false
+        active: pageStack.currentItem?.isSettingsPage ?? false
         sourceComponent: DEdgeFade {
-            target: pageLoader.item
+            target: pageStack.currentItem
 
             Binding {
-                target: pageLoader.item
+                target: pageStack.currentItem
                 property: "fadeEdges"
                 value: false
             }
@@ -374,37 +431,22 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: Math.max(0, root.windowButtonsReserve - SettingsMetrics.panePadding)
             anchors.verticalCenter: parent.verticalCenter
-            text: root.pageTitles[root.currentIndex] ?? ""
+            text: root.pages.find(page => page.id === root.currentIndex).title
             font.pixelSize: Theme.fontSizeXXLarge
             color: Theme.surfaceText
             wrapMode: Text.WordWrap
         }
     }
 
-    Loader {
-        id: pageLoader
+    DSettings.SettingsPageStack {
+        id: pageStack
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: pageHeader.bottom
         anchors.bottom: parent.bottom
-        sourceComponent: {
-            switch (root.currentIndex) {
-            case 0:
-                return generalPage;
-            case 1:
-                return appearancePage;
-            case 2:
-                return calendarsPage;
-            case 3:
-                return accountsPage;
-            case 4:
-                return notificationsPage;
-            case 5:
-                return aboutPage;
-            default:
-                return generalPage;
-            }
-        }
+        pages: root.pages
+        currentPage: root.currentIndex
+        query: root.searchQuery
     }
 
     component PageHeader: Column {

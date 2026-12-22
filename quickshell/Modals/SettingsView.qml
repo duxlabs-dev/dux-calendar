@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Common
-import qs.Widgets
+import qs.DCommon.Settings as DSettings
 import qs.DCommon.Widgets
 
 // Sidebar and pages, hosted by SettingsModal or inline in CalendarWindow.
@@ -19,40 +19,35 @@ FocusScope {
     signal closeRequested
     signal addAccountRequested
 
-    onIsCompactModeChanged: menuVisible = false
+    function focusStart() {
+        if (isCompactMode) {
+            forceActiveFocus();
+            return;
+        }
+        sidebar.focusSearch();
+    }
 
-    Keys.onPressed: event => {
-        if (event.key === Qt.Key_Escape) {
-            if (!sidebar.clearHighlight())
-                root.closeRequested();
-            event.accepted = true;
+    function showPage(page) {
+        currentTabIndex = page;
+        if (!isCompactMode)
             return;
-        }
-        if (contentScope.activeFocus || !sidebar.visible) {
-            event.accepted = false;
-            return;
-        }
-        switch (event.key) {
-        case Qt.Key_Down:
-        case Qt.Key_J:
-            sidebar.moveHighlight(1);
-            break;
-        case Qt.Key_Up:
-        case Qt.Key_K:
-            sidebar.moveHighlight(-1);
-            break;
-        case Qt.Key_Return:
-        case Qt.Key_Enter:
-            if (!sidebar.selectHighlighted()) {
-                event.accepted = false;
-                return;
-            }
-            break;
-        default:
-            event.accepted = false;
-            return;
-        }
-        event.accepted = true;
+        menuVisible = false;
+        contentScope.forceActiveFocus();
+    }
+
+    onIsCompactModeChanged: {
+        menuVisible = false;
+        if (!isCompactMode && !contentScope.activeFocus)
+            sidebar.focusSearch();
+    }
+    onMenuVisibleChanged: {
+        if (menuVisible)
+            sidebar.focusSearch();
+    }
+
+    Keys.onEscapePressed: {
+        if (!sidebar.clearSearch())
+            closeRequested();
     }
 
     Item {
@@ -65,18 +60,21 @@ FocusScope {
             visible: sidebar.visible && color.a > 0
         }
 
-        SettingsSidebar {
+        DSettings.SettingsSidebar {
             id: sidebar
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             width: root.isCompactMode ? parent.width : implicitWidth
             visible: root.isCompactMode ? root.menuVisible : true
-            currentIndex: root.currentTabIndex
-            onTabSelected: index => {
-                root.currentTabIndex = index;
-                if (root.isCompactMode)
-                    root.menuVisible = false;
+            vimKeys: true
+            groups: content.groups
+            currentPage: root.currentTabIndex
+            results: content.results
+            onPageRequested: page => root.showPage(page)
+            onResultRequested: (result, keyboard) => {
+                root.showPage(result.page);
+                content.showResult(result, keyboard);
             }
         }
 
@@ -107,6 +105,7 @@ FocusScope {
                 anchors.leftMargin: SettingsMetrics.panePadding
                 anchors.rightMargin: SettingsMetrics.panePadding
                 currentIndex: root.currentTabIndex
+                searchQuery: sidebar.query
                 hostWindow: root.hostWindow
                 windowButtonsReserve: root.windowButtonsReserve
                 windowDragControls: root.windowDragControls
