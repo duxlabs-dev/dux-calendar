@@ -43,7 +43,9 @@ LANGUAGES = {
     "bg": "bg.json",
     "hu": "hu.json",
     "id": "id.json",
-    "ga": "ga.json"
+    "ga": "ga.json",
+    "pt-br": "pt.json",
+    "tr": "tr.json",
 }
 
 
