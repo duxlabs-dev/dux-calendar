@@ -464,7 +464,7 @@
   {
     "term": "Accounts",
     "translation": "",
-    "context": "accounts settings section header | settings sidebar tab label | sidebar section header for the account list",
+    "context": "settings sidebar tab label | sidebar section header for the account list",
     "reference": "",
     "comment": ""
   },
@@ -674,7 +674,7 @@
   {
     "term": "Appearance",
     "translation": "",
-    "context": "appearance settings section header | settings sidebar tab label",
+    "context": "settings sidebar tab label",
     "reference": "",
     "comment": ""
   },
@@ -1843,7 +1843,7 @@
   {
     "term": "General",
     "translation": "",
-    "context": "general settings section header | keyboard shortcuts overlay section header | settings sidebar tab label",
+    "context": "keyboard shortcuts overlay section header | settings sidebar tab label",
     "reference": "",
     "comment": ""
   },
@@ -2613,7 +2613,7 @@
   {
     "term": "Notifications",
     "translation": "",
-    "context": "notifications settings section header | settings sidebar tab label",
+    "context": "settings sidebar tab label",
     "reference": "",
     "comment": ""
   },

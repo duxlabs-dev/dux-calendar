@@ -294,7 +294,7 @@
     "Apple ID": "Apple ID"
   },
   "Applies once the window is reopened.": {
-    "Applies once the window is reopened.": ""
+    "Applies once the window is reopened.": "Se aplica cuando la ventana se reabra."
   },
   "Apply and restart": {
     "Apply and restart": "Aplicar y reiniciar"
@@ -405,13 +405,13 @@
     "Close": "Cerrar"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Cerrar Ajustes"
   },
   "Close behavior": {
     "Close behavior": "Comportamiento al cerrar"
   },
   "Close the window": {
-    "Close the window": ""
+    "Close the window": "Cerra la ventana"
   },
   "Closing hides the window; reopen it from your app launcher.": {
     "Closing hides the window; reopen it from your app launcher.": "Al cerrar se oculta la ventana; vuelva a abrirla desde el iniciador de aplicaciones."
@@ -435,7 +435,7 @@
     "Completed": "Completado"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Barras de título del compositor"
   },
   "Confirm": {
     "Confirm": "Confirmar"
@@ -870,7 +870,7 @@
     "Layer opacity": "Opacidad de la capa"
   },
   "Layout": {
-    "Layout": ""
+    "Layout": "Disposición"
   },
   "Length used when creating events.": {
     "Length used when creating events.": "Duración al crear eventos."
@@ -927,7 +927,7 @@
     "Marked as not done": "Marcado como pendiente"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Maximizar"
   },
   "Maximum title lines per event in month view.": {
     "Maximum title lines per event in month view.": "Líneas de título máximas por evento en la vista mensual."
@@ -1095,7 +1095,7 @@
     "No theme file selected": "Ningún archivo de tema seleccionado"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Sin barra de título, cierra con Ctrl+Q"
   },
   "No writable calendar available": {
     "No writable calendar available": "No No hay ningún calendario editable disponible"
@@ -1377,7 +1377,7 @@
     "Restart required": "Requiere reinicio"
   },
   "Restore": {
-    "Restore": ""
+    "Restore": "Restaurar"
   },
   "Revision": {
     "Revision": "Revisión"
@@ -1677,7 +1677,7 @@
     "Typography": "Tipografía"
   },
   "Unavailable while compositor title bars are on.": {
-    "Unavailable while compositor title bars are on.": ""
+    "Unavailable while compositor title bars are on.": "No disponible si las barras de título del compositor están activas."
   },
   "Undo": {
     "Undo": "Deshacer"

@@ -270,7 +270,7 @@
     "All-day reminder timing": "Moment du rappel des événements de journée entière"
   },
   "Already in %1": {
-    "Already in %1": ""
+    "Already in %1": "Déjà dans %1"
   },
   "Also in these calendars": {
     "Also in these calendars": ""
@@ -519,7 +519,7 @@
     "Create event": "Créer un événement"
   },
   "Created %1 events": {
-    "Created %1 events": ""
+    "Created %1 events": "Créer %1 évènements"
   },
   "Created %1 of %2 events": {
     "Created %1 of %2 events": ""
@@ -534,13 +534,13 @@
     "Custom": "Personnalisé"
   },
   "Cut": {
-    "Cut": ""
+    "Cut": "Couper"
   },
   "Cut %1 events": {
-    "Cut %1 events": ""
+    "Cut %1 events": "Couper %1 évènements"
   },
   "Cut 1 event": {
-    "Cut 1 event": ""
+    "Cut 1 event": "Couper 1 évènement"
   },
   "Cut event": {
     "Cut event": ""
@@ -579,7 +579,7 @@
     "Default": ""
   },
   "Default calendar": {
-    "Default calendar": ""
+    "Default calendar": "Calendrier par défaut"
   },
   "Default event duration": {
     "Default event duration": "Durée par défaut des événements"
@@ -609,28 +609,28 @@
     "Delete event": ""
   },
   "Delete event?": {
-    "Delete event?": ""
+    "Delete event?": "Supprimer l'évènement ?"
   },
   "Delete event…": {
-    "Delete event…": ""
+    "Delete event…": "Supprimer l'évènement…"
   },
   "Delete occurrence": {
     "Delete occurrence": "Supprimer l'occurrence"
   },
   "Delete selected events": {
-    "Delete selected events": ""
+    "Delete selected events": "Supprimer les évènements sélectionnés"
   },
   "Delete series": {
     "Delete series": "Supprimer la série"
   },
   "Deleted %1 events": {
-    "Deleted %1 events": ""
+    "Deleted %1 events": "Supprimé %1 évènements"
   },
   "Deleted %1 of %2 events": {
-    "Deleted %1 of %2 events": ""
+    "Deleted %1 of %2 events": "Supprimé %1 sur %2 évènements"
   },
   "Deleted 1 event": {
-    "Deleted 1 event": ""
+    "Deleted 1 event": "Supprimé 1 évènement"
   },
   "Delete…": {
     "Delete…": "Supprimer…"
@@ -681,13 +681,13 @@
     "Due date": "Date d'échéance"
   },
   "Duplicate": {
-    "Duplicate": ""
+    "Duplicate": "Dupliquer"
   },
   "Duplicate %1 events": {
-    "Duplicate %1 events": ""
+    "Duplicate %1 events": "Dupliquer %1 évènements"
   },
   "Duplicate selected events": {
-    "Duplicate selected events": ""
+    "Duplicate selected events": "Dupliquer les évènements sélectionnés"
   },
   "Duplicate selected events to the next day": {
     "Duplicate selected events to the next day": ""
@@ -696,7 +696,7 @@
     "Duration": ""
   },
   "Edit": {
-    "Edit": ""
+    "Edit": "Modifier"
   },
   "Edit event": {
     "Edit event": "Modifier l'événement"
@@ -759,7 +759,7 @@
     "Feed URL": "URL du flux"
   },
   "First calendar": {
-    "First calendar": ""
+    "First calendar": "Premier calendrier"
   },
   "First day shown in week and month views.": {
     "First day shown in week and month views.": "Premier jour affiché dans les vues semaine et mois."
@@ -768,7 +768,7 @@
     "Focus or leave the sidebar": "Focaliser ou quitter la barre latérale"
   },
   "Focus ring": {
-    "Focus ring": ""
+    "Focus ring": "Anneau de focus"
   },
   "Follow %1 colors, falling back to a preset.": {
     "Follow %1 colors, falling back to a preset.": ""
@@ -816,13 +816,13 @@
     "How often accounts are polled for changes.": "Fréquence à laquelle les comptes sont interrogés pour détecter les changements."
   },
   "Import": {
-    "Import": ""
+    "Import": "Importer"
   },
   "Import %1": {
     "Import %1": ""
   },
   "Import %1 events": {
-    "Import %1 events": ""
+    "Import %1 events": "Importer %1 évènements"
   },
   "Import events": {
     "Import events": ""
@@ -855,13 +855,13 @@
     "Keyring locked — unlock it to sync": ""
   },
   "Language": {
-    "Language": ""
+    "Language": "Langue"
   },
   "Language and time": {
     "Language and time": ""
   },
   "Language of the interface.": {
-    "Language of the interface.": ""
+    "Language of the interface.": "Langue de l'interface"
   },
   "Launch %1 in the background when you log in.": {
     "Launch %1 in the background when you log in.": ""
@@ -978,34 +978,34 @@
     "Motion": ""
   },
   "Move": {
-    "Move": ""
+    "Move": "Déplacer"
   },
   "Move %1 events": {
-    "Move %1 events": ""
+    "Move %1 events": "Déplacer %1 évènements"
   },
   "Move %1 events here": {
-    "Move %1 events here": ""
+    "Move %1 events here": "Déplacer %1 évènements ici"
   },
   "Move 1 event here": {
-    "Move 1 event here": ""
+    "Move 1 event here": "Déplacer 1 évènement ici"
   },
   "Move recurring events?": {
-    "Move recurring events?": ""
+    "Move recurring events?": "Déplacer un évènement récurrent ?"
   },
   "Move through sidebar items": {
     "Move through sidebar items": "Parcourir les éléments de la barre latérale"
   },
   "Move to selected day": {
-    "Move to selected day": ""
+    "Move to selected day": "Déplacer au jour sélectionné"
   },
   "Moved %1 events": {
-    "Moved %1 events": ""
+    "Moved %1 events": "Déplacé %1 évènements"
   },
   "Moved %1 of %2 events": {
-    "Moved %1 of %2 events": ""
+    "Moved %1 of %2 events": "Déplacé %1 sur %2 évènements"
   },
   "Moved 1 event": {
-    "Moved 1 event": ""
+    "Moved 1 event": "Déplacé 1 évènement"
   },
   "Moving a recurring event moves its entire series.": {
     "Moving a recurring event moves its entire series.": ""
@@ -1431,7 +1431,7 @@
     "Select days for a new event (month view)": "Sélectionner des jours pour un nouvel événement (vue mois)"
   },
   "Select event": {
-    "Select event": ""
+    "Select event": "Sélectionner l'évènement"
   },
   "Select file": {
     "Select file": "Sélectionner un fichier"
@@ -1584,7 +1584,7 @@
     "System": ""
   },
   "System default": {
-    "System default": ""
+    "System default": "Par défaut du système"
   },
   "System default (%1)": {
     "System default (%1)": "Défaut système (%1)"
@@ -1635,7 +1635,7 @@
     "This account cannot be reconnected — remove it and add it again.": "Ce compte ne peut pas être reconnecté — supprimez-le et ajoutez-le à nouveau."
   },
   "This event": {
-    "This event": ""
+    "This event": "Cet évènement"
   },
   "This event will be deleted from its calendar.": {
     "This event will be deleted from its calendar.": ""

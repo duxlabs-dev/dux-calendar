@@ -192,7 +192,7 @@
     "Account connected": "账户已连接"
   },
   "Account options": {
-    "Account options": ""
+    "Account options": "账户选项"
   },
   "Account problem — click for options": {
     "Account problem — click for options": "账户问题 — 点击查看选项"
@@ -261,7 +261,7 @@
     "All events": "所有日程"
   },
   "All-day events": {
-    "All-day events": ""
+    "All-day events": "全天事件"
   },
   "All-day reminder time": {
     "All-day reminder time": "全天日程提醒时间"
@@ -270,7 +270,7 @@
     "All-day reminder timing": "全天日程提醒时刻"
   },
   "Already in %1": {
-    "Already in %1": ""
+    "Already in %1": "已经在%1中"
   },
   "Also in these calendars": {
     "Also in these calendars": ""
@@ -282,7 +282,7 @@
     "Always use the light theme.": "始终使用浅色主题。"
   },
   "App": {
-    "App": ""
+    "App": "应用"
   },
   "App-specific password": {
     "App-specific password": "App专用密码"
@@ -336,7 +336,7 @@
     "Background blur": ""
   },
   "Balanced": {
-    "Balanced": ""
+    "Balanced": "平衡"
   },
   "Blurs what shows through the window. Needs an opacity below 100%.": {
     "Blurs what shows through the window. Needs an opacity below 100%.": ""
@@ -351,13 +351,13 @@
     "Calendar Settings": "日历设置"
   },
   "Calendar file": {
-    "Calendar file": ""
+    "Calendar file": "日历文件"
   },
   "Calendar name": {
     "Calendar name": "日历名称"
   },
   "Calendar options": {
-    "Calendar options": ""
+    "Calendar options": "日历选项"
   },
   "Calendar preselected when creating events.": {
     "Calendar preselected when creating events.": "创建日程时预先选中的日历。"
@@ -402,7 +402,7 @@
     "Client Secret": "客户端密钥"
   },
   "Close": {
-    "Close": ""
+    "Close": "关闭"
   },
   "Close Settings": {
     "Close Settings": ""
@@ -420,7 +420,7 @@
     "Collapse or expand a section": "折叠或展开"
   },
   "Color": {
-    "Color": ""
+    "Color": "颜色"
   },
   "Color source": {
     "Color source": "色彩来源"
@@ -465,7 +465,7 @@
     "Connected calendar providers.": "已连接的日历服务商。"
   },
   "Connected providers": {
-    "Connected providers": ""
+    "Connected providers": "已连接提供者"
   },
   "Connecting…": {
     "Connecting…": "连接中..."
@@ -558,7 +558,7 @@
     "Dark": "深色"
   },
   "Date": {
-    "Date": ""
+    "Date": "日期"
   },
   "Date and time locale": {
     "Date and time locale": "日期与时间区域"
