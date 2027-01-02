@@ -8,7 +8,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    dank-qml-common = {
+    dux-qml-common = {
       url = "github:duxlabs-dev/dux-qml-common";
       flake = false;
     };
@@ -22,7 +22,7 @@
     {
       self,
       nixpkgs,
-      dank-qml-common,
+      dux-qml-common,
       dux-qt-runtime,
       ...
     }:
@@ -109,12 +109,12 @@
             # Mirror `make -C core sync-shell`: bake the quickshell UI into
             # the binary, minus dev-only files. The flake src excludes
             # submodule content, so the DCommon symlink is replaced with
-            # the pinned dank-qml-common input.
+            # the pinned dux-qml-common input.
             postPatch = ''
               rm -rf core/internal/shellembed/dist
               cp -r quickshell core/internal/shellembed/dist
               rm -f core/internal/shellembed/dist/DCommon
-              cp -r ${dank-qml-common}/DCommon core/internal/shellembed/dist/DCommon
+              cp -r ${dux-qml-common}/DCommon core/internal/shellembed/dist/DCommon
               chmod -R u+w core/internal/shellembed/dist/DCommon
               rm -rf core/internal/shellembed/dist/scripts \
                 core/internal/shellembed/dist/.claude
