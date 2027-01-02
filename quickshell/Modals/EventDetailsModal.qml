@@ -1110,8 +1110,6 @@ FloatingWindow {
 
                     DTextField {
                         width: parent.width
-                        height: Theme.fieldHeightLarge
-                        outlined: true
                         labelText: I18n.tr("Add title", "event form placeholder for title input")
                         text: eventModal.formTitle
                         onTextChanged: eventModal.formTitle = text
@@ -1203,8 +1201,6 @@ FloatingWindow {
 
                     DTextField {
                         width: parent.width
-                        height: Theme.fieldHeightLarge
-                        outlined: true
                         labelText: I18n.tr("Location", "event form placeholder for location input")
                         text: eventModal.formLocation
                         onTextChanged: eventModal.formLocation = text

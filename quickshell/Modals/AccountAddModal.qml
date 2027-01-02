@@ -954,7 +954,6 @@ FloatingWindow {
 
             DTextField {
                 width: parent.width
-                outlined: true
                 labelText: I18n.tr("Client ID", "oauth client id field label")
                 placeholderText: accountModal.isMicrosoft ? "00000000-0000-0000-0000-000000000000" : "xxxxxxxxxxxx.apps.googleusercontent.com"
                 leftIconName: "key"
@@ -969,7 +968,6 @@ FloatingWindow {
             DTextField {
                 visible: !accountModal.isMicrosoft
                 width: parent.width
-                outlined: true
                 labelText: I18n.tr("Client Secret", "oauth client secret field label")
                 placeholderText: "GOCSPX-…"
                 leftIconName: "lock"
@@ -1226,7 +1224,6 @@ FloatingWindow {
                 DTextField {
                     visible: !caldavRoot.isICloud
                     width: parent.width
-                    outlined: true
                     labelText: I18n.tr("Server URL", "caldav server url field label")
                     placeholderText: "https://dav.example.com"
                     leftIconName: "cloud"
@@ -1240,7 +1237,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: caldavRoot.isICloud ? I18n.tr("Apple ID", "icloud username field label") : I18n.tr("Username", "caldav username field label")
                     placeholderText: caldavRoot.isICloud ? "you@icloud.com" : I18n.tr("username", "caldav username field placeholder")
                     leftIconName: "person"
@@ -1254,7 +1250,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: caldavRoot.isICloud ? I18n.tr("App-specific password", "icloud password field label") : I18n.tr("Password", "caldav password field label")
                     placeholderText: caldavRoot.isICloud ? "xxxx-xxxx-xxxx-xxxx" : I18n.tr("password", "caldav password field placeholder")
                     leftIconName: "lock"
@@ -1266,7 +1261,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: I18n.tr("Display name (optional)", "optional account display name field label")
                     placeholderText: caldavRoot.isICloud ? "iCloud" : I18n.tr("My server", "caldav display name field placeholder")
                     leftIconName: "badge"
@@ -1393,7 +1387,6 @@ FloatingWindow {
                     DTextField {
                         id: localDirField
                         width: parent.width - Theme.iconButtonSize - Theme.spacingS
-                        outlined: true
                         labelText: I18n.tr("Directory", "local calendar directory field label")
                         placeholderText: "/home/you/.local/share/calendars"
                         leftIconName: "folder"
@@ -1416,7 +1409,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: I18n.tr("Display name (optional)", "optional account display name field label")
                     placeholderText: I18n.tr("Local calendars", "local account display name field placeholder")
                     leftIconName: "badge"
@@ -1500,7 +1492,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: I18n.tr("Display name (optional)", "optional account display name field label")
                     placeholderText: "Evolution"
                     leftIconName: "badge"
@@ -1588,7 +1579,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: I18n.tr("Feed URL", "ical feed url field label")
                     placeholderText: "https://example.com/calendar.ics"
                     leftIconName: "rss_feed"
@@ -1599,7 +1589,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: I18n.tr("Display name (optional)", "optional account display name field label")
                     placeholderText: I18n.tr("University timetable", "ical display name field placeholder")
                     leftIconName: "badge"
@@ -1609,7 +1598,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: I18n.tr("Username (optional)", "ical optional basic-auth username field label")
                     placeholderText: I18n.tr("only if the feed requires sign-in", "ical optional username field placeholder")
                     leftIconName: "person"
@@ -1619,7 +1607,6 @@ FloatingWindow {
 
                 DTextField {
                     width: parent.width
-                    outlined: true
                     labelText: I18n.tr("Password (optional)", "ical optional basic-auth password field label")
                     placeholderText: I18n.tr("only if the feed requires sign-in", "ical optional password field placeholder")
                     leftIconName: "lock"

@@ -88,7 +88,6 @@ DankOverlayDialog {
     DTextField {
         id: dateInput
         width: parent.width
-        outlined: true
         leftIconName: "keyboard"
         labelText: I18n.tr("Date", "go to date input label")
         placeholderText: I18n.tr("e.g. 2022-01-01", "go to date input placeholder example")

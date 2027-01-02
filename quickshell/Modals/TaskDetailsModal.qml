@@ -325,17 +325,15 @@ FloatingWindow {
                     DTextField {
                         id: titleField
                         width: parent.width
-                        outlined: true
                         labelText: I18n.tr("Add title", "task form placeholder for title input")
                         text: taskModal.formTitle
                         isError: taskModal.formError !== "" && taskModal.formTitle.trim() === ""
-                        supportingText: isError ? taskModal.formError : ""
+                        errorText: taskModal.formError
                         onTextChanged: taskModal.formTitle = text
                     }
 
                     DTextField {
                         width: parent.width
-                        outlined: true
                         leftIconName: "notes"
                         labelText: I18n.tr("Notes", "task form placeholder for notes input")
                         text: taskModal.formNotes

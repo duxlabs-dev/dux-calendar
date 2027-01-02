@@ -42,10 +42,9 @@ DankOverlayDialog {
     DTextField {
         id: nameField
         width: parent.width
-        outlined: true
         labelText: I18n.tr("Calendar name", "new calendar dialog placeholder for name input")
         isError: root.errorText !== ""
-        supportingText: root.errorText
+        errorText: root.errorText
         onTextChanged: root.errorText = ""
         onAccepted: root.submit()
         Keys.onReturnPressed: event => event.accepted = true
