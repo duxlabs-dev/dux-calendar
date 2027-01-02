@@ -42,7 +42,7 @@ Singleton {
         const hostXdg = Quickshell.env("HOST_XDG_CACHE_HOME");
         if (hostXdg && hostXdg !== "")
             return hostXdg;
-        return Paths.strip(Paths.home) + "/.cache";
+        return Quickshell.env("HOME") + "/.cache";
     }
 
     property bool useLegacyDmsCache: false
