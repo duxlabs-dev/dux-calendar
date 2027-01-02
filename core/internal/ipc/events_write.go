@@ -49,7 +49,7 @@ func handleEventCreate(ctx context.Context, w *ConnWriter, req Request, deps Dep
 		}
 	}
 
-	provider, domCal, err := providerForCalendar(ctx, deps, calendarID)
+	provider, domCal, err := providerForEventCalendar(ctx, deps, calendarID)
 	if err != nil {
 		w.RespondError(req.ID, err.Error())
 		return
@@ -464,6 +464,18 @@ func providerForCalendar(ctx context.Context, deps Deps, calendarID string) (cal
 		TimeZone:            entCal.TimeZone,
 		ReadOnly:            entCal.ReadOnly,
 		SupportedComponents: entCal.SupportedComponents,
+	}
+	return provider, domCal, nil
+}
+
+func providerForEventCalendar(ctx context.Context, deps Deps, calendarID string) (calendar.Provider, calendar.Calendar, error) {
+	provider, domCal, err := providerForCalendar(ctx, deps, calendarID)
+	if err != nil {
+		return nil, calendar.Calendar{}, err
+	}
+	if !domCal.HoldsEvents() {
+		provider.Close()
+		return nil, calendar.Calendar{}, fmt.Errorf("calendar %q holds tasks, not events", domCal.Name)
 	}
 	return provider, domCal, nil
 }

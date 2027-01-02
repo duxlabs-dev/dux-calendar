@@ -79,16 +79,12 @@ func handleEventsImportIcs(ctx context.Context, w *ConnWriter, req Request, deps
 		return
 	}
 
-	provider, domCal, err := providerForCalendar(ctx, deps, calendarID)
+	provider, domCal, err := providerForEventCalendar(ctx, deps, calendarID)
 	if err != nil {
 		w.RespondError(req.ID, err.Error())
 		return
 	}
 	defer provider.Close()
-	if !domCal.HoldsEvents() {
-		w.RespondError(req.ID, fmt.Sprintf("calendar %q holds tasks, not events", domCal.Name))
-		return
-	}
 
 	results := make([]map[string]any, 0, len(selected))
 	imported := 0

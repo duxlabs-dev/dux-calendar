@@ -1,15 +1,65 @@
 package ipc
 
 import (
+	"context"
+	"errors"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 
+	"github.com/duxlabs-dev/dux-calendar/core/ent/account"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/calendar"
+	"github.com/duxlabs-dev/dux-calendar/core/internal/mocks"
 	"github.com/duxlabs-dev/dux-calendar/core/internal/recurrence"
+	"github.com/duxlabs-dev/dux-calendar/core/repo"
 )
+
+func TestEventCreateRequiresEventCalendar(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		components []string
+		wantErr    string
+	}{
+		{"task list", []string{calendar.ComponentVTodo}, "holds tasks, not events"},
+		{"events and tasks", []string{calendar.ComponentVEvent, calendar.ComponentVTodo}, ""},
+		{"undeclared components", nil, ""},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := newIcsFixture(t, account.KindGoogle, false)
+			_, err := f.repo.UpsertCalendar(context.Background(), repo.UpsertCalendarInput{
+				ID: "target", AccountID: "acc", RemoteID: "target", Name: "Target", SupportedComponents: tc.components,
+			})
+			require.NoError(t, err)
+
+			provider := mocks.NewMockProvider(t)
+			provider.EXPECT().Close().Return(nil).Maybe()
+			provider.EXPECT().CreateEvent(mock.Anything, mock.Anything, mock.Anything).
+				RunAndReturn(func(_ context.Context, cal calendar.Calendar, ev *calendar.Event) (*calendar.Event, error) {
+					if !cal.HoldsEvents() {
+						return nil, errors.New("googleapi: Error 404: Not Found, notFound")
+					}
+					created := *ev
+					created.UID = "created"
+					return &created, nil
+				}).Maybe()
+			f.register(t, calendar.AccountGoogle, provider)
+
+			out := routeAndRead(t, Request{ID: 1, Method: "events.create", Params: map[string]any{
+				"calendarId": "target", "summary": "Planning",
+				"start": "2026-09-10T12:00:00Z", "end": "2026-09-10T13:00:00Z",
+			}}, f.deps)
+
+			if tc.wantErr != "" {
+				assert.Contains(t, out["error"], tc.wantErr)
+				return
+			}
+			assert.Equal(t, "Planning", resultOf(t, out)["summary"])
+		})
+	}
+}
 
 func TestEventFromParamsRecurrence(t *testing.T) {
 	base := calendar.Event{
